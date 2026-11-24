@@ -2,7 +2,7 @@
 Projeto: OptimizerPDF
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 Finalidade: organização de imagens e geração, junção, divisão e otimização de documentos PDF, como alternativa ao Word (100% offline, sem bibliotecas).
-Versão: 1.12.0 (novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
+Versão: 1.13.0 (indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -310,6 +310,12 @@ html{scrollbar-gutter:stable}body{overflow-wrap:anywhere}img{max-width:100%}.wra
 .chip{padding:4px 10px;border-radius:999px;background:#e1f1f5;color:#0b4a5e;font-size:.78rem;font-weight:700;font-style:normal;line-height:1.2}.chip.new{background:#fdebd0;color:#7a4a00}
 @media(max-width:700px){.home{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sidenav{transition:none!important}}
+/* ---- v1.13.0: indicador de etapas (somente leitura; não interfere em cliques nem em arraste) ---- */
+.stepper{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
+.stepper li{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:#e9e5de;color:#52646c;font-size:.85rem;font-weight:600}
+.stepper li b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#52646c;color:#fff;font-size:.75rem}
+.stepper li.on{background:#0f7490;color:#fff}.stepper li.on b{background:#fff;color:#0f7490}
+.stepper li.ok{color:#16262c}.stepper li.ok b{background:#2e7d4f}
 </style>
 </head>
 <body><a class="skip" href="#workspace">Ir para a área de trabalho</a>
@@ -330,7 +336,7 @@ html{scrollbar-gutter:stable}body{overflow-wrap:anywhere}img{max-width:100%}.wra
 <div class="sn-f"><button class="sn-i" type="button" id="navHelp">Como usar</button><p>100% no navegador. Nada é enviado.</p></div>
 </nav>
 <main class="wrap" id="workspace" tabindex="-1" aria-label="Área de trabalho"><div id="operationBar" class="card hidden" role="status" aria-live="polite"><span id="operationText"></span> <button id="operationCancel" type="button" class="sec">Cancelar operação</button></div>
-<div class="head"><div class="crumb"><button class="back hidden" id="back" type="button">← Ferramentas</button></div><h1 id="brand" class="sr-only"></h1><p class="lead" id="lead"></p></div>
+<div class="head"><div class="crumb"><button class="back hidden" id="back" type="button">← Ferramentas</button></div><h1 id="brand" class="sr-only"></h1><p class="lead" id="lead"></p><ol class="stepper hidden" id="stepper" aria-label="Etapas"></ol></div>
 <section class="home" id="home">
 <button class="tool" id="cardImg" type="button"><strong>Criar novo PDF</strong><span>Organize prints e comprovantes e gere um PDF dentro do limite de tamanho.<small class="chips"><b class="chip">1, 2 ou 4 por página</b><b class="chip">Limite em MB</b></small></span><i class="chev">›</i></button>
 <button class="tool" id="cardMrg" type="button"><strong>Juntar PDFs</strong><span>Una vários PDFs e reorganize as páginas por arraste, sem recompressão.<small class="chips"><b class="chip new">Novo</b><b class="chip">Prévia das páginas</b><b class="chip">Sem perda</b></small></span><i class="chev">›</i></button>
@@ -1223,7 +1229,29 @@ function navSet(open,restore=true){
  for(const n of [$("workspace"),$("hdrTitle"),document.querySelector(".hactions")])n.inert=open;
  if(open){const t=navEl.querySelector("[aria-current=page]:not(:disabled)")||navEl.querySelector("button:not(:disabled)");(t||$("navClose")).focus();}else if(restore)$("menuBtn").focus();
 }
-function navSync(){const locked=!!activeOperation;document.querySelectorAll("#sidenav [data-nav]").forEach(b=>{b.disabled=locked;if(b.dataset.nav===mode)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
+/* ---------- Indicador de etapas: só lê o estado de cada ferramenta; não altera dados nem eventos ---------- */
+const STEP_LABELS={img:["Selecionar","Organizar","Gerar"],mrg:["Selecionar","Organizar","Baixar"],pdf:["Selecionar","Planejar","Baixar"],opt:["Selecionar","Meta","Conferir"]};
+let stepDone={mode:"",ref:[]};
+function stepRef(){switch(mode){
+ case"img":return[items.map(i=>i.id).join(","),$("ipp").value,$("limit").value];
+ case"mrg":return[JSON.stringify(mgOrder)];
+ case"pdf":return[spDoc,spParts,$("spLimit").value];
+ case"opt":return[optOut];
+ default:return[];}}
+const stepSame=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+function stepSync(){
+ const box=$("stepper"),labels=STEP_LABELS[mode];box.classList.toggle("hidden",!labels);if(!labels)return;
+ let cur;switch(mode){
+  case"img":cur=items.length?2:1;break;
+  case"mrg":cur=mgItems.length?2:1;break;
+  case"pdf":cur=spDoc?2:1;break;
+  default:cur=!optDoc?1:optOut?3:2;}
+ const finished=stepDone.mode===mode&&stepSame(stepDone.ref,stepRef())&&cur>=2;
+ box.replaceChildren(...labels.map((t,i)=>{const n=i+1,li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");
+  const state=finished||n<cur?"ok":n===cur?"on":"";if(state)li.className=state;b.setAttribute("aria-hidden","true");b.textContent=state==="ok"?"✓":String(n);
+  s.textContent=t;li.append(b,s);if(state==="ok"){const r=document.createElement("span");r.className="sr-only";r.textContent=" (concluída)";li.append(r);}if(state==="on")li.setAttribute("aria-current","step");return li;}));
+}
+function navSync(){stepSync();const locked=!!activeOperation;document.querySelectorAll("#sidenav [data-nav]").forEach(b=>{b.disabled=locked;if(b.dataset.nav===mode)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
 $("menuBtn").onclick=()=>navSet(!navIsOpen);$("navClose").onclick=()=>navSet(false);$("navScrim").onclick=()=>navSet(false);
 navEl.addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;const m=b.dataset.nav;navSet(false,false);if(m===mode){$("workspace").focus();return;}
  if(m==="history"){$("historyBtn").click();return;}if(activeOperation||denyMutation())return;setMode(m);$("workspace").focus();});
@@ -1451,7 +1479,7 @@ function renderDownloadRequests(){
  empty.textContent=downloadRequests.length?"Nenhuma solicitação para este filtro.":"Nenhum download solicitado nesta sessão. Quando você gerar ou baixar um PDF, ele aparecerá aqui.";
  $("clearDownloads").disabled=!!activeOperation||!downloadRequests.length;
 }
-function recordDownloadRequest(name,bytes){downloadSequence++;downloadRequests.push({seq:downloadSequence,name,bytes,kind:({pdf:"Dividir PDF",opt:"Otimizar PDF",mrg:"Juntar PDFs"})[mode]||"Criar PDF",at:new Date()});if(downloadRequests.length>50)downloadRequests.shift();renderDownloadRequests();}
+function recordDownloadRequest(name,bytes){stepDone={mode,ref:stepRef()};stepSync();downloadSequence++;downloadRequests.push({seq:downloadSequence,name,bytes,kind:({pdf:"Dividir PDF",opt:"Otimizar PDF",mrg:"Juntar PDFs"})[mode]||"Criar PDF",at:new Date()});if(downloadRequests.length>50)downloadRequests.shift();renderDownloadRequests();}
 async function clearDownloadRequests(){if(denyMutation())return;if(!downloadRequests.length)return;if(!(await askConfirm({title:"Limpar o histórico?",text:"Limpar o histórico desta sessão? Os arquivos já baixados não serão excluídos.",yes:"Limpar",danger:true})))return;downloadRequests=[];downloadSequence=0;renderDownloadRequests();msg("Histórico limpo. Nenhum arquivo salvo no computador foi excluído.");restoreFocus({id:"historyBtn"});}
 function saveBytes(bytes,name){const a=document.createElement("a"),url=URL.createObjectURL(new Blob([bytes],{type:"application/pdf"}));try{a.href=url;a.download=name;document.body.append(a);a.click();recordDownloadRequest(name,bytes.length);}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}}
 
@@ -1590,6 +1618,7 @@ function showOptCompare(pv){
  $("optCmpCap").textContent=`Página ${pv.page}, a imagem com maior redução (${pv.w0}×${pv.h0} → ${pv.w1}×${pv.h1} px), ampliada a 100 % da imagem original. As duas áreas rolam juntas.`;$("optCmp").classList.remove("hidden");
 }
 function showOptResult(){
+ stepSync();
  const box=$("optResult"),r=optRes;optCmpClear();box.classList.toggle("hidden",!r);if(!r)return;
  box.classList.toggle("none",!r.pdf||!r.reached);
  const pct=Math.max(0,Math.round((1-r.after/r.before)*100)),adj=`Ajuste aplicado: resolução a até ${Math.round(r.scale*100)} % do atual (nunca abaixo de 110 DPI) e qualidade ${Math.round(r.quality*100)} %. ${r.replaced} de ${r.eligible} imagens reduzidas; ${r.kept} mantidas como estavam.`;
@@ -1644,6 +1673,7 @@ function mgFileOrder(){const seen=[];for(const o of mgOrder)if(!seen.includes(o.
 function mgNatural(){return mgFileOrder().flatMap(f=>Array.from({length:f.pages},(_,p)=>({f:f.id,p})));}
 const mgKey=(o,a)=>`${o.f}:${o.p}:${a}`;
 function mgSync(){
+ stepSync();
  const locked=!!activeOperation,has=mgItems.length>0;
  $("mrgZone").classList.toggle("hidden",mode!=="mrg"||has||isImporting());
  $("mrgPanel").classList.toggle("hidden",mode!=="mrg"||!has);
