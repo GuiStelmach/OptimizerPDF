@@ -2,7 +2,7 @@
 Projeto: OptimizerPDF
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 Finalidade: organização de imagens e geração, junção, divisão e otimização de documentos PDF, como alternativa ao Word (100% offline, sem bibliotecas).
-Versão: 1.13.0 (indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
+Versão: 1.14.0 (Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -468,6 +468,7 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 <p class="sr-only" id="status"></p>
 <div class="toasts" id="toasts" role="region" aria-label="Notificações" aria-live="polite"></div>
 <div class="ov hidden" id="alertDlg" role="alertdialog" aria-modal="true" aria-labelledby="alTitle" aria-describedby="alText"><div class="dlg" style="width:min(480px,100%)"><div class="dlg-h"><h2 class="alh" id="alTitle"></h2></div><div class="dlg-b"><p id="alText" style="margin:14px 0 0;overflow-wrap:anywhere"></p><p class="muted hidden" id="alCode"></p></div><div class="dlg-f"><button class="primary" id="alOk" type="button">Entendi</button></div></div></div>
+<div class="ov hidden" id="consentDlg" role="alertdialog" aria-modal="true" aria-labelledby="cnTitle" aria-describedby="cnText"><div class="dlg" style="width:min(560px,100%)"><div class="dlg-h"><h2 id="cnTitle">Recursos que precisam ser removidos</h2></div><div class="dlg-b"><p id="cnText" style="margin:14px 0 8px;overflow-wrap:anywhere"></p><ul id="cnList"></ul><p class="muted" style="margin-top:10px">A aparência das páginas não muda. O arquivo original nunca é alterado: a remoção vale só para o resultado.</p><label class="muted" style="display:flex;gap:8px;align-items:flex-start;margin-top:12px"><input id="cnCheck" type="checkbox" /> <span>Entendo e aceito remover estes recursos do resultado.</span></label></div><div class="dlg-f"><button class="sec" id="cnNo" type="button">Cancelar importação</button><button class="primary" id="cnYes" type="button" disabled>Continuar sem estes recursos</button></div></div></div>
 <div class="ov hidden" id="confirmDlg" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cfText"><div class="dlg" style="width:min(460px,100%)"><div class="dlg-h"><h2 id="cfTitle"></h2></div><div class="dlg-b"><p id="cfText" style="margin:14px 0 4px;overflow-wrap:anywhere"></p></div><div class="dlg-f"><button class="sec" id="cfNo" type="button">Cancelar</button><button class="primary" id="cfYes" type="button">Confirmar</button></div></div></div>
 <div class="lb hidden" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-describedby="lbCaption"><div class="lightboxPanel"><div class="lightboxHeader"><h2 id="lbTitle">Visualização ampliada</h2><button class="danger" id="lbClose" type="button" aria-label="Fechar ampliação">Fechar ×</button></div><img id="lbImg" alt="Imagem ampliada"/><div class="lightboxFooter"><button class="sec" id="lbPrev" type="button" aria-label="Imagem anterior">← Anterior</button><p id="lbCaption" role="status" aria-live="polite" aria-atomic="true"></p><button class="sec" id="lbNext" type="button" aria-label="Próxima imagem">Próxima →</button></div></div></div>
 <div class="ov hidden" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
@@ -509,6 +510,12 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 <li>Há um piso para preservar a leitura (110 DPI e qualidade 65 %, o mesmo do Criar PDF). Se a meta não puder ser atingida acima do piso, o app informa o menor tamanho possível. Compare o antes e o depois antes de baixar.</li>
 <li>O original nunca é alterado: o resultado é um arquivo novo, com final <code>_otimizado</code>.</li>
 <li>Nesta versão são reduzidas as imagens JPEG do PDF. Arquivos com outros formatos, formulários, anotações ou senha são informados e não são alterados.</li>
+</ul>
+<h3>PDFs com recursos extras</h3>
+<ul>
+<li>Metadados, idioma, preferências de visualização e identificadores do PDF são mantidos ao dividir e ao otimizar. Ao juntar, o título e o autor dos originais continuam não sendo copiados.</li>
+<li>Se o PDF tiver marcadores, rótulos de página, nomes e anexos, ação ao abrir ou estrutura de acessibilidade, o app lista esses recursos e só continua sem eles depois do seu aceite. A aparência das páginas não muda.</li>
+<li>Anotações, links, formulários, assinaturas, camadas, revisões incrementais e senha continuam bloqueados, com explicação.</li>
 </ul>
 <h3>Privacidade</h3>
 <ul>
@@ -553,7 +560,7 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 
 /* Limites técnicos preventivos; não são promessa de capacidade do dispositivo. */
 const POLICY=Object.freeze({inputBytes:209715200,outputBytes:419430400,streamBytes:67108864,expandedBytes:268435456,pages:10000,objects:200000,tokens:4000000,links:2000000,depth:256,images:400,imageBytes:52428800,imagePixels:48000000,totalPixels:240000000,timeoutMs:120000});
-class TaskError extends Error {constructor(code,message){super(message);this.name="TaskError";this.code=code;}}
+class TaskError extends Error {constructor(code,message,features){super(message);this.name="TaskError";this.code=code;this.features=features;}}
 const taskFail=(code,message)=>{throw new TaskError(code,message);};
 function parseSize(raw){const text=String(raw).trim();if(!/^(?:\d+)(?:\.\d+)?$/.test(text))taskFail("INVALID_INPUT","Informe um limite numérico de 0,5 a 100 MB, em passos de 0,1.");const n=Number(text);if(!Number.isFinite(n)||n<0.5||n>100||Math.abs(n*10-Math.round(n*10))>1e-8)taskFail("INVALID_INPUT","Limite deve estar entre 0,5 e 100 MB, em passos de 0,1.");return Math.floor(Math.round(n*10)*1048576/10);}
 function parseAttachments(raw){if(!/^\d+$/.test(String(raw).trim()))taskFail("INVALID_INPUT","Máximo de anexos: inteiro de 1 a 100.");const n=Number(raw);if(!Number.isSafeInteger(n)||n<1||n>100)taskFail("INVALID_INPUT","Máximo de anexos: inteiro de 1 a 100.");return n;}
@@ -572,7 +579,7 @@ function pdfSpace(s,i) {
 }
 function pv(s,i,depth=0) {
  budgetTick("tokens");
- if(depth>POLICY.depth)taskFail("RESOURCE_LIMIT","Profundidade sintática excede 128 níveis.");
+ if(depth>POLICY.depth)taskFail("RESOURCE_LIMIT",`Profundidade sintática excede ${POLICY.depth} níveis.`);
  i=pdfSpace(s,i); if(i>=s.length) pdfFail("PDF truncado: valor incompleto.");
  const c=s[i];
  if(s.startsWith("<<",i)) {
@@ -627,56 +634,65 @@ async function decodedStream(o,u8,columns) {
  if(dp&&dp!=="null") {if(!dict(dp))pdfFail("Parâmetros indiretos de filtro não suportados.");const pred=dp["/Predictor"]||1;if(pred!==1){if(pred<10||pred>15||(dp["/Colors"]||1)!==1||(dp["/BitsPerComponent"]||8)!==8)pdfFail("Preditor não suportado.");const cols=dp["/Columns"]||1;if(columns!==undefined&&cols!==columns)pdfFail("Colunas de xref inconsistentes.");d=unpredict(d,cols);}}
  return d;
 }
-const unsupportedNames={"/Annots":"anotações, links ou carimbos","/AcroForm":"formulários","/Outlines":"marcadores","/StructTreeRoot":"estrutura de acessibilidade","/MarkInfo":"marcação estrutural","/Metadata":"metadados de catálogo","/Names":"nomes, destinos ou anexos","/PageLabels":"rótulos de páginas","/OpenAction":"ações do documento","/Perms":"permissões ou assinaturas","/ID":"identificadores documentais"};
-function guardKeys(d,allowed,where) {for(const k of Object.keys(d))if(!allowed.includes(k))pdfFail(`Divisão bloqueada para preservar ${unsupportedNames[k]||k} (${where}). Este recurso ainda não é reescrito por esta versão. O original permanece intacto.`);}
+const unsupportedNames={"/Annots":"anotações, links ou carimbos","/AcroForm":"formulários","/Outlines":"marcadores","/StructTreeRoot":"estrutura de acessibilidade","/MarkInfo":"marcação estrutural","/Names":"nomes, destinos ou anexos","/PageLabels":"rótulos de páginas","/OpenAction":"ações do documento","/Perms":"permissões ou assinaturas","/OCProperties":"camadas (conteúdo opcional)"};
+/* Recursos que não mudam a aparência das páginas e podem ser removidos do RESULTADO, somente com confirmação do usuário (id do grupo => rótulo e consequência). */
+const REMOVABLE={"/Outlines":"outlines","/PageLabels":"labels","/Names":"names","/OpenAction":"open","/StructTreeRoot":"tags","/MarkInfo":"tags","/StructParents":"tags","/Tabs":"tags"};
+const REMOVABLE_INFO={outlines:["Marcadores (índice lateral)","O painel de marcadores deixa de existir. As páginas não mudam."],labels:["Rótulos de página","A numeração mostrada no leitor (i, ii, A-1…) passa a ser 1, 2, 3…"],names:["Nomes, destinos e anexos","Destinos nomeados e arquivos anexados ao PDF são removidos."],open:["Ação ao abrir","O PDF deixa de abrir em uma página, zoom ou ação específica."],tags:["Estrutura de acessibilidade (PDF com tags)","Leitores de tela perdem a estrutura de leitura. A aparência não muda."]};
+function guardKeys(d,allowed,where,ctx) {for(const k of Object.keys(d)){if(allowed.includes(k))continue;const g=REMOVABLE[k];if(g&&ctx){if(!ctx.drops.has(g))ctx.pending.set(g,REMOVABLE_INFO[g]);continue;}pdfFail(`Divisão bloqueada para preservar ${unsupportedNames[k]||k} (${where}). Este recurso ainda não é reescrito por esta versão. O original permanece intacto.`);}}
 async function pdfOpen(u8,opts={}) {
  inputGuard(u8.length);
+ const ctx={drops:new Set((opts.drop||[]).filter(g=>REMOVABLE_INFO[g])),pending:new Map()},drops=ctx.drops;
  const T=b2s(u8),header=/^%PDF-(\d\.\d)/.exec(T);if(!header)pdfFail("Cabeçalho PDF não suportado.");
  const X=new Map(),cache=new Map(),streams=new Map(),loading=new Set();
  const sx=T.lastIndexOf("startxref");if(sx<0)pdfFail("Referência xref ausente.");const m=/^\s*(\d+)/.exec(T.slice(sx+9));if(!m)pdfFail("Referência xref inválida.");const pos=Number(m[1]);let td;
  if(T.startsWith("xref",pos)) {
   let j=pos+4;for(;;){j=pdfSpace(T,j);if(T.startsWith("trailer",j)){td=pv(T,j+7)[0];break;}
    const h=/^(\d+)\s+(\d+)\s*/.exec(T.slice(j));if(!h)pdfFail("Cabeçalho xref inválido.");const first=Number(h[1]),count=Number(h[2]);if(!Number.isSafeInteger(first)||!Number.isSafeInteger(count)||count>T.length/18)pdfFail("Tabela xref fora dos limites.");j+=h[0].length;
-   for(let k=0;k<count;k++){const r=/^(\d{10}) (\d{5}) ([nf])[ \t\r\n]*/.exec(T.slice(j));if(!r)pdfFail("Entrada xref inválida.");const n=first+k;if(X.size>=POLICY.objects)taskFail("RESOURCE_LIMIT","Tabela de referências excede 100000 objetos.");if(X.has(n))pdfFail("Entrada xref duplicada.");X.set(n,r[3]==="n"?{t:1,off:Number(r[1]),g:Number(r[2])}:{t:0});j+=r[0].length;}
+   for(let k=0;k<count;k++){const r=/^(\d{10}) (\d{5}) ([nf])[ \t\r\n]*/.exec(T.slice(j));if(!r)pdfFail("Entrada xref inválida.");const n=first+k;if(X.size>=POLICY.objects)taskFail("RESOURCE_LIMIT",`Tabela de referências excede ${POLICY.objects} objetos.`);if(X.has(n))pdfFail("Entrada xref duplicada.");X.set(n,r[3]==="n"?{t:1,off:Number(r[1]),g:Number(r[2])}:{t:0});j+=r[0].length;}
   }
  } else {
   const o=objAt(T,pos,null);td=o.v;if(!dict(td)||td["/Type"]!=="/XRef")pdfFail("Estrutura xref não suportada.");
   const w=td["/W"];if(!Array.isArray(w)||w.length!==3||w.some(x=>!Number.isInteger(x)||x<0||x>6))pdfFail("Larguras xref não suportadas.");const row=w.reduce((a,b)=>a+b,0);if(!row)pdfFail("Xref sem largura.");
   const idx=td["/Index"]||[0,td["/Size"]];if(!Array.isArray(idx)||idx.length%2||idx.some(x=>!Number.isSafeInteger(x)||x<0))pdfFail("Índice xref inválido.");
   const d=await decodedStream(o,u8,row);let cursor=0;
-  for(let i=0;i<idx.length;i+=2){if(idx[i+1]>d.length/row)pdfFail("Contagem xref inconsistente.");for(let j=0;j<idx[i+1];j++,cursor+=row){if(cursor+row>d.length)pdfFail("Xref truncado.");const read=(a,n)=>{let v=0;for(let k=0;k<n;k++)v=v*256+d[cursor+a+k];return v;};const n=idx[i]+j,t=w[0]?read(0,w[0]):1,a=read(w[0],w[1]),b=read(w[0]+w[1],w[2]);if(X.size>=POLICY.objects)taskFail("RESOURCE_LIMIT","Tabela de referências excede 100000 objetos.");if(X.has(n))pdfFail("Entrada xref duplicada.");if(t===0)X.set(n,{t:0});else if(t===1)X.set(n,{t:1,off:a,g:b});else if(t===2)X.set(n,{t:2,stm:a,idx:b,g:0});else pdfFail("Tipo xref desconhecido.");}}
+  for(let i=0;i<idx.length;i+=2){if(idx[i+1]>d.length/row)pdfFail("Contagem xref inconsistente.");for(let j=0;j<idx[i+1];j++,cursor+=row){if(cursor+row>d.length)pdfFail("Xref truncado.");const read=(a,n)=>{let v=0;for(let k=0;k<n;k++)v=v*256+d[cursor+a+k];return v;};const n=idx[i]+j,t=w[0]?read(0,w[0]):1,a=read(w[0],w[1]),b=read(w[0]+w[1],w[2]);if(X.size>=POLICY.objects)taskFail("RESOURCE_LIMIT",`Tabela de referências excede ${POLICY.objects} objetos.`);if(X.has(n))pdfFail("Entrada xref duplicada.");if(t===0)X.set(n,{t:0});else if(t===1)X.set(n,{t:1,off:a,g:b});else if(t===2)X.set(n,{t:2,stm:a,idx:b,g:0});else pdfFail("Tipo xref desconhecido.");}}
  }
  if(!dict(td)||!td["/Root"])pdfFail("Catálogo não encontrado.");
  if(td["/Encrypt"]!==undefined)pdfFail("PDF protegido: divisão não suportada. O original não foi alterado.");
  if(td["/Prev"]!==undefined||td["/XRefStm"]!==undefined)pdfFail("Divisão bloqueada: revisões incrementais ou xref híbrida ainda não são preservadas com segurança.");
- guardKeys(td,["/Size","/Root","/Info","/Type","/W","/Index","/Length","/Filter","/DecodeParms",...(opts.mergeIds?["/ID"]:[])],"trailer");
+ guardKeys(td,["/Size","/Root","/Info","/ID","/Type","/W","/Index","/Length","/Filter","/DecodeParms"],"trailer",ctx);
  const lenOf=(ref)=>{const x=X.get(ref.r);if(!x||x.t!==1||x.g!==(ref.g||0))return null;const o=objAt(T,x.off,null);return o.n===ref.r&&o.g===x.g&&typeof o.v==="number"?o.v:null;};
  async function get(ref) {
   if(ref===null||typeof ref!=="number"&&(!ref||!Number.isSafeInteger(ref.r)))pdfFail("Referência inválida.");
   const n=typeof ref==="number"?ref:ref.r,x=X.get(n);if(!x||x.t===0)pdfFail("Dependência ausente no PDF; divisão bloqueada.");if(typeof ref!=="number"&&(ref.g||0)!==x.g)pdfFail("Geração de referência inconsistente.");if(cache.has(n))return cache.get(n);if(loading.has(n))pdfFail("Dependência circular de object stream.");loading.add(n);let o;
   try {if(x.t===1){const a=objAt(T,x.off,lenOf);if(a.n!==n||a.g!==x.g)pdfFail("Xref aponta para objeto diferente.");o={...a,off:x.off,raw:u8.subarray(x.off,a.end)};}
-   else {let z=streams.get(x.stm);if(!z){const parent=await get(x.stm);if(parent.v["/Type"]!=="/ObjStm")pdfFail("Object stream inválido.");const d=await decodedStream(parent,u8),text=b2s(d),first=parent.v["/First"],count=parent.v["/N"];if(count>POLICY.objects)taskFail("RESOURCE_LIMIT","Object stream excede 100000 objetos.");if(!Number.isInteger(first)||first<0||first>text.length||!Number.isInteger(count)||count<0)pdfFail("Cabeçalho de object stream inválido.");const nums=text.slice(0,first).trim().split(/\s+/).map(Number);if(nums.length!==count*2||nums.some(v=>!Number.isSafeInteger(v)||v<0))pdfFail("Índice de object stream inválido.");z={text,first,nums};streams.set(x.stm,z);}const k=x.idx*2;if(z.nums[k]!==n)pdfFail("Objeto comprimido inconsistente.");const start=z.first+z.nums[k+1],end=k+3<z.nums.length?z.first+z.nums[k+3]:z.text.length;if(start<z.first||end<start||end>z.text.length)pdfFail("Objeto comprimido truncado.");const text=z.text.slice(start,end),[v,j]=pv(text,0);if(pdfSpace(text,j)!==text.length)pdfFail("Conteúdo excedente em objeto comprimido.");o={n,g:0,v,raw:s2b(`${n} 0 obj\n${text}\nendobj`)};}
+   else {let z=streams.get(x.stm);if(!z){const parent=await get(x.stm);if(parent.v["/Type"]!=="/ObjStm")pdfFail("Object stream inválido.");const d=await decodedStream(parent,u8),text=b2s(d),first=parent.v["/First"],count=parent.v["/N"];if(count>POLICY.objects)taskFail("RESOURCE_LIMIT",`Object stream excede ${POLICY.objects} objetos.`);if(!Number.isInteger(first)||first<0||first>text.length||!Number.isInteger(count)||count<0)pdfFail("Cabeçalho de object stream inválido.");const nums=text.slice(0,first).trim().split(/\s+/).map(Number);if(nums.length!==count*2||nums.some(v=>!Number.isSafeInteger(v)||v<0))pdfFail("Índice de object stream inválido.");z={text,first,nums};streams.set(x.stm,z);}const k=x.idx*2;if(z.nums[k]!==n)pdfFail("Objeto comprimido inconsistente.");const start=z.first+z.nums[k+1],end=k+3<z.nums.length?z.first+z.nums[k+3]:z.text.length;if(start<z.first||end<start||end>z.text.length)pdfFail("Objeto comprimido truncado.");const text=z.text.slice(start,end),[v,j]=pv(text,0);if(pdfSpace(text,j)!==text.length)pdfFail("Conteúdo excedente em objeto comprimido.");o={n,g:0,v,raw:s2b(`${n} 0 obj\n${text}\nendobj`)};}
    cache.set(n,o);return o;
   } finally {loading.delete(n);}
  }
  const root=await get(td["/Root"]),catalog=root.v;
- if(!dict(catalog)||catalog["/Type"]!=="/Catalog")pdfFail("Catálogo inválido.");guardKeys(catalog,["/Type","/Pages","/Version"],"catálogo");
+ if(!dict(catalog)||catalog["/Type"]!=="/Catalog")pdfFail("Catálogo inválido.");guardKeys(catalog,["/Type","/Pages","/Version","/Metadata","/Lang","/ViewerPreferences","/PageMode"],"catálogo",ctx);
+ const extras=Object.create(null);
+ for(const k of ["/Metadata","/Lang","/ViewerPreferences","/PageMode"]){const v=catalog[k];if(v===undefined)continue;const ref=!!v&&typeof v==="object"&&v.r!==undefined;
+  const ok=k==="/Metadata"?ref:k==="/PageMode"?typeof v==="string"&&/^\/[A-Za-z]+$/.test(v):k==="/Lang"?ref||(!!v&&typeof v==="object"&&v.s!==undefined):ref||dict(v);
+  if(!ok)pdfFail(`Entrada ${k} do catálogo em formato não reconhecido; divisão bloqueada para preservar a integridade. O original permanece intacto.`);extras[k]=v;}
  if(catalog["/Version"]!==undefined&&(typeof catalog["/Version"]!=="string"||!/^\/\d\.\d$/.test(catalog["/Version"])))pdfFail("Versão de catálogo indireta ou não reconhecida; divisão bloqueada.");
  const pages=[],tree=new Set(),inherited=["/Resources","/MediaBox","/CropBox","/Rotate"];
  async function walk(ref,inh,depth=0) {
-  if(depth>POLICY.depth)taskFail("RESOURCE_LIMIT","Árvore de páginas excede 128 níveis.");
+  if(depth>POLICY.depth)taskFail("RESOURCE_LIMIT",`Árvore de páginas excede ${POLICY.depth} níveis.`);
   if(!ref||ref.r===undefined||tree.has(ref.r))pdfFail("Árvore de páginas inválida, repetida ou profunda demais.");tree.add(ref.r);const obj=await get(ref),d=obj.v;if(!dict(d))pdfFail("Página sem dicionário.");const a={...inh};for(const k of inherited)if(d[k]!==undefined)a[k]=d[k];
-  if(d["/Type"]==="/Pages") {guardKeys(d,["/Type","/Parent","/Kids","/Count",...inherited],"árvore de páginas");if(!Array.isArray(d["/Kids"]))pdfFail("Filhos da árvore de páginas inválidos.");const before=pages.length;for(const kid of d["/Kids"])await walk(kid,a,depth+1);if(d["/Count"]!==pages.length-before)pdfFail("Contagem da árvore de páginas inconsistente.");}
-  else if(d["/Type"]==="/Page") {guardKeys(d,["/Type","/Parent",...inherited,"/Contents","/Group","/BleedBox","/TrimBox","/ArtBox","/UserUnit"],"página "+(pages.length+1));const keep={...a};for(const k of Object.keys(d))if(k!=="/Type"&&k!=="/Parent")keep[k]=d[k];if(keep["/MediaBox"]===undefined)pdfFail("Página sem dimensões.");if(pages.length>=POLICY.pages)taskFail("RESOURCE_LIMIT","Documento excede 5000 páginas.");pages.push({n:obj.n,g:obj.g,idx:pages.length,keep,set:new Set()});}
+  if(d["/Type"]==="/Pages") {guardKeys(d,["/Type","/Parent","/Kids","/Count",...inherited],"árvore de páginas",ctx);if(!Array.isArray(d["/Kids"]))pdfFail("Filhos da árvore de páginas inválidos.");const before=pages.length;for(const kid of d["/Kids"])await walk(kid,a,depth+1);if(d["/Count"]!==pages.length-before)pdfFail("Contagem da árvore de páginas inconsistente.");}
+  else if(d["/Type"]==="/Page") {guardKeys(d,["/Type","/Parent",...inherited,"/Contents","/Group","/BleedBox","/TrimBox","/ArtBox","/UserUnit"],"página "+(pages.length+1),ctx);const keep={...a};for(const k of Object.keys(d))if(k!=="/Type"&&k!=="/Parent"&&!drops.has(REMOVABLE[k]))keep[k]=d[k];if(keep["/MediaBox"]===undefined)pdfFail("Página sem dimensões.");if(pages.length>=POLICY.pages)taskFail("RESOURCE_LIMIT",`Documento excede ${POLICY.pages} páginas.`);pages.push({n:obj.n,g:obj.g,idx:pages.length,keep,set:new Set()});}
   else pdfFail("Tipo desconhecido na árvore de páginas.");
  }
  await walk(catalog["/Pages"],{});if(!pages.length)pdfFail("O PDF não tem páginas.");
+ if(ctx.pending.size)throw new TaskError("NEEDS_CONSENT","Este PDF contém recursos que esta versão não preserva e que só podem ser removidos com a sua confirmação: "+[...ctx.pending.values()].map(v=>v[0]).join("; ")+".",[...ctx.pending].map(([id,v])=>({id,label:v[0],effect:v[1]})));
  const forbidden=new Set([...tree,root.n]);
  async function collect(value,set) {const q=refs(value);while(q.length){budgetTick("links");const ref=q.pop();const o=await get(ref);if(forbidden.has(o.n))pdfFail("Referência entre páginas ou catálogo: divisão bloqueada para preservar integridade.");if(set.has(o.n))continue;set.add(o.n);refs(o.v,q);}}
  for(const page of pages)await collect(page.keep,page.set);
- const common=new Set();if(td["/Info"]!==undefined)await collect(td["/Info"],common);
+ const common=new Set();if(td["/Info"]!==undefined)await collect(td["/Info"],common);await collect(Object.values(extras),common);
  let maxN=0;for(const n of X.keys())maxN=Math.max(maxN,n);maxN=Math.max(maxN,Number(td["/Size"])||0)+1;if(!Number.isSafeInteger(maxN+1))pdfFail("Numeração PDF fora do intervalo suportado.");
- return {safe:true,pages,cache,common,info:td["/Info"],version:header[1],catalogVersion:catalog["/Version"],maxN};
+ return {safe:true,pages,cache,common,info:td["/Info"],version:header[1],catalogVersion:catalog["/Version"],extras,maxN};
 }
 function buildPart(doc,list,measureOnly=false) {
  if(!doc||doc.safe!==true||!list.length)pdfFail("Plano de divisão sem validação de integridade.");
@@ -688,7 +704,7 @@ function buildPart(doc,list,measureOnly=false) {
  const cat=doc.maxN,pgs=cat+1,add=(n,g,text)=>{if(off.has(n))pdfFail("Colisão de objetos no PDF de saída.");off.set(n,[len,g]);push(`${n} ${g} obj\n${text}\nendobj\n`);};
  for(const p of list){if(!p.tail)p.tail=Object.keys(p.keep).map(k=>" "+k+" "+ser(p.keep[k])).join("");add(p.n,p.g,`<</Type/Page/Parent ${pgs} 0 R${p.tail}>>`);}
  add(pgs,0,`<</Type/Pages/Count ${list.length}/Kids[${list.map(p=>`${p.n} ${p.g} R`).join(" ")}]>>`);
- add(cat,0,`<</Type/Catalog/Pages ${pgs} 0 R${doc.catalogVersion?" /Version "+ser(doc.catalogVersion):""}>>`);
+ add(cat,0,`<</Type/Catalog/Pages ${pgs} 0 R${doc.catalogVersion?" /Version "+ser(doc.catalogVersion):""}${doc.extras?Object.keys(doc.extras).map(k=>" "+k+" "+ser(doc.extras[k])).join(""):""}>>`);
  const nums=[...off.keys()].sort((a,b)=>a-b),xref=len;let t="xref\n0 1\n0000000000 65535 f \n";
  for(let i=0;i<nums.length;){let j=i;while(j+1<nums.length&&nums[j+1]===nums[j]+1)j++;t+=`${nums[i]} ${j-i+1}\n`;for(let k=i;k<=j;k++){const[o,g]=off.get(nums[k]);if(o>9999999999)pdfFail("PDF de saída excede a capacidade da tabela xref.");t+=String(o).padStart(10,"0")+" "+String(g).padStart(5,"0")+" n \n";}i=j+1;}
  push(t+`trailer\n<</Size ${pgs+1}/Root ${cat} 0 R${doc.info!==undefined?" /Info "+ser(doc.info):""}>>\nstartxref\n${xref}\n%%EOF\n`);
@@ -704,7 +720,7 @@ async function makeSplitPlan(source,options,isCurrent=()=>true) {
  const checkpoint=async()=>{if(!isCurrent())throw new Error("__split_cancel__");await new Promise(r=>setTimeout(r,0));if(!isCurrent())throw new Error("__split_cancel__");};
  await checkpoint();
  if(source.bytes.length<=limit)return {kind:"original",parts:[{bytes:source.bytes,original:true,list:null}],limit,maxAttachments,overPages:[],exceedsAttachments:false};
- const doc=source.doc||await pdfOpen(source.bytes);source.doc=doc;await checkpoint();
+ const doc=source.doc||await pdfOpen(source.bytes,{drop:source.drop});source.doc=doc;await checkpoint();
  const memo=new Map();
  const measure=(a,b)=>{const key=a+":"+b;if(!memo.has(key))memo.set(key,buildPart(doc,doc.pages.slice(a,b),true));return memo.get(key);};
  async function partition(cap,maxParts=Infinity) {
@@ -768,20 +784,20 @@ async function compareImageContents(files,existing=[]){
  }return records;
 }
 async function prepareImages(files,existingPixels,existing=[]){requireCanvas();if(files.length>POLICY.images)taskFail("RESOURCE_LIMIT","Lote excede 400 imagens.");const records=await compareImageContents(files,existing),results=[];let pixels=existingPixels||0;
- for(let i=0;i<files.length;i++){const bmp=await decodedImage(files[i]);try{pixels+=bmp.width*bmp.height;if(pixels>POLICY.totalPixels)taskFail("RESOURCE_LIMIT","Seleção excede 120000000 pixels.");const scale=Math.min(1,320/Math.max(bmp.width,bmp.height));const c=new OffscreenCanvas(Math.max(1,Math.round(bmp.width*scale)),Math.max(1,Math.round(bmp.height*scale)));const g=c.getContext("2d");if(!g)taskFail("CAPABILITY","Canvas 2D indisponível.");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);const blob=await c.convertToBlob({type:"image/jpeg",quality:0.8});results.push({w:bmp.width,h:bmp.height,thumb:blob,...records[i]});workerProgress({stage:"prepare",done:i+1,total:files.length,text:`Lendo imagem ${i+1}/${files.length}`});}finally{bmp.close();}}return{images:results};}
+ for(let i=0;i<files.length;i++){const bmp=await decodedImage(files[i]);try{pixels+=bmp.width*bmp.height;if(pixels>POLICY.totalPixels)taskFail("RESOURCE_LIMIT",`Seleção excede ${POLICY.totalPixels/1e6} milhões de pixels.`);const scale=Math.min(1,320/Math.max(bmp.width,bmp.height));const c=new OffscreenCanvas(Math.max(1,Math.round(bmp.width*scale)),Math.max(1,Math.round(bmp.height*scale)));const g=c.getContext("2d");if(!g)taskFail("CAPABILITY","Canvas 2D indisponível.");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);const blob=await c.convertToBlob({type:"image/jpeg",quality:0.8});results.push({w:bmp.width,h:bmp.height,thumb:blob,...records[i]});workerProgress({stage:"prepare",done:i+1,total:files.length,text:`Lendo imagem ${i+1}/${files.length}`});}finally{bmp.close();}}return{images:results};}
 async function workerJpeg(o,dpi,quality){const im=o.im;const bmp=await decodedImage(im.file);try{if(bmp.width!==im.w||bmp.height!==im.h)taskFail("IMAGE_DECODE","Dimensões da imagem divergiram da seleção validada.");const px=Math.max(1,Math.min(im.w,Math.round(o.w/25.4*dpi))),py=Math.max(1,Math.round(px*im.h/im.w));const c=new OffscreenCanvas(px,py),g=c.getContext("2d");if(!g)taskFail("CAPABILITY","Canvas 2D indisponível.");g.fillStyle="#fff";g.fillRect(0,0,px,py);g.imageSmoothingQuality="high";g.drawImage(bmp,0,0,px,py);const blob=await c.convertToBlob({type:"image/jpeg",quality});if(blob.type!=="image/jpeg")taskFail("CAPABILITY","O navegador não codificou JPEG; geração bloqueada para evitar um stream PDF incompatível.");return{jpeg:new Uint8Array(await blob.arrayBuffer()),px,py};}finally{bmp.close();}}
-async function generateImages(data){requireCanvas();validateLimit(data.limit);const tries=[[200,0.88],[200,0.8],[160,0.8],[160,0.72],[130,0.72],[110,0.65]],MM=72/25.4,total=data.pages.reduce((n,p)=>n+p.length,0);if(!total||total>POLICY.images)taskFail("RESOURCE_LIMIT","Quantidade de imagens fora do limite de 1 a 200.");let pdf;
+async function generateImages(data){requireCanvas();validateLimit(data.limit);const tries=[[200,0.88],[200,0.8],[160,0.8],[160,0.72],[130,0.72],[110,0.65]],MM=72/25.4,total=data.pages.reduce((n,p)=>n+p.length,0);if(!total||total>POLICY.images)taskFail("RESOURCE_LIMIT",`Quantidade de imagens fora do limite de 1 a ${POLICY.images}.`);let pdf;
  for(let k=0;k<tries.length;k++){let done=0,jpegBytes=0;const[dpi,q]=tries[k],out=[];workerProgress({stage:"try",k,state:"run",text:"processando…"});for(const page of data.pages){const images=[];for(const o of page){workerProgress({stage:"image",k,done,total,text:`Tentativa ${k+1}/6: imagem ${done+1}/${total}`});const j=await workerJpeg(o,dpi,q);jpegBytes+=j.jpeg.length;outputGuard(jpegBytes);images.push({...j,x:o.x*MM,y:(297-o.y-o.h)*MM,w:o.w*MM,h:o.h*MM});workerProgress({stage:"image",k,done:++done,total,text:`Tentativa ${k+1}/6: imagem ${done}/${total}`});}out.push({width:210*MM,height:297*MM,items:images});}
  workerProgress({stage:"assemble",k,done:total,total,text:"Montando o PDF em processamento isolado…"});pdf=buildPdf(out);outputGuard(pdf.length);const fits=pdf.length<=data.limit;workerProgress({stage:"try",k,state:fits?"ok":"over",bytes:pdf.length,text:`${mbText(pdf.length,fits?"down":"up")} · ${fits?"dentro":"acima"} do limite`});if(fits){for(let j=k+1;j<tries.length;j++)workerProgress({stage:"try",k:j,state:"skip",text:"não necessária"});break;}}
  return{pdf};
 }
-async function processPdf(data){inputGuard(data.file.size);const bytes=new Uint8Array(await data.file.arrayBuffer());if(!/^%PDF-\d\.\d/.test(b2s(bytes.subarray(0,16))))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");workerProgress({stage:"pdf",text:"Verificando estrutura e tamanhos exatos…"});const source={bytes,doc:null},result=await makeSplitPlan(source,data.options);result.pages=source.doc?source.doc.pages.length:null;result.parts=result.parts.map(p=>({...p,list:p.list?p.list.map(x=>({idx:x.idx})):null}));return result;}
+async function processPdf(data){inputGuard(data.file.size);const bytes=new Uint8Array(await data.file.arrayBuffer());if(!/^%PDF-\d\.\d/.test(b2s(bytes.subarray(0,16))))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");workerProgress({stage:"pdf",text:"Verificando estrutura e tamanhos exatos…"});const source={bytes,doc:null,drop:data.drop||[]},result=await makeSplitPlan(source,data.options);result.pages=source.doc?source.doc.pages.length:null;result.parts=result.parts.map(p=>({...p,list:p.list?p.list.map(x=>({idx:x.idx})):null}));return result;}
 /* ---------- Otimizar PDF (módulo à parte; não altera a criação nem a divisão) ---------- */
 /* Piso de leitura = o mesmo último passo do Criar PDF (110 DPI, qualidade 65%). Passos: [escala relativa, qualidade]; a resolução cai primeiro. */
 const OPT_FLOOR={dpi:110,quality:0.65};
 const OPT_STEPS=[[1,.80],[.94,.79],[.88,.78],[.82,.76],[.76,.74],[.70,.72],[.64,.70],[.58,.69],[.52,.68],[.46,.67],[.40,.66],[.34,.65],[.28,.65],[.22,.65]];
 const OPT_IMG_KEYS=["/Type","/Subtype","/Width","/Height","/ColorSpace","/BitsPerComponent","/Filter","/Length","/Name","/Interpolate"];
-async function optOpen(file){inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!/^%PDF-\d\.\d/.test(b2s(bytes.subarray(0,16))))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");let doc;try{doc=await pdfOpen(bytes);}catch(e){if(e instanceof TaskError)e.message=e.message.replace(/([Dd])ivisão/g,(m,c)=>c==="D"?"Otimização":"otimização");throw e;}return{bytes,doc};}
+async function optOpen(file,drop){inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!/^%PDF-\d\.\d/.test(b2s(bytes.subarray(0,16))))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");let doc;try{doc=await pdfOpen(bytes,{drop});}catch(e){if(e instanceof TaskError)e.message=e.message.replace(/([Dd])ivisão/g,(m,c)=>c==="D"?"Otimização":"otimização");throw e;}return{bytes,doc};}
 const optResolve=(doc,v)=>v&&v.r!==undefined?(doc.cache.get(v.r)||{}).v:v;
 /* Largura (em pt) em que cada imagem é desenhada, acompanhando q/Q/cm; a maior colocação vence (a mais conservadora). */
 function optPlacements(text){
@@ -828,7 +844,7 @@ async function optCollect(bytes,doc){
 }
 async function optScan(data){
  workerProgress({stage:"opt",text:"Analisando imagens e resoluções…"});
- const {bytes,doc}=await optOpen(data.file),{images,pages}=await optCollect(bytes,doc);
+ const {bytes,doc}=await optOpen(data.file,data.drop),{images,pages}=await optCollect(bytes,doc);
  const all=[...images.values()],ok=all.filter(i=>i.ok),reasons={};all.filter(i=>!i.ok).forEach(i=>{reasons[i.reason]=(reasons[i.reason]||0)+1;});
  return{size:bytes.length,imageObjects:all.length,eligible:ok.length,imageBytes:all.reduce((n,i)=>n+i.bytes,0),reasons,
   pages:pages.map(ids=>{const im=ids.map(n=>images.get(n)),good=im.filter(i=>i.ok);return{imgs:im.length,ok:good.length,dpi:good.length?Math.max(...good.map(i=>i.dpi)):0,bytes:im.reduce((n,i)=>n+i.bytes,0),reason:(im.find(i=>!i.ok)||{}).reason||""};})};
@@ -845,7 +861,7 @@ async function optReencode(data,info,nw,nh,quality){
 /* Meta de tamanho: busca (bisseção) o passo MENOS agressivo cujo total cabe na meta; nunca passa do piso de leitura. */
 async function optRun(data){
  const goal=data.target;if(!Number.isSafeInteger(goal)||goal<1)taskFail("INVALID_INPUT","Meta de tamanho inválida.");requireCanvas();
- const {bytes,doc}=await optOpen(data.file),{images,pages}=await optCollect(bytes,doc),todo=[...images.values()].filter(i=>i.ok);
+ const {bytes,doc}=await optOpen(data.file,data.drop),{images,pages}=await optCollect(bytes,doc),todo=[...images.values()].filter(i=>i.ok);
  if(bytes.length<=goal)taskFail("INVALID_INPUT","O PDF já cabe na meta de tamanho; não há o que otimizar.");
  const N=todo.length,last=OPT_STEPS.length-1,planned=2+Math.ceil(Math.log2(OPT_STEPS.length)),units=Math.max(1,N*planned),fits=t=>t<=goal*0.995;let evalNo=0;
  const evaluate=async(k)=>{
@@ -886,7 +902,7 @@ async function optRun(data){
 /* ---------- Juntar PDFs (módulo à parte; reaproveita o leitor conservador e copia os dados das páginas sem recompressão) ---------- */
 const MG_MAX=50;
 const mgReset=()=>{budget.tokens=0;budget.expanded=0;budget.links=0;};
-async function mergeOpen(file){inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!/^%PDF-\d\.\d/.test(b2s(bytes.subarray(0,16))))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");let doc;mgReset();try{doc=await pdfOpen(bytes,{mergeIds:true});}catch(e){if(e instanceof TaskError)e.message=e.message.replace(/([Dd])ivisão/g,(m,c)=>c==="D"?"Junção":"junção");throw e;}return{bytes,doc};}
+async function mergeOpen(file,drop){inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!/^%PDF-\d\.\d/.test(b2s(bytes.subarray(0,16))))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");let doc;mgReset();try{doc=await pdfOpen(bytes,{drop});}catch(e){if(e instanceof TaskError)e.message=e.message.replace(/([Dd])ivisão/g,(m,c)=>c==="D"?"Junção":"junção");throw e;}return{bytes,doc};}
 /* Pré-visualização aproximada: desenha imagens e formas; o texto aparece como blocos cinza. Falhas viram "indisponível"; o PDF final nunca usa essas miniaturas. */
 const MG_THUMB_W=260,MG_THUMB_MAX=300;
 const mgArr=(a,n)=>Array.isArray(a)&&a.length>=n&&a.slice(0,n).every(x=>typeof x==="number"&&Number.isFinite(x))?a.slice(0,n):null;
@@ -970,7 +986,7 @@ async function mgThumb(doc,bytes,page){mgReset();
  const res=mgRes(doc,page.keep["/Resources"]);
  try{await mgDraw(doc,bytes,ctx,text,res&&typeof res==="object"?res:{},0,{ops:0,t0:Date.now()});}catch(e){}
  return await cv.convertToBlob({type:"image/jpeg",quality:0.72});}
-async function mergeScan(data){const {bytes,doc}=await mergeOpen(data.file),n=doc.pages.length,thumbs=[],can=typeof OffscreenCanvas!=="undefined"&&typeof createImageBitmap!=="undefined";
+async function mergeScan(data){const {bytes,doc}=await mergeOpen(data.file,data.drop),n=doc.pages.length,thumbs=[],can=typeof OffscreenCanvas!=="undefined"&&typeof createImageBitmap!=="undefined";
  for(let i=0;i<n;i++){if(!can||i>=MG_THUMB_MAX){thumbs.push(null);continue;}if(i%4===0)workerProgress({stage:"merge",text:`gerando a pré-visualização (${i+1} de ${n})…`});let b=null;try{b=await mgThumb(doc,bytes,doc.pages[i]);}catch(e){b=null;}thumbs.push(b);}
  return{pages:n,version:doc.version,thumbs};}
 const mgNum=(v)=>{if(Number.isInteger(v))return String(v);let t=String(v);if(/e/i.test(t))t=v.toFixed(12).replace(/0+$/,"").replace(/\.$/,"");return t;};
@@ -1003,14 +1019,14 @@ async function mergeRun(data){
  const files=data.files,order=data.order;if(!Array.isArray(files)||files.length<2)taskFail("INVALID_INPUT","Selecione pelo menos 2 PDFs para juntar.");if(files.length>MG_MAX)taskFail("RESOURCE_LIMIT",`Seleção limitada a ${MG_MAX} PDFs.`);
  if(!Array.isArray(order)||!order.length||order.length>POLICY.pages*2)taskFail("INVALID_INPUT","Ordem de páginas inválida.");
  inputGuard(files.reduce((n,f)=>n+f.size,0));const docs=[];
- for(let i=0;i<files.length;i++){workerProgress({stage:"merge",text:`lendo ${files[i].name} (${i+1} de ${files.length})…`});try{const {doc}=await mergeOpen(files[i]);docs.push(doc);}catch(e){if(e instanceof TaskError)e.message=`${files[i].name}: ${e.message}`;throw e;}}
+ for(let i=0;i<files.length;i++){workerProgress({stage:"merge",text:`lendo ${files[i].name} (${i+1} de ${files.length})…`});try{const {doc}=await mergeOpen(files[i],(data.drops||[])[i]);docs.push(doc);}catch(e){if(e instanceof TaskError)e.message=`${files[i].name}: ${e.message}`;throw e;}}
  const seen=new Set();for(const e of order){if(!Array.isArray(e)||e.length!==2||!Number.isInteger(e[0])||!Number.isInteger(e[1])||e[0]<0||e[0]>=docs.length||e[1]<0||e[1]>=docs[e[0]].pages.length)taskFail("INVALID_INPUT","Ordem de páginas inválida.");const key=e[0]+":"+e[1];if(seen.has(key))taskFail("INVALID_INPUT","Ordem de páginas inválida: página repetida.");seen.add(key);}
  workerProgress({stage:"merge",text:"montando o PDF final…"});const pdf=mgBuild(docs,order);
  workerProgress({stage:"merge",text:"conferindo o resultado…"});mgReset();const check=await pdfOpen(pdf);
  if(check.pages.length!==order.length)taskFail("INTERNAL","A conferência do PDF final falhou; nenhuma saída foi liberada.");
  return{pdf,size:pdf.length,pages:order.length};
 }
-self.onmessage=async(event)=>{const {kind,data}=event.data;try{budget.tokens=0;budget.expanded=0;budget.links=0;let result;if(kind==="pdf")result=await processPdf(data);else if(kind==="prepare")result=await prepareImages(data.files,data.existingPixels,data.existing||[]);else if(kind==="generate")result=await generateImages(data);else if(kind==="optscan")result=await optScan(data);else if(kind==="optrun")result=await optRun(data);else if(kind==="mergescan")result=await mergeScan(data);else if(kind==="mergerun")result=await mergeRun(data);else taskFail("INTERNAL","Operação desconhecida.");const transfer=[];if(result.pdf)transfer.push(result.pdf.buffer);if(result.parts)for(const part of result.parts)transfer.push(part.bytes.buffer);self.postMessage({type:"result",result},[...new Set(transfer)]);}catch(e){self.postMessage({type:"error",code:e instanceof TaskError?e.code:"INTERNAL",message:e instanceof TaskError?e.message:"Falha interna no processamento local. Nenhuma saída foi liberada."});}};
+self.onmessage=async(event)=>{const {kind,data}=event.data;try{budget.tokens=0;budget.expanded=0;budget.links=0;let result;if(kind==="pdf")result=await processPdf(data);else if(kind==="prepare")result=await prepareImages(data.files,data.existingPixels,data.existing||[]);else if(kind==="generate")result=await generateImages(data);else if(kind==="optscan")result=await optScan(data);else if(kind==="optrun")result=await optRun(data);else if(kind==="mergescan")result=await mergeScan(data);else if(kind==="mergerun")result=await mergeRun(data);else taskFail("INTERNAL","Operação desconhecida.");const transfer=[];if(result.pdf)transfer.push(result.pdf.buffer);if(result.parts)for(const part of result.parts)transfer.push(part.bytes.buffer);self.postMessage({type:"result",result},[...new Set(transfer)]);}catch(e){self.postMessage({type:"error",code:e instanceof TaskError?e.code:"INTERNAL",features:e instanceof TaskError?e.features:undefined,message:e instanceof TaskError?e.message:"Falha interna no processamento local. Nenhuma saída foi liberada."});}};
 
 
 </script>
@@ -1019,7 +1035,7 @@ self.onmessage=async(event)=>{const {kind,data}=event.data;try{budget.tokens=0;b
 
 /* Limites técnicos preventivos; não são promessa de capacidade do dispositivo. */
 const POLICY=Object.freeze({inputBytes:209715200,outputBytes:419430400,streamBytes:67108864,expandedBytes:268435456,pages:10000,objects:200000,tokens:4000000,links:2000000,depth:256,images:400,imageBytes:52428800,imagePixels:48000000,totalPixels:240000000,timeoutMs:120000});
-class TaskError extends Error {constructor(code,message){super(message);this.name="TaskError";this.code=code;}}
+class TaskError extends Error {constructor(code,message,features){super(message);this.name="TaskError";this.code=code;this.features=features;}}
 const taskFail=(code,message)=>{throw new TaskError(code,message);};
 function parseSize(raw){const text=String(raw).trim();if(!/^(?:\d+)(?:\.\d+)?$/.test(text))taskFail("INVALID_INPUT","Informe um limite numérico de 0,5 a 100 MB, em passos de 0,1.");const n=Number(text);if(!Number.isFinite(n)||n<0.5||n>100||Math.abs(n*10-Math.round(n*10))>1e-8)taskFail("INVALID_INPUT","Limite deve estar entre 0,5 e 100 MB, em passos de 0,1.");return Math.floor(Math.round(n*10)*1048576/10);}
 function parseAttachments(raw){if(!/^\d+$/.test(String(raw).trim()))taskFail("INVALID_INPUT","Máximo de anexos: inteiro de 1 a 100.");const n=Number(raw);if(!Number.isSafeInteger(n)||n<1||n>100)taskFail("INVALID_INPUT","Máximo de anexos: inteiro de 1 a 100.");return n;}
@@ -1122,7 +1138,7 @@ function loadProgress(m){
 
 /* Uma operação ativa; o token identifica a seleção/configuração imutáveis. */
 let activeOperation=null,operationSequence=0,imageRevision=0,downloadInProgress=false,loadState=null;
-const labels={"duplicates":"Decidindo sobre imagens repetidas","loading-images":"Lendo imagens","loading-pdf":"Lendo novo PDF","planning":"Analisando PDF","generating":"Gerando PDF","confirming":"Aguardando decisão sobre excesso","downloading":"Solicitando downloads","optimizing":"Otimizando PDF","merging":"Juntando PDFs"};
+const labels={"duplicates":"Decidindo sobre imagens repetidas","loading-images":"Lendo imagens","loading-pdf":"Lendo novo PDF","planning":"Analisando PDF","generating":"Gerando PDF","confirming":"Aguardando decisão sobre excesso","downloading":"Solicitando downloads","optimizing":"Otimizando PDF","merging":"Juntando PDFs","consent":"Aguardando sua decisão sobre recursos a remover"};
 /* Tamanhos na interface sempre em MB (1 MB = 1.048.576 bytes, o mesmo critério do Explorador de Arquivos do Windows).
    dir "up"/"down" arredonda para cima/baixo, para que um arquivo acima do limite nunca apareça como "igual ao limite". */
 function fmtMB(n,dir){const v=Number(n)/1048576,k=dir==="up"?Math.ceil(v*100-1e-9)/100:dir==="down"?Math.floor(v*100+1e-9)/100:Math.round(v*100)/100;const t=k.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});return Number(n)>0&&t==="0,00"?"menos de 0,01 MB":t+" MB";}
@@ -1158,10 +1174,27 @@ function workerJob(op,kind,data,onProgress=()=>{}){
  const finish=(err,result)=>{if(settled)return;settled=true;clearTimeout(timer);op.cancelHandlers.delete(abort);if(worker)worker.terminate();if(url)URL.revokeObjectURL(url);err?reject(err):resolve(result);};
  const abort=()=>finish(new TaskError("CANCELLED","Processamento encerrado por cancelamento."));op.cancelHandlers.add(abort);
  try{if(typeof Worker==="undefined")throw new TaskError("WORKER_UNAVAILABLE","Este navegador não oferece Web Worker. Nenhum parser será executado na interface.");url=URL.createObjectURL(new Blob([$("workerSource").textContent],{type:"text/javascript"}));worker=new Worker(url);timer=setTimeout(()=>finish(new TaskError("TIMEOUT",`Processamento excedeu ${POLICY.timeoutMs/1000} segundos; o worker foi encerrado.`)),POLICY.timeoutMs);
- worker.onmessage=e=>{if(!operationCurrent(op)){abort();return;}const message=e.data;if(message.type==="progress")onProgress(message);else if(message.type==="result")finish(null,message.result);else if(message.type==="error")finish(new TaskError(message.code,message.message));};
+ worker.onmessage=e=>{if(!operationCurrent(op)){abort();return;}const message=e.data;if(message.type==="progress")onProgress(message);else if(message.type==="result")finish(null,message.result);else if(message.type==="error")finish(new TaskError(message.code,message.message,message.features));};
  worker.onerror=e=>{e.preventDefault();finish(new TaskError("WORKER_UNAVAILABLE","Falha ao iniciar ou executar o worker local. Use um navegador que permita worker blob em arquivo local."));};worker.onmessageerror=()=>finish(new TaskError("INTERNAL","Falha na transferência local do resultado."));worker.postMessage({kind,data});
  }catch(e){finish(e.code?e:new TaskError("WORKER_UNAVAILABLE","O navegador bloqueou o processamento isolado. Nenhuma alternativa insegura foi executada."));}
  });
+}
+/* Relatório pré-análise: lista os recursos que seriam removidos e só segue com o aceite explícito. */
+function askRemovals(op,name,features){
+ operationStage(op,"consent");
+ $("cnText").textContent=`${name}: este PDF tem recursos que esta versão não preserva. Para continuar, eles seriam removidos do resultado:`;
+ $("cnList").replaceChildren(...features.map(f=>{const li=el("li");li.append(el("strong","",f.label),document.createTextNode(" — "+f.effect));return li;}));
+ const chk=$("cnCheck"),yes=$("cnYes");chk.checked=false;yes.disabled=true;chk.onchange=()=>{yes.disabled=!chk.checked;};
+ return new Promise((resolve,reject)=>{let settled=false;const cancel=()=>finish(false);
+  const finish=ok=>{if(settled)return;settled=true;op.cancelHandlers.delete(cancel);closeManagedDialog("consentDlg",false);if(!ok){reject(new TaskError("CANCELLED","Importação cancelada: nada foi removido nem alterado."));return;}resolve(features);};
+  op.cancelHandlers.add(cancel);yes.onclick=()=>finish(true);$("cnNo").onclick=cancel;openManagedDialog("consentDlg","cnNo",cancel,op.returnFocus);});
+}
+async function jobWithConsent(op,kind,data,name,back,onProgress){
+ try{return {result:await workerJob(op,kind,data,onProgress),drop:data.drop||[],features:[]};}
+ catch(e){if(e.code!=="NEEDS_CONSENT")throw e;
+  const features=await askRemovals(op,name,e.features||[]);operationStage(op,back);
+  const drop=[...new Set([...(data.drop||[]),...features.map(f=>f.id)])];
+  return {result:await workerJob(op,kind,{...data,drop},onProgress),drop,features};}
 }
 function cancellablePause(op,ms){ensureCurrent(op);return new Promise((resolve,reject)=>{let timer;const cancel=()=>{clearTimeout(timer);op.cancelHandlers.delete(cancel);reject(new TaskError("CANCELLED","Operação interrompida antes do download."));};op.cancelHandlers.add(cancel);timer=setTimeout(()=>{op.cancelHandlers.delete(cancel);try{ensureCurrent(op);resolve();}catch(e){reject(e);}},ms);});}
 function safeSave(op,bytes,name){ensureCurrent(op);saveBytes(bytes,name);}
@@ -1517,6 +1550,7 @@ function applySplitPlan(source,result,options){
    $("spInfo").textContent=fmtMB(source.size)+" · original intacto";
   } else {
    $("spInfo").textContent=`${result.pages} páginas · original: ${fmtMB(source.size)}`;
+   if(source.dropped&&source.dropped.length)alerts.push({kind:"warn",title:"Recursos removidos do resultado",text:source.dropped.map(f=>f.label).join("; ")+". Removidos com a sua confirmação; a aparência das páginas não muda e o original não é alterado."});
    if(result.parts.length===1&&!result.overPages.length)alerts.push({kind:"info",title:"Resultou em 1 arquivo dentro do limite",text:"O original era maior que o limite. As imagens não foram recomprimidas."});
   }
   if(result.overPages.length){const o=result.overPages,big=o.reduce((m,p)=>p.bytes>m.bytes?p:m,o[0]);alerts.push({kind:"err",title:"Divisão não liberada",text:(o.length===1?`A página ${big.page}, isolada, gera ${fmtFit(big.bytes,result.limit)}, acima do limite de ${fmtMB(result.limit)}.`:`${o.length} páginas, cada uma isolada, passam do limite de ${fmtMB(result.limit)}. A maior é a página ${big.page} (${fmtFit(big.bytes,result.limit)}).`)+" O divisor não corta uma página entre partes. Aumente o limite ou reduza o arquivo antes com o Otimizar PDF."});}
@@ -1542,9 +1576,9 @@ async function loadPdf(file){
  if((spDoc||activeOperation)&&!(await askConfirm({title:"Substituir o PDF?",text:"Substituir a seleção de PDF ou leitura atual? O documento anterior será mantido se a nova leitura falhar ou for cancelada.",yes:"Substituir"})))return;
  if(activeOperation)cancelOperation("Leitura anterior substituída pela nova seleção confirmada.");
  const source=Object.freeze({file,name:file.name.replace(/\.pdf$/i,""),originalName:file.name,size:file.size});const previous=spDoc;const op=beginOperation("loading-pdf",source.originalName,{options});loadOpenPdf(source.originalName);
- try{setMode("pdf",true);const result=await workerJob(op,"pdf",{file,options},m=>{$("loadLine").textContent=source.originalName+" · "+m.text;});ensureCurrent(op);
+ try{setMode("pdf",true);const {result,drop,features}=await jobWithConsent(op,"pdf",{file,options,drop:[]},source.originalName,"loading-pdf",m=>{$("loadLine").textContent=source.originalName+" · "+m.text;});ensureCurrent(op);
  const now=readSplitOptions();if(JSON.stringify(now)!==JSON.stringify(options))throw new TaskError("CANCELLED","Configuração mudou durante a leitura; resultado descartado.");
- spDoc=source;applySplitPlan(source,result,options);setMode("pdf",true);msg("PDF carregado: "+source.originalName+". Confira os avisos antes de baixar.");
+ const loaded=drop.length?Object.freeze({...source,drop,dropped:features}):source;spDoc=loaded;applySplitPlan(loaded,result,options);setMode("pdf",true);msg("PDF carregado: "+source.originalName+". Confira os avisos antes de baixar.");
  }catch(e){if(operationCurrent(op)){if(previous)msg(`Nova importação não aplicada; documento mantido: ${previous.originalName}. [${e.code||"INTERNAL"}] ${e.message}`,true);else showOperationError(op,e);}}
  finally{endOperation(op);}
 }
@@ -1552,7 +1586,7 @@ async function planSplit(){
  if(denyMutation())return;if(!spDoc)return;let options;
  try{options=readSplitOptions();}catch(e){resetSplitOutput();showOperationError(null,e);return;}
  const source=spDoc;resetSplitOutput();const op=beginOperation("planning",source.originalName,{options});
- try{const result=await workerJob(op,"pdf",{file:source.file,options},m=>{$("operationText").textContent=source.originalName+" · "+m.text;});ensureCurrent(op);if(source!==spDoc||JSON.stringify(readSplitOptions())!==JSON.stringify(options))throw new TaskError("CANCELLED","O documento ou a configuração mudou; resultado descartado.");applySplitPlan(source,result,options);msg("Plano conferido pelo tamanho real dos arquivos.");}
+ try{const {result,drop,features}=await jobWithConsent(op,"pdf",{file:source.file,options,drop:source.drop||[]},source.originalName,"planning",m=>{$("operationText").textContent=source.originalName+" · "+m.text;});ensureCurrent(op);if(source!==spDoc||JSON.stringify(readSplitOptions())!==JSON.stringify(options))throw new TaskError("CANCELLED","O documento ou a configuração mudou; resultado descartado.");const src=drop.length!==(source.drop||[]).length?Object.freeze({...source,drop,dropped:(source.dropped||[]).concat(features)}):source;spDoc=src;applySplitPlan(src,result,options);msg("Plano conferido pelo tamanho real dos arquivos.");}
  catch(e){if(operationCurrent(op)){resetSplitOutput();$("spSummary").textContent="Nenhuma parte liberada.";showSplitAlerts([{kind:"err",title:"Não foi possível analisar o PDF",text:`[${e.code||"INTERNAL"}] ${e.message} O original permanece intacto.`}]);showOperationError(op,e);}}
  finally{endOperation(op);}
 }
@@ -1635,12 +1669,12 @@ async function loadOpt(file){
  if((optDoc||activeOperation)&&!(await askConfirm({title:"Substituir o PDF?",text:"Substituir o PDF atual? O documento anterior será mantido se a nova leitura falhar ou for cancelada.",yes:"Substituir"})))return;
  if(activeOperation)cancelOperation("Leitura anterior substituída pela nova seleção confirmada.");
  const source=Object.freeze({file,name:file.name.replace(/\.pdf$/i,""),originalName:file.name,size:file.size}),previous=optDoc,op=beginOperation("loading-pdf",source.originalName);loadOpenPdf(source.originalName);
- try{setMode("opt",true);const result=await workerJob(op,"optscan",{file},m=>{$("loadLine").textContent=source.originalName+" · "+m.text;});ensureCurrent(op);
-  optDoc=source;optScanRes=result;optOut=null;optRes=null;
+ try{setMode("opt",true);const {result,drop,features}=await jobWithConsent(op,"optscan",{file,drop:[]},source.originalName,"loading-pdf",m=>{$("loadLine").textContent=source.originalName+" · "+m.text;});ensureCurrent(op);
+  optDoc=drop.length?Object.freeze({...source,drop,dropped:features}):source;optScanRes=result;optOut=null;optRes=null;
   $("optName").textContent=source.originalName;$("optInfo").textContent=`${fmtMB(result.size)} · ${result.pages.length} ${result.pages.length===1?"página":"páginas"}`;
   const top=Object.entries(result.reasons).sort((a,b)=>b[1]-a[1])[0];
   $("optNote").textContent=result.eligible?`${result.eligible} de ${result.imageObjects} imagens podem ser otimizadas.`:`Nenhuma imagem deste PDF pode ser otimizada nesta versão${top?` (motivo mais comum: ${top[0]})`:""}. O arquivo não foi alterado.`;
-  optTargetNote();buildOptTable();showOptResult();setMode("opt",true);{const tb=optTargetBytes();msg("PDF analisado: "+source.originalName+"."+(tb!==null&&result.size<=tb?` Ele já está dentro da meta de ${fmtMB(tb)}; não há o que otimizar.`:""));}
+  if(features.length)$("optNote").textContent+=" Recursos removidos do resultado (com a sua confirmação): "+features.map(f=>f.label).join("; ")+".";optTargetNote();buildOptTable();showOptResult();setMode("opt",true);{const tb=optTargetBytes();msg("PDF analisado: "+source.originalName+"."+(tb!==null&&result.size<=tb?` Ele já está dentro da meta de ${fmtMB(tb)}; não há o que otimizar.`:""));}
  }catch(e){if(operationCurrent(op)){if(previous)msg(`Nova importação não aplicada; documento mantido: ${previous.originalName}. [${e.code||"INTERNAL"}] ${e.message}`,true);else showOperationError(op,e);}}
  finally{endOperation(op);}
 }
@@ -1650,7 +1684,7 @@ async function runOpt(){
  if(optScanRes.size<=target){msg("O PDF já cabe na meta de tamanho.");return;}
  const source=optDoc;optResetResult();
  const op=beginOperation("optimizing",source.originalName);optProgressOpen(source.originalName);
- try{const res=await workerJob(op,"optrun",{file:source.file,target},optProgress);ensureCurrent(op);
+ try{const res=await workerJob(op,"optrun",{file:source.file,target,drop:source.drop||[]},optProgress);ensureCurrent(op);
   optRes=res;optOut=res.pdf||null;buildOptTable();showOptResult();
   msg(!res.pdf?"Não foi possível reduzir acima do piso de leitura. Nenhum arquivo novo foi gerado.":res.reached?`PDF otimizado: ${fmtMB(res.before)} → ${fmtMB(res.after)}. Confira a nitidez antes de enviar.`:`Meta não atingida: menor tamanho possível ${fmtMB(res.after,"up")}. Confira a nitidez antes de enviar.`);
  }catch(e){if(operationCurrent(op))showOperationError(op,e);}
@@ -1739,9 +1773,9 @@ async function addMergePdfs(list){
   op=beginOperation("loading-pdf",`${files.length} arquivo(s)`);loadOpenPdf(files[0].name);setMode("mrg",true);
   const scanned=[];
   for(let i=0;i<files.length;i++){const file=files[i];$("loadLine").textContent=`${file.name} · lendo ${i+1} de ${files.length}…`;
-   let r;try{r=await workerJob(op,"mergescan",{file},m=>{$("loadLine").textContent=`${file.name} · ${m.text}`;});}catch(err){if(err instanceof TaskError&&err.code!=="CANCELLED")err.message=`${file.name}: ${err.message} Nenhum arquivo deste lote foi adicionado.`;throw err;}
-   ensureCurrent(op);scanned.push({file,r});}
-  ensureCurrent(op);const added=scanned.map(({file,r},i)=>({id:`${op.id}-${i}-${Date.now()}`,file,name:file.name,size:file.size,pages:r.pages,thumbs:r.thumbs.map(b=>b?URL.createObjectURL(b):"")}));
+   let r,dr=[],df=[];try{const j=await jobWithConsent(op,"mergescan",{file,drop:[]},file.name,"loading-pdf",m=>{$("loadLine").textContent=`${file.name} · ${m.text}`;});r=j.result;dr=j.drop;df=j.features;}catch(err){if(err instanceof TaskError&&err.code!=="CANCELLED")err.message=`${file.name}: ${err.message} Nenhum arquivo deste lote foi adicionado.`;throw err;}
+   ensureCurrent(op);scanned.push({file,r,dr,df});}
+  ensureCurrent(op);const added=scanned.map(({file,r,dr,df},i)=>({drop:dr,dropped:df,id:`${op.id}-${i}-${Date.now()}`,file,name:file.name,size:file.size,pages:r.pages,thumbs:r.thumbs.map(b=>b?URL.createObjectURL(b):"")}));
   mgItems.push(...added);for(const f of added)for(let p=0;p<f.pages;p++)mgOrder.push({f:f.id,p});
   msg(`${added.length} PDF(s) adicionado(s). ${mgFileOrder().length} na seleção, com ${mgOrder.length} ${pgWord(mgOrder.length)} no total.`);
  }catch(e){if(!op||operationCurrent(op))showOperationError(op,e);}
@@ -1751,7 +1785,7 @@ async function mgRunMerge(){
  if(denyMutation())return;if(mgFileOrder().length<2){warn("Adicione pelo menos 2 PDFs para juntar.");return;}
  const batch=mgItems.slice(),snap=JSON.stringify(mgOrder),order=mgOrder.map(o=>[batch.indexOf(mgFile(o.f)),o.p]),expected=mgOrder.length,op=beginOperation("merging",`${batch.length} arquivos`);
  try{
-  const result=await workerJob(op,"mergerun",{files:batch.map(i=>i.file),order},m=>{$("operationText").textContent="Juntando PDFs · "+m.text;});ensureCurrent(op);
+  const result=await workerJob(op,"mergerun",{files:batch.map(i=>i.file),order,drops:batch.map(i=>i.drop||[])},m=>{$("operationText").textContent="Juntando PDFs · "+m.text;});ensureCurrent(op);
   if(JSON.stringify(mgOrder)!==snap)throw new TaskError("CANCELLED","A seleção ou a ordem mudou durante a junção; resultado descartado.");
   if(result.pages!==expected)throw new TaskError("INTERNAL","Falha de conferência: a contagem de páginas não confere; nenhum download foi solicitado.");
   const name=`PDFJuntado__${new Date().toLocaleDateString("sv-SE")}.pdf`;safeSave(op,result.pdf,name);

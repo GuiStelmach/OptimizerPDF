@@ -11,7 +11,7 @@ Aplicação web offline para organizar imagens, juntar e dividir PDFs e reduzir 
 
 Teste online: [abrir no GitHub Pages](https://guistelmach.github.io/OptimizerPDF/)
 
-Versão atual: 1.13.0  
+Versão atual: 1.14.0  
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 
 ---
@@ -56,6 +56,8 @@ O projeto é entregue em um único arquivo HTML com JavaScript e CSS puros, sem 
 - Otimização de PDFs existentes com comparação antes/depois e meta de tamanho.
 - Piso de leitura para não degradar excessivamente arquivos que precisam permanecer legíveis.
 - Bloqueio de operações com arquivos incompatíveis e mensagens claras sobre o motivo.
+- Aceita PDFs com `/ID`, metadados, idioma e preferências de visualização (preservados ao dividir e otimizar).
+- Relatório antes de remover recursos que não mudam a aparência (marcadores, rótulos de página, nomes e anexos, ação ao abrir, estrutura de acessibilidade): o app lista cada um e só continua sem eles após o aceite explícito do usuário. O original nunca é alterado.
 - Detecção local de imagens repetidas por conteúdo, evitando duplicações desnecessárias no mesmo lote ou na seleção já carregada.
 
 ## Detecção de imagens repetidas
@@ -205,7 +207,7 @@ O app depende de recursos do navegador como `createImageBitmap`, `canvas.toBlob`
 - A página é fixada em A4, em retrato.
 - O layout da criação de PDF limita o máximo de duas linhas por página.
 - Formatos que o navegador não consegue decodificar, como HEIC em alguns navegadores, podem ser rejeitados.
-- PDFs protegidos por senha, com formulários, anotações ou revisões incrementais podem ser bloqueados pela operação de junção, divisão ou otimização.
+- PDFs protegidos por senha, com formulários, anotações, links, assinaturas, camadas ou revisões incrementais continuam bloqueados pela junção, divisão e otimização. Marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade são removidos somente com confirmação.
 - Na junção, o resultado soma os tamanhos dos arquivos de origem (não há compressão); se ficar grande, use `Dividir PDF` ou `Otimizar PDF`. A seleção é limitada a 50 PDFs, e as miniaturas são geradas para as 300 primeiras páginas de cada arquivo (as demais entram normalmente no PDF final, sem miniatura).
 - PDFs extremamente grandes ou com muitas páginas aumentam o uso de memória e o tempo de processamento.
 
@@ -223,6 +225,7 @@ O app depende de recursos do navegador como `createImageBitmap`, `canvas.toBlob`
 
 | Versão | Mudanças principais |
 |---|---|
+| 1.14.0 | Fase 1 de aceitação de mais PDFs: `/ID`, metadados, idioma e preferências preservados; relatório com aceite para remover marcadores, rótulos, nomes/anexos, ação ao abrir e estrutura de acessibilidade; mensagens de limite alinhadas à política real. |
 | 1.13.0 | Indicador de etapas (Selecionar, Organizar/Planejar/Meta, Gerar/Baixar/Conferir) em todas as ferramentas, somente leitura. |
 | 1.12.0 | Novo layout: menu lateral recolhível, cartões da tela inicial com selos, erros e confirmações em pop-up e notificações temporárias em fila. O histórico segue desativado e oculto, com o código preservado. |
 | 1.11.0 | Juntar PDFs com pré-visualização em miniaturas e reorganização página a página por arraste, com botões ↑ ↓ como alternativa e restauração da ordem original. |
