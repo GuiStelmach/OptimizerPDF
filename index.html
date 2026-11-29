@@ -2,7 +2,7 @@
 Projeto: OptimizerPDF
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 Finalidade: organização de imagens e geração, junção, divisão e otimização de documentos PDF, como alternativa ao Word (100% offline, sem bibliotecas).
-Versão: 1.16.0 (Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
+Versão: 1.17.0 (Fase 4: formulários achatados ao dividir e juntar, com confirmação; assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; formulários XFA bloqueados; versão anterior 1.16.0: Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -493,7 +493,7 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 <ul>
 <li>Escolha <b>Juntar PDFs</b> e selecione 2 ou mais arquivos (ou solte-os na página). As páginas aparecem em miniaturas: arraste para reorganizar, ou use ↑ ↓ (mover uma página) e os botões da lista de arquivos (mover o arquivo inteiro).</li>
 <li>O PDF final reúne todas as páginas, na ordem das miniaturas. As páginas são copiadas como estão, sem recompressão: a qualidade e o layout não mudam. A miniatura é só uma prévia aproximada (imagens e formas aparecem; textos viram blocos cinza).</li>
-<li>PDFs protegidos por senha, ou com formulários ou camadas, são bloqueados e o aplicativo informa o motivo. O título e o autor dos originais não são copiados.</li>
+<li>PDFs protegidos por senha, assinados, com formulários dinâmicos (XFA) ou com camadas são bloqueados e o aplicativo informa o motivo. O título e o autor dos originais não são copiados.</li>
 <li>O nome padrão do arquivo é <code>PDFJuntado__AAAA-MM-DD.pdf</code>. Se o resultado ficar grande, use o Dividir PDF ou o Otimizar PDF.</li>
 </ul>
 <h3>Dividir um PDF existente</h3>
@@ -501,7 +501,7 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 <li>Escolha <b>Dividir PDF existente</b> ou solte o PDF na página.</li>
 <li>Se o arquivo já couber no limite, ele é baixado intacto. Se não couber, é dividido em partes, sem recompressão das imagens.</li>
 <li>Se uma única página passar do limite, a divisão não é liberada. Aumente o limite ou reduza o arquivo antes com o Otimizar PDF.</li>
-<li>PDFs protegidos por senha ou com formulários não podem ser divididos. O aplicativo informa o motivo.</li>
+<li>PDFs protegidos por senha, assinados ou com formulários dinâmicos (XFA) não podem ser divididos. O aplicativo informa o motivo.</li>
 <li><b>Máx. de anexos</b> é só um aviso: se houver mais partes do que o definido, o app pede confirmação antes do download em lote.</li>
 </ul>
 <h3>Otimizar um PDF existente</h3>
@@ -509,7 +509,7 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 <li>Escolha <b>Otimizar PDF</b>, selecione o arquivo e informe a <b>meta de tamanho</b> em MB. O app reduz primeiro a resolução e depois a qualidade, só até onde precisa.</li>
 <li>Há um piso para preservar a leitura (110 DPI e qualidade 65 %, o mesmo do Criar PDF). Se a meta não puder ser atingida acima do piso, o app informa o menor tamanho possível. Compare o antes e o depois antes de baixar.</li>
 <li>O original nunca é alterado: o resultado é um arquivo novo, com final <code>_otimizado</code>.</li>
-<li>Nesta versão são reduzidas as imagens JPEG do PDF. Arquivos com outros formatos de imagem ou com senha são informados e não são alterados. Marcadores, links, formulários e camadas são mantidos; PDFs assinados digitalmente não são otimizados.</li>
+<li>Nesta versão são reduzidas as imagens JPEG do PDF. Arquivos com outros formatos de imagem ou com senha são informados e não são alterados. Marcadores, links, formulários e camadas são mantidos; PDFs assinados só são otimizados com a sua confirmação, e a assinatura fica inválida.</li>
 </ul>
 <h3>PDFs com recursos extras</h3>
 <ul>
@@ -517,7 +517,8 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 <li>Se o PDF tiver marcadores, rótulos de página, nomes e anexos, ação ao abrir ou estrutura de acessibilidade, o app lista esses recursos e só continua sem eles depois do seu aceite. A aparência das páginas não muda.</li>
 <li>PDFs salvos por atualização incremental (Acrobat), linearizados ("Fast Web View"), com lixo antes do cabeçalho ou com tabela de referências danificada agora são lidos; se a tabela foi reconstruída, o app avisa.</li>
 <li>Ao dividir e ao juntar, links externos (URL), carimbos e comentários são mantidos; links internos são removidos, com aviso. As camadas são preservadas ao dividir.</li>
-<li>Formulários, assinaturas digitais e senha continuam bloqueados, com explicação. Camadas bloqueiam apenas a junção.</li>
+<li>Formulários: ao dividir e ao juntar, os campos são achatados (viram conteúdo fixo, com o preenchimento visível) depois do seu aceite; o Otimizar mantém os campos editáveis.</li>
+<li>Assinaturas digitais bloqueiam dividir e juntar; no Otimizar só seguem com sua confirmação, e a assinatura fica inválida. Senha e formulários dinâmicos (XFA) continuam bloqueados. Camadas bloqueiam apenas a junção.</li>
 </ul>
 <h3>Privacidade</h3>
 <ul>
@@ -643,8 +644,8 @@ async function decodedStream(o,u8,columns,res) {
 }
 const unsupportedNames={"/Annots":"anotações, links ou carimbos","/AcroForm":"formulários","/Outlines":"marcadores","/StructTreeRoot":"estrutura de acessibilidade","/MarkInfo":"marcação estrutural","/Names":"nomes, destinos ou anexos","/PageLabels":"rótulos de páginas","/OpenAction":"ações do documento","/Perms":"permissões ou assinaturas","/OCProperties":"camadas (conteúdo opcional)"};
 /* Recursos que não mudam a aparência das páginas e podem ser removidos do RESULTADO, somente com confirmação do usuário (id do grupo => rótulo e consequência). */
-const REMOVABLE={"/Outlines":"outlines","/PageLabels":"labels","/Names":"names","/OpenAction":"open","/StructTreeRoot":"tags","/MarkInfo":"tags","/StructParents":"tags","/Tabs":"tags","/Dests":"names"};
-const REMOVABLE_INFO={outlines:["Marcadores (índice lateral)","O painel de marcadores deixa de existir. As páginas não mudam."],labels:["Rótulos de página","A numeração mostrada no leitor (i, ii, A-1…) passa a ser 1, 2, 3…"],names:["Nomes, destinos e anexos","Destinos nomeados e arquivos anexados ao PDF são removidos."],open:["Ação ao abrir","O PDF deixa de abrir em uma página, zoom ou ação específica."],tags:["Estrutura de acessibilidade (PDF com tags)","Leitores de tela perdem a estrutura de leitura. A aparência não muda."]};
+const REMOVABLE={"/Outlines":"outlines","/PageLabels":"labels","/Names":"names","/OpenAction":"open","/StructTreeRoot":"tags","/MarkInfo":"tags","/StructParents":"tags","/Tabs":"tags","/Dests":"names","/AcroForm":"form"};
+const REMOVABLE_INFO={outlines:["Marcadores (índice lateral)","O painel de marcadores deixa de existir. As páginas não mudam."],labels:["Rótulos de página","A numeração mostrada no leitor (i, ii, A-1…) passa a ser 1, 2, 3…"],names:["Nomes, destinos e anexos","Destinos nomeados e arquivos anexados ao PDF são removidos."],open:["Ação ao abrir","O PDF deixa de abrir em uma página, zoom ou ação específica."],form:["Formulários (campos preenchíveis)","Os campos viram conteúdo fixo da página: o que está preenchido continua visível, mas deixa de ser editável. Campos sem aparência salva não aparecem."],sig:["Assinatura digital","A assinatura será invalidada: o arquivo otimizado é um documento novo e os leitores a mostrarão como inválida."],tags:["Estrutura de acessibilidade (PDF com tags)","Leitores de tela perdem a estrutura de leitura. A aparência não muda."]};
 function guardKeys(d,allowed,where,ctx) {if(ctx&&ctx.full)return;for(const k of Object.keys(d)){if(allowed.includes(k))continue;const g=REMOVABLE[k];if(g&&ctx){if(!ctx.drops.has(g))ctx.pending.set(g,REMOVABLE_INFO[g]);continue;}pdfFail(`Divisão bloqueada para preservar ${unsupportedNames[k]||k} (${where}). Este recurso ainda não é reescrito por esta versão. O original permanece intacto.`);}}
 async function pdfOpenCore(u8,opts={},rebuild=false) {
  inputGuard(u8.length);
@@ -705,27 +706,56 @@ async function pdfOpenCore(u8,opts={},rebuild=false) {
  if(rebuild)for(const n of stmList){try{const o=await get(n);if(!dict(o.v)||o.v["/Type"]!=="/ObjStm")continue;const d=b2s(await decodedStream(o,u8,undefined,get)),first=o.v["/First"],count=o.v["/N"];if(!Number.isInteger(first)||!Number.isInteger(count)||count<0||count>POLICY.objects)continue;const nums=d.slice(0,first).trim().split(/\s+/).map(Number);for(let i=0;i<count&&i*2<nums.length;i++)if(Number.isSafeInteger(nums[i*2])&&!X.has(nums[i*2]))X.set(nums[i*2],{t:2,stm:n,idx:i,g:0});}catch(e){if(e instanceof TaskError&&e.code==="RESOURCE_LIMIT")throw e;}}
  const root=await get(td["/Root"]),catalog=root.v;
  if(!dict(catalog)||catalog["/Type"]!=="/Catalog")pdfFail("Catálogo inválido.");guardKeys(catalog,["/Type","/Pages","/Version","/Metadata","/Lang","/ViewerPreferences","/PageMode",...(opts.merge?[]:["/OCProperties"])],"catálogo",ctx);
- if(opts.full){let af=catalog["/AcroForm"];if(af&&af.r!==undefined)af=(await get(af)).v;if(catalog["/Perms"]!==undefined||(dict(af)&&af["/SigFlags"]))pdfFail("Otimização bloqueada para preservar assinaturas digitais: reescrever o arquivo as invalidaria. O original permanece intacto.");}
+ {let af=catalog["/AcroForm"];if(af&&af.r!==undefined)af=(await get(af)).v;const signed=catalog["/Perms"]!==undefined||(dict(af)&&af["/SigFlags"]);
+  if(opts.full){if(signed&&!drops.has("sig"))ctx.pending.set("sig",REMOVABLE_INFO.sig);}
+  else{if(signed)pdfFail("Divisão bloqueada para preservar assinaturas digitais: reescrever o arquivo as invalidaria. O Otimizar PDF permite continuar com confirmação. O original permanece intacto.");
+   if(dict(af)&&af["/XFA"]!==undefined)pdfFail("Divisão bloqueada para preservar formulários XFA (dinâmicos): o achatamento deixaria páginas em branco. O original permanece intacto.");}}
  const extras=Object.create(null);
  for(const k of opts.full?[]:["/Metadata","/Lang","/ViewerPreferences","/PageMode","/OCProperties"]){const v=catalog[k];if(v===undefined)continue;const ref=!!v&&typeof v==="object"&&v.r!==undefined;
   const ok=k==="/Metadata"?ref:k==="/PageMode"?typeof v==="string"&&/^\/[A-Za-z]+$/.test(v):k==="/Lang"?ref||(!!v&&typeof v==="object"&&v.s!==undefined):ref||dict(v);
   if(!ok)pdfFail(`Entrada ${k} do catálogo em formato não reconhecido; divisão bloqueada para preservar a integridade. O original permanece intacto.`);extras[k]=v;}
  if(catalog["/Version"]!==undefined&&(typeof catalog["/Version"]!=="string"||!/^\/\d\.\d$/.test(catalog["/Version"])))pdfFail("Versão de catálogo indireta ou não reconhecida; divisão bloqueada.");
- let linksRemoved=0;const pages=[],tree=new Set(),inherited=["/Resources","/MediaBox","/CropBox","/Rotate"];
+ let nextSyn=Number(td["/Size"])||0;for(const n of X.keys())nextSyn=Math.max(nextSyn,n+1);let linksRemoved=0;const pages=[],tree=new Set(),inherited=["/Resources","/MediaBox","/CropBox","/Rotate"];
+ const nums=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(x=>typeof x==="number"&&Number.isFinite(x));
+ async function widgetFlat(v){
+  const F=v["/F"];if(typeof F==="number"&&(F&34))return null;
+  let ap=v["/AP"];if(ap&&ap.r!==undefined)ap=(await get(ap)).v;if(!dict(ap)||ap["/N"]===undefined)return null;
+  let N=ap["/N"],ref=null,st=null;
+  if(N&&N.r!==undefined){const t=await get(N);if(t.ds>=0){st=t;ref=N;}else N=t.v;}
+  if(!st){if(!dict(N))return null;const as=v["/AS"];if(typeof as!=="string"||!N[as]||N[as].r===undefined)return null;ref=N[as];st=await get(ref);if(!(st.ds>=0))return null;}
+  const bb=st.v["/BBox"],mt=st.v["/Matrix"]||[1,0,0,1,0,0],r=v["/Rect"];if(!nums(bb,4)||!nums(mt,6)||!nums(r,4))return null;
+  const pts=[[bb[0],bb[1]],[bb[2],bb[1]],[bb[0],bb[3]],[bb[2],bb[3]]].map(([x,y])=>[mt[0]*x+mt[2]*y+mt[4],mt[1]*x+mt[3]*y+mt[5]]),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+  const tx0=Math.min(...xs),ty0=Math.min(...ys),w=Math.max(...xs)-tx0,h=Math.max(...ys)-ty0,rx0=Math.min(r[0],r[2]),ry0=Math.min(r[1],r[3]);if(!(w>0&&h>0))return null;
+  const sx=Math.abs(r[2]-r[0])/w,sy=Math.abs(r[3]-r[1])/h;return{ref,m:[sx,0,0,sy,rx0-tx0*sx,ry0-ty0*sy].map(x=>String(Number(x.toFixed(5))))};
+ }
+ async function flatten(keep,flats){
+  let res=keep["/Resources"];if(res&&res.r!==undefined)res=(await get(res)).v;
+  const nres={...(dict(res)?res:{})};let xo=nres["/XObject"];if(xo&&xo.r!==undefined)xo=(await get(xo)).v;const nxo={...(dict(xo)?xo:{})};
+  flats.forEach((f,i)=>{nxo["/OPFlat"+i]=f.ref;});nres["/XObject"]=nxo;keep["/Resources"]=nres;
+  let c=keep["/Contents"];if(c&&c.r!==undefined){const o=await get(c);if(Array.isArray(o.v))c=o.v;}
+  const orig=Array.isArray(c)?c:c?[c]:[];
+  const mk=(txt)=>{const n=nextSyn++,b=s2b(txt),head=s2b(`${n} 0 obj\n<</Length ${b.length}>>\nstream\n`),raw=cat3(head,b,s2b("\nendstream\nendobj"));X.set(n,{t:1,off:-1,g:0});cache.set(n,{n,g:0,v:{"/Length":b.length},raw,off:0,ds:head.length,de:head.length+b.length});return{r:n,g:0};};
+  keep["/Contents"]=[mk("q\n"),...orig,mk("Q\n"+flats.map((f,i)=>`q ${f.m.join(" ")} cm /OPFlat${i} Do Q`).join("\n")+"\n")];
+ }
  async function cleanAnnots(keep,pn){
   const bad=(m)=>pdfFail(`Divisão bloqueada para preservar ${m} (página ${pn}). Este recurso ainda não é reescrito por esta versão. O original permanece intacto.`);
   let arr=keep["/Annots"];if(arr&&arr.r!==undefined)arr=(await get(arr)).v;
   if(!Array.isArray(arr))bad("anotações em formato não suportado");
-  const out=[];
+  const out=[],flats=[];
   for(const ref of arr){
    if(!ref||ref.r===undefined)bad("anotações embutidas na página");
    const o=await get(ref),v=o.v;if(!dict(v))bad("anotações inválidas");
-   if(v["/Subtype"]==="/Widget")bad("formulários (campos na página)");
+   if(v["/Subtype"]==="/Widget"){
+    let ft=v["/FT"];if(ft===undefined&&v["/Parent"]&&v["/Parent"].r!==undefined){const p=(await get(v["/Parent"])).v;if(dict(p))ft=p["/FT"];}
+    if(ft==="/Sig")bad("assinaturas digitais (reescrever invalidaria a assinatura)");
+    if(!drops.has("form")){ctx.pending.set("form",REMOVABLE_INFO.form);continue;}
+    const f=await widgetFlat(v);if(f)flats.push(f);continue;}
    let act=v["/A"];if(act&&act.r!==undefined)act=(await get(act)).v;
    if(v["/Subtype"]==="/Link"&&(v["/Dest"]!==undefined||(act!==undefined&&!(dict(act)&&act["/S"]==="/URI")))){linksRemoved++;continue;}
    if(v["/P"]!==undefined||v["/StructParent"]!==undefined){const nv={...v};delete nv["/P"];delete nv["/StructParent"];o.v=nv;o.rawFix=s2b(`${o.n} ${o.g} obj\n${ser(nv)}\nendobj`);}
    out.push(ref);}
   if(out.length)keep["/Annots"]=out;else delete keep["/Annots"];
+  if(flats.length)await flatten(keep,flats);
  }
  async function walk(ref,inh,depth=0) {
   if(depth>POLICY.depth)taskFail("RESOURCE_LIMIT",`Árvore de páginas excede ${POLICY.depth} níveis.`);
