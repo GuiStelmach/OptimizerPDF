@@ -11,7 +11,7 @@ Aplicação web offline para organizar imagens, juntar e dividir PDFs e reduzir 
 
 Teste online: [abrir no GitHub Pages](https://guistelmach.github.io/OptimizerPDF/)
 
-Versão atual: 1.17.0  
+Versão atual: 1.18.0  
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 
 ---
@@ -57,6 +57,7 @@ O projeto é entregue em um único arquivo HTML com JavaScript e CSS puros, sem 
 - Piso de leitura para não degradar excessivamente arquivos que precisam permanecer legíveis.
 - Bloqueio de operações com arquivos incompatíveis e mensagens claras sobre o motivo.
 - Otimizar copia o PDF inteiro e troca só as imagens, mantendo marcadores, links, formulários e camadas (PDFs assinados só seguem com confirmação, e a assinatura fica inválida). Dividir e Juntar mantêm links externos, carimbos e comentários e removem links internos com aviso.
+- Abre PDFs com senha (RC4 40/128, AES-128 e AES-256): pede a senha de abertura e a confirmação de autorização, e gera o resultado sem criptografia. PDFs só com restrição de edição/impressão também exigem a confirmação.
 - Dividir e Juntar achatam formulários comuns (o preenchimento continua visível) depois do aceite do usuário; assinaturas digitais e formulários XFA continuam bloqueados.
 - Lê PDFs salvos por atualização incremental, linearizados, com lixo antes do `%PDF-`, com `/Length` incorreto ou com tabela xref danificada (reconstruída com aviso).
 - Aceita PDFs com `/ID`, metadados, idioma e preferências de visualização (preservados ao dividir e otimizar).
@@ -104,7 +105,7 @@ Nome padrão do arquivo de saída: `PDFGerado__AAAA-MM-DD.pdf`.
 
 Nome padrão do arquivo de saída: `PDFJuntado__AAAA-MM-DD.pdf`.
 
-As páginas são copiadas sem recompressão, então a aparência do documento não muda; só a ordem escolhida é aplicada. As miniaturas são uma prévia aproximada (imagens e formas aparecem; textos viram blocos cinza) e servem apenas para identificar as páginas: o PDF final usa as páginas originais. O título e o autor dos documentos de origem não são copiados. PDFs protegidos por senha, assinados, com formulários XFA ou camadas são bloqueados com explicação, em vez de terem esses recursos removidos.
+As páginas são copiadas sem recompressão, então a aparência do documento não muda; só a ordem escolhida é aplicada. As miniaturas são uma prévia aproximada (imagens e formas aparecem; textos viram blocos cinza) e servem apenas para identificar as páginas: o PDF final usa as páginas originais. O título e o autor dos documentos de origem não são copiados. PDFs assinados, com formulários XFA ou camadas são bloqueados com explicação, em vez de terem esses recursos removidos.
 
 ### 3) Dividir um PDF existente
 
@@ -210,7 +211,7 @@ O app depende de recursos do navegador como `createImageBitmap`, `canvas.toBlob`
 - A página é fixada em A4, em retrato.
 - O layout da criação de PDF limita o máximo de duas linhas por página.
 - Formatos que o navegador não consegue decodificar, como HEIC em alguns navegadores, podem ser rejeitados.
-- PDFs protegidos por senha, assinados digitalmente ou com formulários XFA continuam bloqueados na divisão e na junção (camadas, só na junção). Formulários comuns são achatados, com confirmação, e perdem a edição. Marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade são removidos somente com confirmação.
+- PDFs assinados digitalmente ou com formulários XFA continuam bloqueados na divisão e na junção (camadas, só na junção). Formulários comuns são achatados, com confirmação, e perdem a edição. Marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade são removidos somente com confirmação.
 - Na junção, o resultado soma os tamanhos dos arquivos de origem (não há compressão); se ficar grande, use `Dividir PDF` ou `Otimizar PDF`. A seleção é limitada a 50 PDFs, e as miniaturas são geradas para as 300 primeiras páginas de cada arquivo (as demais entram normalmente no PDF final, sem miniatura).
 - PDFs extremamente grandes ou com muitas páginas aumentam o uso de memória e o tempo de processamento.
 
@@ -228,6 +229,7 @@ O app depende de recursos do navegador como `createImageBitmap`, `canvas.toBlob`
 
 | Versão | Mudanças principais |
 |---|---|
+| 1.18.0 | Fase 5: PDFs com senha (RC4 40/128, AES-128, AES-256) abertos com a senha e confirmação de autorização; resultado sem criptografia. |
 | 1.17.0 | Fase 4: formulários achatados ao dividir e juntar (com confirmação); assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; XFA bloqueado. |
 | 1.16.0 | Fase 3: Otimizar em cópia integral (mantém marcadores, links, formulários, camadas); Dividir e Juntar com anotações e links externos preservados, links internos removidos com aviso; camadas preservadas ao dividir. |
 | 1.15.0 | Fase 2 de aceitação de mais PDFs: cadeia `/Prev` e `/XRefStm` (incrementais e linearizados), cabeçalho deslocado, `/Length` incorreto tolerado, reconstrução da xref com aviso, preditor TIFF e `/DecodeParms` indireto. |
