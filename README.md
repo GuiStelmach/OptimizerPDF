@@ -11,7 +11,7 @@ Aplicação web offline para organizar imagens, juntar e dividir PDFs e reduzir 
 
 Teste online: [abrir no GitHub Pages](https://guistelmach.github.io/OptimizerPDF/)
 
-Versão atual: 1.19.0  
+Versão atual: 1.20.0  
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 
 ---
@@ -57,6 +57,7 @@ O projeto é entregue em um único arquivo HTML com JavaScript e CSS puros, sem 
 - Piso de leitura para não degradar excessivamente arquivos que precisam permanecer legíveis.
 - Bloqueio de operações com arquivos incompatíveis e mensagens claras sobre o motivo.
 - Otimizar copia o PDF inteiro e troca só as imagens, mantendo marcadores, links, formulários e camadas (PDFs assinados só seguem com confirmação, e a assinatura fica inválida). Dividir e Juntar mantêm links externos, carimbos e comentários e removem links internos com aviso.
+- Tema claro e escuro, com seletor Sistema/Claro/Escuro no cabeçalho (a escolha fica salva neste navegador).
 - Otimizar reduz imagens JPEG e PNG (Flate, RGB ou cinza, inclusive com perfil ICC, que é trocado pelo padrão) e compacta sem perdas os fluxos sem compressão, o que também ajuda PDFs só de texto. SMask, Indexed, CMYK, JBIG2, CCITT e JPX não são alterados.
 - Abre PDFs com senha (RC4 40/128, AES-128 e AES-256): pede a senha de abertura e a confirmação de autorização, e gera o resultado sem criptografia. PDFs só com restrição de edição/impressão também exigem a confirmação.
 - Dividir e Juntar achatam formulários comuns (o preenchimento continua visível) depois do aceite do usuário; assinaturas digitais e formulários XFA continuam bloqueados.
@@ -189,7 +190,7 @@ Principais recursos técnicos:
 ## Segurança e privacidade
 
 - o app não envia arquivos para nenhum servidor;
-- não usa `localStorage`, cookies ou persistência de sessão para manter arquivos;
+- não usa cookies nem guarda arquivos: o `localStorage` guarda apenas a preferência de tema e se a ajuda da primeira visita já foi exibida;
 - o processamento acontece localmente no navegador;
 - a política de segurança do HTML bloqueia conexões de rede e recursos externos;
 - o código permanece legível e sem dependências de terceiros.
@@ -230,6 +231,7 @@ O app depende de recursos do navegador como `createImageBitmap`, `canvas.toBlob`
 
 | Versão | Mudanças principais |
 |---|---|
+| 1.20.0 | Temas: classe `app`, tokens semânticos, tema claro e escuro e seletor de tema. |
 | 1.19.0 | Fase 6: Otimizar converte imagens Flate/PNG (RGB/cinza, ICC) em JPEG e compacta fluxos sem compressão sem perdas. |
 | 1.18.0 | Fase 5: PDFs com senha (RC4 40/128, AES-128, AES-256) abertos com a senha e confirmação de autorização; resultado sem criptografia. |
 | 1.17.0 | Fase 4: formulários achatados ao dividir e juntar (com confirmação); assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; XFA bloqueado. |
@@ -252,6 +254,10 @@ O app depende de recursos do navegador como `createImageBitmap`, `canvas.toBlob`
 | 1.2.0 | Revisão visual da área de trabalho e pré-visualização. |
 | 1.1.0 | Ordem preservada, geração interna do PDF, ajuste automático ao limite e miniaturas leves. |
 | Inicial | Organização de imagens e geração de PDF pela impressão do navegador. |
+
+## Temas
+
+A classe `app` fica no `<body>` e o atributo `data-theme` no `<html>`. Todas as cores vêm de variáveis CSS no `:root`; um tema é um bloco `:root[data-theme="nome"], .app[data-theme="nome"]` com os mesmos tokens (superfícies, texto, destaque, estados, avisos, sobreposições, cabeçalho e menu). A folha A4 da pré-visualização (`--paper`) permanece branca em todos os temas. Para criar um tema: copie o bloco `dark`, ajuste os valores, registre o nome em `THEMES` e adicione a opção no seletor.
 
 ## Licença
 

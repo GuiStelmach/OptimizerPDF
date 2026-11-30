@@ -2,15 +2,18 @@
 Projeto: OptimizerPDF
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 Finalidade: organização de imagens e geração, junção, divisão e otimização de documentos PDF, como alternativa ao Word (100% offline, sem bibliotecas).
-Versão: 1.19.0 (Fase 6: Otimizar converte imagens Flate/PNG (RGB ou cinza, inclusive ICC) em JPEG e compacta fluxos sem compressão sem perdas; versão anterior 1.18.0: Fase 5: PDFs com senha (RC4 40/128, AES-128 e AES-256), com pedido de senha e confirmação de autorização; o resultado sai sem criptografia; versão anterior 1.17.0: Fase 4: formulários achatados ao dividir e juntar, com confirmação; assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; formulários XFA bloqueados; versão anterior 1.16.0: Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
+Versão: 1.20.0 (temas: classe app no body, tokens semânticos, tema claro e escuro com seletor Sistema/Claro/Escuro; versão anterior 1.19.0: Fase 6: Otimizar converte imagens Flate/PNG (RGB ou cinza, inclusive ICC) em JPEG e compacta fluxos sem compressão sem perdas; versão anterior 1.18.0: Fase 5: PDFs com senha (RC4 40/128, AES-128 e AES-256), com pedido de senha e confirmação de autorização; o resultado sai sem criptografia; versão anterior 1.17.0: Fase 4: formulários achatados ao dividir e juntar, com confirmação; assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; formulários XFA bloqueados; versão anterior 1.16.0: Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
 -->
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; worker-src blob:; base-uri 'none'; form-action 'none'" />
 <meta name="author" content="Gui Stelmach" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#0A4A5F" />
+<script>(function(){var p="auto";try{p=localStorage.getItem("optimizerPdfTema")||"auto"}catch(e){}if(p!=="light"&&p!=="dark")p="auto";var d=p==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):p,h=document.documentElement;h.dataset.theme=d;h.dataset.themePref=p;h.style.colorScheme=d;})();</script>
 <title>OptimizerPDF</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2240 12 176 232%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230B4A5E%22/%3E%3Cstop offset=%221%22 stop-color=%22%230F7490%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M72 24H148L204 80V208Q204 232 180 232H76Q52 232 52 208V44Q52 24 72 24Z%22 fill=%22url%28%23g%29%22/%3E%3Cpath d=%22M148 24V62Q148 80 166 80H204Z%22 fill=%22%23fff%22 fill-opacity=%22.35%22/%3E%3Cpath d=%22M86 122L114 152L86 182M170 122L142 152L170 182%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2214%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M128 118V186%22 stroke=%22%23F2A33A%22 stroke-width=%2212%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" />
 <style>
@@ -39,14 +42,29 @@ e variantes de botão por variáveis locais (--btn-*), sem repetir regras.
 /* forma */
 --r-sm:4px; --r-md:6px; --r-lg:12px;
 --shadow-1:0 1px 3px rgba(20,30,40,.08); --shadow-2:0 6px 18px rgba(0,0,0,.14);
-}
+;
+/* ---- v1.20.0: contrato de tema (camada semântica). Um tema = valores para estes tokens. ---- */
+--paper:#fff;--on-accent:#fff;--on-brand:#fff;--border-strong:#CFCBC1;--skeleton-hi:#F7F6F2;--focus-ring:#0B5A72;--hue-l:45%;
+--warn-bg:#FFF4E0;--warn-bd:#E8C98F;--danger-bg:#FDECEA;--danger-bd:#F0B8B2;--warn-solid:#9E5D00;--danger-solid:#b42318;--success:#2e7d4f;
+--chip-bg:#e1f1f5;--chip-fg:#0b4a5e;--chip-new-bg:#fdebd0;--chip-new-fg:#7a4a00;
+--overlay:rgba(10,16,26,.55);--overlay-strong:rgba(10,16,26,.8);--overlay-nav:rgba(10,30,40,.45);
+--hdr-a:#0A4A5F;--hdr-b:#0C5D77;--hdr-c:#0E7490;--nav-bg:#0b3d4f;--nav-fg:#d6edf3;--nav-fg-2:#b4d6e1;--brand-btn-bg:#fff;--brand-btn-fg:#0B6A86;--brand-btn-hover:#E1F2F6}
+/* Tema escuro: mesmos tokens, outros valores. A folha A4 (--paper) continua branca. */
+:root[data-theme="dark"],.app[data-theme="dark"]{
+--bg:#14181C;--surface:#1D2329;--line:#333B43;--tint:#12333D;--thumb-bg:#2A3138;--text:#E4E7EA;--title:#F4F6F7;--muted:#A2AAB2;
+--accent:#22B8D8;--accent-text:#5CCBE3;--warn:#F0B35A;--danger:#F28B82;--focus-ring:#7FD6EA;--hue-l:62%;--border-strong:#46505A;--skeleton-hi:#38424B;
+--warn-bg:#3A2D12;--warn-bd:#6B5322;--danger-bg:#3B1E1C;--danger-bd:#6E3A36;
+--chip-bg:#12333D;--chip-fg:#8FD9EA;--chip-new-bg:#3A2D12;--chip-new-fg:#F0C27A;
+--overlay:rgba(0,0,0,.65);--overlay-strong:rgba(0,0,0,.85);--overlay-nav:rgba(0,0,0,.55);
+--shadow-1:0 1px 3px rgba(0,0,0,.4);--shadow-2:0 6px 18px rgba(0,0,0,.5)}
+
 /* 2. BASE ------------------------------------------------------------------ */
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{display:flex;flex-direction:column;min-height:100vh;font:var(--fs-base)/1.5 var(--font);background:var(--bg);color:var(--text)}
 body.modal{overflow:hidden}
 h1,h2,h3{line-height:var(--lh-tight);color:var(--title)}
-:focus-visible{outline:3px solid var(--accent-dark);outline-offset:2px}
+:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
 .hidden{display:none!important}
 .muted{margin:0;color:var(--muted);font-size:var(--fs-sm)}
 /* números alinhados (valores que mudam na tela não "tremem") */
@@ -64,13 +82,13 @@ main.wrap{flex:1;width:100%}
 .home{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:28px}
 /* 4. COMPONENTES ----------------------------------------------------------- */
 /* 4.1 Cabeçalho (identidade aprovada: degradê verde) */
-.top{background:linear-gradient(90deg,#0A4A5F,#0C5D77 55%,#0E7490);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.1)}
+.top{background:linear-gradient(90deg,var(--hdr-a),var(--hdr-b) 55%,var(--hdr-c));color:var(--on-accent);box-shadow:0 2px 0 rgba(0,0,0,.1)}
 .top .bar-top{display:flex;align-items:center;justify-content:space-between;min-height:60px;padding-top:0;padding-bottom:0}
-.top :focus-visible{outline-color:#fff}
-.logo{background:none;border:0;padding:0;font:700 1.35rem/1 var(--font);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.top :focus-visible{outline-color:var(--on-accent)}
+.logo{background:none;border:0;padding:0;font:700 1.35rem/1 var(--font);color:var(--on-accent);cursor:pointer;display:inline-flex;align-items:center;gap:10px}
 .logo .mark{height:42px;width:auto;flex:none}
-.hbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:5px;padding:7px 14px;font-weight:var(--fw-medium)}
-.hbtn:hover{background:rgba(255,255,255,.25)}
+.hbtn{background:rgba(255,255,255,.14);color:var(--on-accent);border:1px solid rgba(255,255,255,.4);border-radius:5px;padding:7px 14px;font-weight:var(--fw-medium)}
+
 /* 4.2 Título da página */
 .head{padding:18px 0 4px}
 .crumb{display:flex;align-items:center;gap:12px}
@@ -82,16 +100,16 @@ main.wrap{flex:1;width:100%}
 .lead{margin:0;max-width:760px}
 /* 4.3 Superfícies (mesma base para todos os "cartões") */
 .card,.part,.side,.tool,.zone{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1)}
-.zone{max-width:820px;margin:48px auto 0;padding:32px;text-align:center;border:2px dashed #CFCBC1;border-radius:14px;box-shadow:none}
+.zone{max-width:820px;margin:48px auto 0;padding:32px;text-align:center;border:2px dashed var(--border-strong);border-radius:14px;box-shadow:none}
 .zone h2{margin:0 0 6px;font-size:var(--fs-lg);font-weight:var(--fw-bold)}
 .zone .primary{margin:18px 0 6px}
 .steps{list-style:none;counter-reset:s;display:flex;justify-content:center;gap:18px;margin:26px 0 0;padding:0;text-align:left;font-size:var(--fs-sm);color:var(--muted)}
 .steps li{counter-increment:s;display:flex;align-items:flex-start;gap:8px;max-width:200px}
-.steps li::before{content:counter(s);flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent-btn);color:#fff;font-size:var(--fs-xs);font-weight:var(--fw-bold)}
+.steps li::before{content:counter(s);flex:none;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent-btn);color:var(--on-accent);font-size:var(--fs-xs);font-weight:var(--fw-bold)}
 /* 4.4 Botões: variantes por variáveis locais --btn-bg / --btn-fg / --btn-bd */
 button{font:inherit;font-weight:var(--fw-medium);padding:9px 16px;border:1px solid var(--btn-bd,transparent);border-radius:5px;background:var(--btn-bg,transparent);color:var(--btn-fg,inherit);cursor:pointer;transition:background-color .15s,border-color .15s}
 button:disabled{opacity:.45;cursor:not-allowed}
-.primary{--btn-bg:var(--accent-btn);--btn-fg:#fff}
+.primary{--btn-bg:var(--accent-btn);--btn-fg:var(--on-accent)}
 .primary:hover:not(:disabled){--btn-bg:var(--accent-dark)}
 .sec{--btn-bg:var(--surface);--btn-bd:var(--line);--btn-fg:var(--text)}
 .sec:hover{--btn-bd:var(--accent)}
@@ -106,7 +124,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .card{position:relative;padding:6px;border-radius:var(--r-sm);cursor:grab}
 .card.drag{opacity:.4}
 .card.over,.card.hl{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.badge{position:absolute;top:10px;left:10px;display:flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:5px;background:var(--accent-dark);color:#fff;font-size:var(--fs-xs);font-weight:var(--fw-bold)}
+.badge{position:absolute;top:10px;left:10px;display:flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:5px;background:var(--accent-dark);color:var(--on-accent);font-size:var(--fs-xs);font-weight:var(--fw-bold)}
 .thumb{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--thumb-bg);border-radius:5px}
 .meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:6px}
 .name{flex:1 0 100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-xs);color:var(--muted)}
@@ -118,7 +136,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .opts label{margin-right:4px;font-size:var(--fs-sm);color:var(--muted)}
 .pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;overflow:auto;min-height:120px;padding:10px;background:var(--bg);border-radius:8px}
 .mpw{margin:0;text-align:center;font-size:var(--fs-xs);color:var(--muted)}
-.mp{position:relative;width:100%;aspect-ratio:210/297;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.mp{position:relative;width:100%;aspect-ratio:210/297;background:var(--paper);box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .mp img{position:absolute;object-fit:fill}
 .mp img.hl{outline:2px solid var(--accent);outline-offset:1px;z-index:1}
 .meter{height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
@@ -134,7 +152,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .tool:hover:not(:disabled){border-color:var(--accent);box-shadow:0 4px 14px rgba(20,45,60,.14)}
 .tool:disabled{opacity:1;cursor:not-allowed}
 .tool:disabled strong,.tool:disabled span{opacity:.55}
-.tool .soon{padding:3px 8px;border-radius:3px;background:#E4E1DA;color:var(--text);font-size:var(--fs-xs);font-weight:var(--fw-bold);font-style:normal;letter-spacing:.04em;text-transform:uppercase}
+.tool .soon{padding:3px 8px;border-radius:3px;background:var(--thumb-bg);color:var(--text);font-size:var(--fs-xs);font-weight:var(--fw-bold);font-style:normal;letter-spacing:.04em;text-transform:uppercase}
 /* 4.8 Divisão de PDF */
 .part{display:grid;grid-template-columns:1fr 150px auto auto;align-items:center;gap:6px 14px;margin-top:8px;padding:10px 12px;border-radius:var(--r-md)}
 .part .ph{display:flex;flex-direction:column}
@@ -142,10 +160,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #spWarn:empty{display:none}
 /* 4.9 Janelas (ampliação, ajuda, confirmação, progresso) e aviso de status */
 .lb,.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-.lb{z-index:50;background:rgba(10,16,26,.8)}
-.lb img{max-width:80vw;max-height:85vh;object-fit:contain;background:#fff;border-radius:8px}
+.lb{z-index:50;background:var(--overlay-strong)}
+.lb img{max-width:80vw;max-height:85vh;object-fit:contain;background:var(--paper);border-radius:8px}
 .lb button{margin:0 10px}
-.ov{z-index:60;padding:16px;background:rgba(10,16,26,.55)}
+.ov{z-index:60;padding:16px;background:var(--overlay)}
 .dlg{display:flex;flex-direction:column;width:min(640px,100%);max-height:calc(100vh - 32px);background:var(--surface);border-radius:var(--r-lg);box-shadow:0 12px 36px rgba(0,0,0,.25)}
 .dlg-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
 .dlg-b{overflow:auto;padding:4px 20px 14px}
@@ -167,7 +185,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #pgTime{color:var(--muted)}
 .tries{list-style:none;display:grid;gap:6px;margin:0;padding:0;font-size:var(--fs-sm)}
 .tries li{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:var(--r-md);background:var(--bg);color:var(--muted)}
-.tries .mk{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.tries .mk{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--surface)}
 .tries .st{margin-left:auto;font-weight:var(--fw-bold)}
 .tries .run,.tries .ok{background:var(--tint);color:var(--text)}
 .tries .run .mk{border-color:var(--accent);border-right-color:transparent;animation:spin .8s linear infinite}
@@ -193,31 +211,31 @@ html{scrollbar-gutter:stable}body{overflow-wrap:anywhere}img{max-width:100%}.wra
 .work>*{min-width:0}.home{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr))}
 .top .bar-top{gap:12px;flex-wrap:wrap}.logo{max-width:100%;text-align:left;line-height:1.4;overflow-wrap:anywhere}.zone{width:100%;padding:clamp(16px,4vw,32px)}
 #brand,.lead,#spName,.ph,.sz,.name,.pgline,.dlg h2,#operationText{overflow-wrap:anywhere;min-width:0}.name{white-space:normal;overflow:visible;text-overflow:clip}.badge{pointer-events:none}
-.previewButton{display:block;width:100%;padding:0;border:0;background:transparent}.previewButton:focus-visible{outline:3px solid var(--accent-dark);outline-offset:3px}
+.previewButton{display:block;width:100%;padding:0;border:0;background:transparent}.previewButton:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
 .ico,.rm{min-width:44px;min-height:44px}.ico[aria-disabled=true]{color:var(--muted);background:var(--bg);cursor:default}.meta{gap:6px}
 .side{max-height:none;position:static}.pages{max-height:45vh;min-width:0}.opts>span{display:flex;align-items:center;flex-wrap:wrap;gap:6px;max-width:100%}.opts label{margin:0}.opts input[type=number]{width:84px;max-width:100%}
 .part{grid-template-columns:minmax(0,1fr) minmax(70px,120px) minmax(100px,auto) auto}.part>*{min-width:0}.part .sz{font-size:var(--fs-sm)}
 .dlg{min-width:0;max-height:calc(100dvh - 24px)}.dlg-h{align-items:flex-start;min-width:0}.dlg-h button{flex-shrink:0;min-width:44px;min-height:44px}.dlg-b{min-height:0;overscroll-behavior:contain}.dlg-f{flex-wrap:wrap}.dlg-f button{max-width:100%;white-space:normal}
 .os{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.os dd{overflow-wrap:anywhere}.tries li{flex-wrap:wrap}.tries .st{max-width:100%;overflow-wrap:anywhere}
-.lb{padding:12px}.lb .lightboxPanel{width:min(1080px,100%);height:min(900px,calc(100dvh - 24px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;background:#fff;border-radius:10px;padding:12px;gap:10px}
+.lb{padding:12px}.lb .lightboxPanel{width:min(1080px,100%);height:min(900px,calc(100dvh - 24px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;background:var(--surface);border-radius:10px;padding:12px;gap:10px}
 .lb .lightboxHeader{display:flex;align-items:center;justify-content:space-between;gap:8px}.lb h2{font-size:1.15rem;margin:0}.lb #lbImg{width:100%;height:100%;min-height:0;object-fit:contain;max-width:none;max-height:none}.lb button{margin:0;min-height:44px;max-width:100%}
 .lb .lightboxFooter{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}.lb #lbCaption{font-size:var(--fs-sm);text-align:center;overflow-wrap:anywhere;margin:0;max-height:20vh;overflow:auto}
 #operationBar{flex-wrap:wrap}#operationCancel{flex-shrink:0}.status{position:static;transform:none;max-width:1320px;width:calc(100% - 28px);margin:8px auto 18px;box-shadow:none;overflow-wrap:anywhere}
-#downloadHistory{margin-top:24px;padding:16px;border:1px solid var(--line);background:#fff;border-radius:8px}#downloadList{max-height:320px;overflow:auto;padding-left:24px}.request{padding:8px 0}.request strong,.request span{display:block;overflow-wrap:anywhere}
+#downloadHistory{margin-top:24px;padding:16px;border:1px solid var(--line);background:var(--surface);border-radius:8px}#downloadList{max-height:320px;overflow:auto;padding-left:24px}.request{padding:8px 0}.request strong,.request span{display:block;overflow-wrap:anywhere}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip{position:absolute;left:-10000px;top:8px;z-index:100}.skip:focus{left:12px;background:#fff;padding:12px;color:var(--accent-text)}
+.skip{position:absolute;left:-10000px;top:8px;z-index:100}.skip:focus{left:12px;background:var(--surface);padding:12px;color:var(--accent-text)}
 @media(max-width:1100px){.part{grid-template-columns:minmax(0,1fr) auto}.part .ph{grid-column:1/-1}.part .meter{grid-column:1/-1}.part button{justify-self:end}}
 @media(max-width:600px){.wrap{padding-inline:14px}.zone{margin-top:22px}.head{padding-top:12px}#brand{font-size:1.45rem}.work{gap:12px}.bar>div{display:flex;gap:8px;flex-wrap:wrap}.home{gap:12px}.tool{padding:18px 42px 18px 18px}.dlg-h,.dlg-b,.dlg-f{padding-inline:14px}.ov{padding:10px}.dlg-f{flex-direction:column}.dlg-f button{width:100%}.os{grid-template-columns:1fr}.os dd{text-align:left;margin-bottom:8px}.lb .lightboxFooter{grid-template-columns:1fr 1fr}.lb #lbCaption{grid-row:1;grid-column:1/-1}.part{grid-template-columns:1fr}.part button{justify-self:stretch}.part .sz{grid-column:1/-1}.steps{margin-top:18px}.opts{gap:10px}.top .bar-top{padding-block:10px}}
 @media(max-height:500px){.lb .lightboxPanel{gap:4px;padding:8px}.lb #lbCaption{max-height:45px}.lb .lightboxFooter{grid-template-columns:auto minmax(0,1fr) auto}.lb #lbCaption{grid-column:auto;grid-row:auto}.dlg-h,.dlg-f{padding-block:6px}}
 
 
-.hbtn{background:#fff;color:var(--accent-text);border-color:#fff}.hbtn:hover{background:var(--tint)}
+.hbtn{background:var(--brand-btn-bg);color:var(--brand-btn-fg);border-color:var(--brand-btn-bg)}.hbtn:hover{background:var(--brand-btn-hover)}
 
 /* Oculta só o título redundante da tela inicial, mantendo o título acessível. */
 #brand.sr-only{margin:-1px;padding:0}
 /* 7. AJUSTES DE INTERFACE: ações do cabeçalho, carregamento de imagens, histórico */
 .hactions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.hbtn .cnt{display:inline-block;min-width:20px;margin-left:8px;padding:0 6px;border-radius:999px;background:var(--accent-btn);color:#fff;font-size:var(--fs-xs);font-weight:var(--fw-bold);line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
+.hbtn .cnt{display:inline-block;min-width:20px;margin-left:8px;padding:0 6px;border-radius:999px;background:var(--accent-btn);color:var(--on-accent);font-size:var(--fs-xs);font-weight:var(--fw-bold);line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
 /* Carregamento das imagens: progresso real + miniaturas reservadas que se confirmam uma a uma */
 .loadcard{max-width:820px;margin:28px auto 0;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-1)}
 .loadhead{display:flex;align-items:center;gap:12px}
@@ -227,7 +245,7 @@ html{scrollbar-gutter:stable}body{overflow-wrap:anywhere}img{max-width:100%}.wra
 .loadcard .pbar{margin-top:14px}
 .loadline{margin:8px 0 0;color:var(--muted);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
 .skel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,104px),1fr));gap:10px;margin-top:16px}
-.skel{position:relative;aspect-ratio:4/3;border-radius:var(--r-sm);background:linear-gradient(100deg,var(--thumb-bg) 30%,#F7F6F2 50%,var(--thumb-bg) 70%);background-size:200% 100%;animation:shimmer 1.3s ease-in-out infinite}
+.skel{position:relative;aspect-ratio:4/3;border-radius:var(--r-sm);background:linear-gradient(100deg,var(--thumb-bg) 30%,var(--skeleton-hi) 50%,var(--thumb-bg) 70%);background-size:200% 100%;animation:shimmer 1.3s ease-in-out infinite}
 .skel.done{animation:none;background:var(--tint)}
 .skel.done::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--accent-text);font-size:var(--fs-lg);font-weight:var(--fw-bold);animation:pop .25s ease-out}
 .loadfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
@@ -253,7 +271,7 @@ html{scrollbar-gutter:stable}body{overflow-wrap:anywhere}img{max-width:100%}.wra
 .htable .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hname{min-width:200px;font-weight:var(--fw-medium);overflow-wrap:anywhere}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--accent-text);font-size:var(--fs-xs);font-weight:var(--fw-bold);white-space:nowrap}
-.hempty{margin:0;padding:32px 16px;text-align:center;background:var(--surface);border:1px dashed #CFCBC1;border-radius:var(--r-md)}
+.hempty{margin:0;padding:32px 16px;text-align:center;background:var(--surface);border:1px dashed var(--border-strong);border-radius:var(--r-md)}
 .hnote{margin-top:12px;max-width:760px}
 /* 8. OTIMIZAR PDF */
 #optWrap{max-height:440px;overflow:auto}
@@ -265,15 +283,15 @@ html{scrollbar-gutter:stable}body{overflow-wrap:anywhere}img{max-width:100%}.wra
 .optcmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
 .optcmp>div>span{display:block;margin-bottom:4px;font-size:var(--fs-sm);font-weight:var(--fw-bold)}
 .optcmp>div,#optPanel>div{min-width:0}
-.cmpbox{height:340px;max-width:100%;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm)}
+.cmpbox{height:340px;max-width:100%;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-sm)}
 .cmpbox img{display:block;max-width:none;height:auto}
 @media (max-width:700px){.optcmp{grid-template-columns:1fr}}
 /* Avisos padrão (callouts): ficam logo acima do botão e explicam o que está acontecendo. Tipos: info (padrão), warn, err */
 .callout{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:12px 0;padding:10px 12px;background:var(--tint);border:1px solid var(--line);border-radius:var(--r-md);font-size:var(--fs-sm)}
-.callout::before{content:"i";grid-row:1/3;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent-btn);color:#fff;font-size:var(--fs-xs);font-weight:var(--fw-bold)}
+.callout::before{content:"i";grid-row:1/3;display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--accent-btn);color:var(--on-accent);font-size:var(--fs-xs);font-weight:var(--fw-bold)}
 .callout>*{grid-column:2}.callout strong{display:block}
-.callout.warn{background:#FFF4E0;border-color:#E8C98F}.callout.warn::before{content:"!";background:var(--warn)}
-.callout.err{background:#FDECEA;border-color:#F0B8B2}.callout.err::before{content:"!";background:var(--danger)}
+.callout.warn{background:var(--warn-bg);border-color:var(--warn-bd)}.callout.warn::before{content:"!";background:var(--warn)}
+.callout.err{background:var(--danger-bg);border-color:var(--danger-bd)}.callout.err::before{content:"!";background:var(--danger)}
 #optTarget[aria-invalid="true"]{border-color:var(--danger);outline-color:var(--danger)}
 .part.mrg{grid-template-columns:minmax(0,1fr) auto}
 .part.mrg .acts{display:flex;align-items:center;gap:6px}
@@ -283,44 +301,48 @@ html{scrollbar-gutter:stable}body{overflow-wrap:anywhere}img{max-width:100%}.wra
 #mgGrid .card{border-top-width:3px}
 /* ---- v1.12.0: menu lateral recolhível, notificações em fila e pop-ups ---- */
 .hleft{display:flex;align-items:center;gap:6px;min-width:0}
-.mbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:10px;background:transparent;color:#fff;cursor:pointer}.mbtn:hover{background:rgba(255,255,255,.18)}
-.scrim{position:fixed;inset:0;z-index:45;background:rgba(10,30,40,.45)}
-.sidenav{position:fixed;top:0;left:0;bottom:0;z-index:50;display:flex;flex-direction:column;width:min(290px,86vw);padding:14px 12px;box-sizing:border-box;background:#0b3d4f;color:#fff;box-shadow:6px 0 24px rgba(0,0,0,.25);transform:translateX(-100%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+.mbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:10px;background:transparent;color:var(--on-accent);cursor:pointer}.mbtn:hover{background:rgba(255,255,255,.18)}
+.scrim{position:fixed;inset:0;z-index:45;background:var(--overlay-nav)}
+.sidenav{position:fixed;top:0;left:0;bottom:0;z-index:50;display:flex;flex-direction:column;width:min(290px,86vw);padding:14px 12px;box-sizing:border-box;background:var(--nav-bg);color:var(--on-accent);box-shadow:6px 0 24px rgba(0,0,0,.25);transform:translateX(-100%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
 .sidenav.open{transform:none;visibility:visible;transition:transform .22s ease}
 .sn-h{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 12px 8px}.sn-t{font-size:1.05rem;font-weight:800}
-.sn-x{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:#fff;font-size:1.5rem;cursor:pointer}.sn-x:hover{background:rgba(255,255,255,.16)}
+.sn-x{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--on-accent);font-size:1.5rem;cursor:pointer}.sn-x:hover{background:rgba(255,255,255,.16)}
 .sn-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.sn-i{display:flex;align-items:center;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#d6edf3;font:600 .95rem/1 var(--font);text-align:left;cursor:pointer}.sn-i:hover:not(:disabled){background:rgba(255,255,255,.13)}.sn-i[aria-current=page]{background:#fff;color:#0b3d4f}.sn-i:disabled{opacity:.5;cursor:not-allowed}
-.sn-f{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}.sn-f p{margin:10px 8px 0;font-size:.8rem;color:#b4d6e1}
-.sidenav :focus-visible,.mbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sn-i{display:flex;align-items:center;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--nav-fg);font:600 .95rem/1 var(--font);text-align:left;cursor:pointer}.sn-i:hover:not(:disabled){background:rgba(255,255,255,.13)}.sn-i[aria-current=page]{background:var(--on-brand);color:var(--nav-bg)}.sn-i:disabled{opacity:.5;cursor:not-allowed}
+.sn-f{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.2)}.sn-f p{margin:10px 8px 0;font-size:.8rem;color:var(--nav-fg-2)}
+.sidenav :focus-visible,.mbtn:focus-visible{outline:3px solid var(--on-accent);outline-offset:2px}
 .toasts{position:fixed;right:20px;bottom:20px;z-index:55;display:flex;flex-direction:column;gap:10px;width:min(400px,calc(100vw - 32px));pointer-events:none}
-.toast{position:relative;overflow:hidden;pointer-events:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:10px;padding:12px 8px 15px 12px;background:#fff;color:#16262c;border:1px solid #d9d4ca;border-radius:12px;box-shadow:0 8px 24px rgba(10,30,40,.2);animation:toastIn .2s ease}
+.toast{position:relative;overflow:hidden;pointer-events:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:10px;padding:12px 8px 15px 12px;background:var(--surface);color:var(--title);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(10,30,40,.2);animation:toastIn .2s ease}
 .toast.out{opacity:0;transform:translateY(6px);transition:opacity .18s,transform .18s}
-.toast .ti{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#0f7490;color:#fff;font-size:.8rem;font-style:normal}
-.toast.ok .ti,.toast.ok .tp{background:#2e7d4f}.toast.warn .ti,.toast.warn .tp{background:#b26a00}.toast.err .ti,.toast.err .tp{background:#b42318}
+.toast .ti{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--accent-btn);color:var(--on-accent);font-size:.8rem;font-style:normal}
+.toast.ok .ti,.toast.ok .tp{background:var(--success)}.toast.warn .ti,.toast.warn .tp{background:var(--warn-solid)}.toast.err .ti,.toast.err .tp{background:var(--danger-solid)}
 .toast .tt{font-size:.92rem;line-height:1.4;overflow-wrap:anywhere}
-.toast .tx{width:40px;height:40px;margin:-8px 0 0;border:0;border-radius:8px;background:transparent;color:#52646c;font-size:1.25rem;cursor:pointer}.toast .tx:hover{background:#eee9e0}
-.toast .tp{position:absolute;left:0;bottom:0;width:100%;height:3px;background:#0f7490;opacity:.6;transform-origin:left;animation:toastBar linear forwards}
+.toast .tx{width:40px;height:40px;margin:-8px 0 0;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:1.25rem;cursor:pointer}.toast .tx:hover{background:var(--bg)}
+.toast .tp{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--accent-btn);opacity:.6;transform-origin:left;animation:toastBar linear forwards}
 .toast:hover .tp,.toast:focus-within .tp{animation-play-state:paused}
 @keyframes toastBar{to{transform:scaleX(0)}}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:640px){.toasts{left:16px;right:16px;bottom:16px;width:auto}}
-.alh{display:flex;align-items:center;gap:10px}.alh::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#b42318;color:#fff;font-size:.95rem;font-weight:800}
+.alh{display:flex;align-items:center;gap:10px}.alh::before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--danger-solid);color:var(--on-accent);font-size:.95rem;font-weight:800}
 .home{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tool .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:inherit}
-.chip{padding:4px 10px;border-radius:999px;background:#e1f1f5;color:#0b4a5e;font-size:.78rem;font-weight:700;font-style:normal;line-height:1.2}.chip.new{background:#fdebd0;color:#7a4a00}
+.chip{padding:4px 10px;border-radius:999px;background:var(--chip-bg);color:var(--chip-fg);font-size:.78rem;font-weight:700;font-style:normal;line-height:1.2}.chip.new{background:var(--chip-new-bg);color:var(--chip-new-fg)}
 @media(max-width:700px){.home{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sidenav{transition:none!important}}
 /* ---- v1.13.0: indicador de etapas (somente leitura; não interfere em cliques nem em arraste) ---- */
 .stepper{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
-.stepper li{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:#e9e5de;color:#52646c;font-size:.85rem;font-weight:600}
-.stepper li b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#52646c;color:#fff;font-size:.75rem}
-.stepper li.on{background:#0f7490;color:#fff}.stepper li.on b{background:#fff;color:#0f7490}
-.stepper li.ok{color:#16262c}.stepper li.ok b{background:#2e7d4f}
+.stepper li{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--thumb-bg);color:var(--muted);font-size:.85rem;font-weight:600}
+.stepper li b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--muted);color:var(--on-accent);font-size:.75rem}
+.stepper li.on{background:var(--accent-btn);color:var(--on-accent)}.stepper li.on b{background:var(--on-accent);color:var(--accent-btn)}
+.stepper li.ok{color:var(--title)}.stepper li.ok b{background:var(--success)}
+
+/* ---- v1.20.0: seletor de tema no cabeçalho ---- */
+.hsel{font:inherit;font-weight:var(--fw-medium);min-height:36px;padding:6px 10px;border-radius:5px;border:1px solid var(--on-brand);background:var(--brand-btn-bg);color:var(--brand-btn-fg);cursor:pointer}
+.hsel option{color:var(--text);background:var(--surface)}
 </style>
 </head>
-<body><a class="skip" href="#workspace">Ir para a área de trabalho</a>
+<body class="app"><a class="skip" href="#workspace">Ir para a área de trabalho</a>
 <header class="top"><div class="wrap bar-top"><div class="hleft"><button class="mbtn" id="menuBtn" type="button" aria-label="Abrir menu de ferramentas" aria-expanded="false" aria-controls="sidenav"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="logo" id="hdrTitle" type="button"><svg class="mark" viewBox="44 18 168 220" aria-hidden="true" focusable="false"><path d="M72 24H148L204 80V208Q204 232 180 232H76Q52 232 52 208V44Q52 24 72 24Z" fill="#fff"/><path d="M148 24V62Q148 80 166 80H204Z" fill="#9FD3E1"/><path d="M86 122L114 152L86 182M170 122L142 152L170 182" fill="none" stroke="#0E7490" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 118V186" stroke="#F2A33A" stroke-width="12" stroke-linecap="round"/></svg><span class="wm"></span></button></div><div class="hactions"><!-- DECISÃO TÉCNICA: o histórico de downloads está DESATIVADO. Como não há persistência ao reiniciar a sessão (a lista é apagada ao fechar/recarregar a página), o botão fica invisível e o histórico não é citado na interface nem na ajuda. A função, a tela e o registro em memória foram mantidos como base para uma futura persistência: para reativar, remova a classe "hidden" deste botão e defina HISTORY_ENABLED = true no script. -->
-<button class="hbtn hidden" id="historyBtn" type="button">Histórico<span class="cnt hidden" id="historyCount"></span></button><button class="hbtn" id="helpBtn" type="button">Como usar</button></div></div></header>
+<button class="hbtn hidden" id="historyBtn" type="button">Histórico<span class="cnt hidden" id="historyCount"></span></button><label class="sr-only" for="themeSel">Tema</label><select class="hsel" id="themeSel"><option value="auto">Tema: Sistema</option><option value="light">Tema: Claro</option><option value="dark">Tema: Escuro</option></select><button class="hbtn" id="helpBtn" type="button">Como usar</button></div></div></header>
 <div class="scrim hidden" id="navScrim"></div>
 <nav class="sidenav" id="sidenav" aria-label="Ferramentas" aria-hidden="true" inert>
 <div class="sn-h"><span class="sn-t">Ferramentas</span><button class="sn-x" id="navClose" type="button" aria-label="Fechar menu">×</button></div>
@@ -1927,7 +1949,7 @@ function mgRender(){
 }
 function mgTile(o,i){
  const f=mgFile(o.f),c=el("article","card"),n=mgOrder.length;
- c.draggable=!activeOperation;c.style.borderTopColor=`hsl(${(mgItems.indexOf(f)*47)%360} 55% 45%)`;
+ c.draggable=!activeOperation;c.style.borderTopColor=`hsl(${(mgItems.indexOf(f)*47)%360} 55% var(--hue-l,45%))`;
  c.setAttribute("aria-label",`Página ${i+1} de ${n}: ${f.name}, página ${o.p+1}`);
  c.ondragstart=e=>{if(activeOperation){e.preventDefault();return;}dragFrom=i;e.dataTransfer.setData("text/plain",String(i));e.dataTransfer.effectAllowed="move";c.classList.add("drag");};
  c.ondragend=()=>{dragFrom=null;c.classList.remove("drag");document.body.classList.remove("dragging");document.querySelectorAll("#mgGrid .over").forEach(x=>x.classList.remove("over"));};
@@ -2007,6 +2029,14 @@ $("spClear").onclick = clearSplitPdf;
 $("spAll").onclick = downloadAllSplitParts;
 $("operationCancel").onclick=()=>cancelOperation();$("loadCancel").onclick=()=>cancelOperation("Importação cancelada. A seleção anterior foi mantida.");document.addEventListener("keydown",e=>{if(!modalState&&e.key==="Escape"&&activeOperation&&!["generating","confirming"].includes(activeOperation.stage))cancelOperation();});
 $("clearDownloads").onclick=clearDownloadRequests;
+/* ---------- Temas: registro, aplicação e persistência (só a preferência é guardada) ---------- */
+const THEMES={light:{label:"Claro",scheme:"light",color:"#0A4A5F"},dark:{label:"Escuro",scheme:"dark",color:"#0A4A5F"}};
+const themeMq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+function themeApply(pref){const id=pref==="auto"?(themeMq&&themeMq.matches?"dark":"light"):(THEMES[pref]?pref:"light"),h=document.documentElement;
+ h.dataset.theme=id;h.dataset.themePref=pref;h.style.colorScheme=THEMES[id].scheme;const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=THEMES[id].color;}
+$("themeSel").value=document.documentElement.dataset.themePref||"auto";
+$("themeSel").onchange=e=>{const p=["auto","light","dark"].includes(e.target.value)?e.target.value:"auto";themeApply(p);try{localStorage.setItem("optimizerPdfTema",p);}catch(err){}};
+if(themeMq)themeMq.addEventListener("change",()=>{if((document.documentElement.dataset.themePref||"auto")==="auto")themeApply("auto");});
 renderDownloadRequests();
 setMode('home');
 /* "Como usar" abre automaticamente só na primeira visita; depois, apenas pelo botão. */
