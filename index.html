@@ -2,7 +2,7 @@
 Projeto: OptimizerPDF
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 Finalidade: organização de imagens e geração, junção, divisão e otimização de documentos PDF, como alternativa ao Word (100% offline, sem bibliotecas).
-Versão: 1.18.0 (Fase 5: PDFs com senha (RC4 40/128, AES-128 e AES-256), com pedido de senha e confirmação de autorização; o resultado sai sem criptografia; versão anterior 1.17.0: Fase 4: formulários achatados ao dividir e juntar, com confirmação; assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; formulários XFA bloqueados; versão anterior 1.16.0: Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
+Versão: 1.19.0 (Fase 6: Otimizar converte imagens Flate/PNG (RGB ou cinza, inclusive ICC) em JPEG e compacta fluxos sem compressão sem perdas; versão anterior 1.18.0: Fase 5: PDFs com senha (RC4 40/128, AES-128 e AES-256), com pedido de senha e confirmação de autorização; o resultado sai sem criptografia; versão anterior 1.17.0: Fase 4: formulários achatados ao dividir e juntar, com confirmação; assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; formulários XFA bloqueados; versão anterior 1.16.0: Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
 -->
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -411,7 +411,7 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 <p class="muted">Arraste um PDF para a página ou escolha o arquivo no computador.</p>
 <input id="optInput" type="file" accept=".pdf,application/pdf" class="hidden" />
 <button class="primary" id="optBtn" type="button">Selecionar PDF</button>
-<p class="muted">Nesta versão são reduzidas as imagens JPEG do PDF, como as dos PDFs gerados por este aplicativo. O original nunca é alterado; o resultado é um novo arquivo.</p>
+<p class="muted">Nesta versão são reduzidas as imagens JPEG e PNG (RGB ou cinza) do PDF, e fluxos sem compressão são compactados sem perdas. O original nunca é alterado; o resultado é um novo arquivo.</p>
 </section>
 <section class="work hidden" id="optPanel">
 <div>
@@ -510,7 +510,7 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 <li>Escolha <b>Otimizar PDF</b>, selecione o arquivo e informe a <b>meta de tamanho</b> em MB. O app reduz primeiro a resolução e depois a qualidade, só até onde precisa.</li>
 <li>Há um piso para preservar a leitura (110 DPI e qualidade 65 %, o mesmo do Criar PDF). Se a meta não puder ser atingida acima do piso, o app informa o menor tamanho possível. Compare o antes e o depois antes de baixar.</li>
 <li>O original nunca é alterado: o resultado é um arquivo novo, com final <code>_otimizado</code>.</li>
-<li>Nesta versão são reduzidas as imagens JPEG do PDF. Arquivos com outros formatos de imagem são informados e não são alterados. Marcadores, links, formulários e camadas são mantidos; PDFs assinados só são otimizados com a sua confirmação, e a assinatura fica inválida.</li>
+<li>São reduzidas as imagens JPEG e as imagens Flate/PNG em RGB ou cinza (inclusive com perfil ICC, trocado pelo padrão), convertidas em JPEG; fluxos sem compressão são compactados sem perdas. Imagens com transparência (SMask), Indexed, CMYK, JBIG2, CCITT e JPX (PDFs escaneados) são informadas e não são alteradas. Marcadores, links, formulários e camadas são mantidos; PDFs assinados só são otimizados com a sua confirmação, e a assinatura fica inválida.</li>
 </ul>
 <h3>PDFs com recursos extras</h3>
 <ul>
@@ -631,10 +631,10 @@ async function inflate(u) {
  try {for(;;){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>POLICY.streamBytes)taskFail("RESOURCE_LIMIT",`Dado descompactado acima do limite de ${POLICY.streamBytes/1048576} MB.`);budgetTick("expanded",value.length);chunks.push(value);}const out=new Uint8Array(total);let i=0;for(const c of chunks){out.set(c,i);i+=c.length;}return out;}
  catch(e){await reader.cancel().catch(()=>{});if(e instanceof TaskError)throw e;taskFail("INVALID_PDF","Stream Flate inválido ou truncado.");}finally{reader.releaseLock();}
 }
-function unpredict(d,cols) {
+function unpredict(d,cols,bpp=1) {
  if(!Number.isSafeInteger(cols)||cols<1||d.length%(cols+1))pdfFail("Preditor PDF não suportado.");
  const rows=d.length/(cols+1),out=new Uint8Array(rows*cols);
- for(let r=0;r<rows;r++){const f=d[r*(cols+1)];if(f>4)pdfFail("Filtro de predição inválido.");for(let c=0;c<cols;c++){const x=d[r*(cols+1)+1+c],a=c?out[r*cols+c-1]:0,b=r?out[(r-1)*cols+c]:0,q=c&&r?out[(r-1)*cols+c-1]:0;let v=x;if(f===1)v+=a;else if(f===2)v+=b;else if(f===3)v+=Math.floor((a+b)/2);else if(f===4){const p=a+b-q,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-q);v+=pa<=pb&&pa<=pc?a:pb<=pc?b:q;}out[r*cols+c]=v&255;}}return out;
+ for(let r=0;r<rows;r++){const f=d[r*(cols+1)];if(f>4)pdfFail("Filtro de predição inválido.");for(let c=0;c<cols;c++){const x=d[r*(cols+1)+1+c],a=c>=bpp?out[r*cols+c-bpp]:0,b=r?out[(r-1)*cols+c]:0,q=c>=bpp&&r?out[(r-1)*cols+c-bpp]:0;let v=x;if(f===1)v+=a;else if(f===2)v+=b;else if(f===3)v+=Math.floor((a+b)/2);else if(f===4){const p=a+b-q,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-q);v+=pa<=pb&&pa<=pc?a:pb<=pc?b:q;}out[r*cols+c]=v&255;}}return out;
 }
 function untiff(d,cols){if(!Number.isSafeInteger(cols)||cols<1||d.length%cols)pdfFail("Preditor PDF não suportado.");const o=new Uint8Array(d);for(let i=0;i<o.length;i++)if(i%cols)o[i]=(o[i]+o[i-1])&255;return o;}
 async function decodedStream(o,u8,columns,res) {
@@ -959,7 +959,18 @@ async function processPdf(data){inputGuard(data.file.size);const bytes=new Uint8
 /* Piso de leitura = o mesmo último passo do Criar PDF (110 DPI, qualidade 65%). Passos: [escala relativa, qualidade]; a resolução cai primeiro. */
 const OPT_FLOOR={dpi:110,quality:0.65};
 const OPT_STEPS=[[1,.80],[.94,.79],[.88,.78],[.82,.76],[.76,.74],[.70,.72],[.64,.70],[.58,.69],[.52,.68],[.46,.67],[.40,.66],[.34,.65],[.28,.65],[.22,.65]];
-const OPT_IMG_KEYS=["/Type","/Subtype","/Width","/Height","/ColorSpace","/BitsPerComponent","/Filter","/Length","/Name","/Interpolate"];
+const OPT_IMG_KEYS=["/Type","/Subtype","/Width","/Height","/ColorSpace","/BitsPerComponent","/Filter","/DecodeParms","/Length","/Name","/Interpolate"];
+function optCsN(doc,cs){cs=optResolve(doc,cs);if(cs==="/DeviceRGB")return 3;if(cs==="/DeviceGray")return 1;if(Array.isArray(cs)&&cs[0]==="/ICCBased"){const p=optResolve(doc,cs[1]);if(p&&(p["/N"]===1||p["/N"]===3))return p["/N"];}return 0;}
+function optFlateOk(v,info){const dp=v["/DecodeParms"];info.kind="flate";info.pred=1;if(dp===undefined)return true;if(!dict(dp))return false;const p=dp["/Predictor"]||1;if(!(p===1||(p>=10&&p<=15)))return false;if(p>1&&((dp["/Colors"]||1)!==info.ch||(dp["/BitsPerComponent"]||8)!==8||(dp["/Columns"]||1)!==info.w))return false;info.pred=p;return true;}
+function optPackable(doc){let n=0;if(doc.full)for(const k of doc.full.set){const o=doc.cache.get(k);if(o&&o.ds>=0&&dict(o.v)&&o.v["/Filter"]===undefined&&o.v["/DecodeParms"]===undefined&&o.v["/Type"]!=="/Metadata"&&o.v["/Type"]!=="/XRef"&&o.de-o.ds>=256)n++;}return n;}
+async function optDeflate(d){return new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new CompressionStream("deflate"))).arrayBuffer());}
+async function optPack(doc,bytes){const out=new Map();let saved=0;if(typeof CompressionStream==="undefined")return{out,saved};
+ for(const n of doc.full.set){const o=doc.cache.get(n);if(!o||!(o.ds>=0)||!dict(o.v)||o.v["/Filter"]!==undefined||o.v["/DecodeParms"]!==undefined||o.v["/Type"]==="/Metadata"||o.v["/Type"]==="/XRef")continue;
+  const raw=bytes.subarray(o.ds,o.de);if(raw.length<256)continue;const c=await optDeflate(raw);if(c.length>=raw.length*0.9)continue;out.set(n,{nd:{...o.v,"/Filter":"/FlateDecode","/Length":c.length},c});saved+=raw.length-c.length;}
+ return{out,saved};}
+async function optFlateBitmap(data,info){let d=await inflate(data);const w=info.w,h=info.h,ch=info.ch,rb=w*ch;if(info.pred>=10)d=unpredict(d,rb,ch);if(d.length<rb*h)throw new Error("flate");
+ const px=new Uint8ClampedArray(w*h*4);for(let i=0,p=0,q=0;i<w*h;i++){if(ch===3){px[p++]=d[q++];px[p++]=d[q++];px[p++]=d[q++];}else{const t=d[q++];px[p++]=t;px[p++]=t;px[p++]=t;}px[p++]=255;}
+ return createImageBitmap(new ImageData(px,w,h));}
 async function optOpen(file,drop,password){inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!isPdfHead(bytes))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");let doc;try{doc=await pdfOpen(bytes,{drop,full:true,password});}catch(e){if(e instanceof TaskError)e.message=e.message.replace(/([Dd])ivisão/g,(m,c)=>c==="D"?"Otimização":"otimização");throw e;}return{bytes:doc.bytes,doc};}
 const optResolve=(doc,v)=>v&&v.r!==undefined?(doc.cache.get(v.r)||{}).v:v;
 /* Largura (em pt) em que cada imagem é desenhada, acompanhando q/Q/cm; a maior colocação vence (a mais conservadora). */
@@ -976,16 +987,18 @@ function optPlacements(text){
  }
  return out;
 }
-function optImageInfo(o){
- const v=o.v,hasStream=o.ds>=0,info={n:o.n,w:v["/Width"],h:v["/Height"],bytes:hasStream?o.de-o.ds:0,ok:false,reason:"",placed:0,fallback:0},extra=Object.keys(v).filter(k=>!OPT_IMG_KEYS.includes(k));
+function optImageInfo(o,doc){
+ const v=o.v,hasStream=o.ds>=0,info={n:o.n,w:v["/Width"],h:v["/Height"],bytes:hasStream?o.de-o.ds:0,ok:false,reason:"",placed:0,fallback:0,kind:"dct",ch:0,icc:false},extra=Object.keys(v).filter(k=>!OPT_IMG_KEYS.includes(k));
  if(!hasStream)info.reason="imagem sem stream";
  else if(extra.length)info.reason="recursos extras ("+extra.map(k=>k.slice(1)).join(", ")+")";
  else if(Array.isArray(v["/Filter"]))info.reason="filtros em cadeia";
- else if(v["/Filter"]!=="/DCTDecode")info.reason=v["/Filter"]===undefined?"imagem sem compressão JPEG":"formato "+String(v["/Filter"]).slice(1);
+ else if(v["/Filter"]!=="/DCTDecode"&&v["/Filter"]!=="/FlateDecode")info.reason=v["/Filter"]===undefined?"imagem sem compressão":"formato "+String(v["/Filter"]).slice(1)+" (não suportado)";
  else if(v["/BitsPerComponent"]!==8)info.reason="profundidade de cor não suportada";
- else if(v["/ColorSpace"]!=="/DeviceRGB"&&v["/ColorSpace"]!=="/DeviceGray")info.reason="espaço de cor não suportado";
+ else if(!(info.ch=optCsN(doc,v["/ColorSpace"])))info.reason="espaço de cor não suportado (Indexed, CMYK etc.)";
+ else if(v["/Filter"]==="/DCTDecode"&&v["/DecodeParms"]!==undefined)info.reason="parâmetros extras no JPEG";
+ else if(v["/Filter"]==="/FlateDecode"&&!optFlateOk(v,info))info.reason="Flate com parâmetros não suportados";
  else if(!Number.isInteger(info.w)||!Number.isInteger(info.h)||info.w<1||info.h<1)info.reason="dimensões inválidas";
- else if(info.w*info.h>POLICY.imagePixels)info.reason="acima do limite de pixels";
+ else if(info.w*info.h>(v["/Filter"]==="/FlateDecode"?16000000:POLICY.imagePixels))info.reason="acima do limite de pixels";
  else info.ok=true;
  return info;
 }
@@ -998,7 +1011,7 @@ async function optCollect(bytes,doc){
   let text="";const c=p.keep["/Contents"],list=Array.isArray(c)?c:c?[c]:[];
   for(const r of list){const o=r&&r.r!==undefined?doc.cache.get(r.r):null;if(!o||!(o.ds>=0)){text="";break;}try{text+=b2s(await decodedStream(o,bytes))+"\n";}catch(e){if(e instanceof TaskError&&e.code==="RESOURCE_LIMIT")throw e;text="";break;}}
   const placed=text&&!/\bBI\b/.test(text)?optPlacements(text):new Map(),ids=[];
-  for(const n of p.set){const o=doc.cache.get(n);if(o&&dict(o.v)&&o.v["/Subtype"]==="/Image"){let info=images.get(n);if(!info){info=optImageInfo(o);images.set(n,info);}info.fallback=Math.max(info.fallback,mediaW);ids.push(n);}}
+  for(const n of p.set){const o=doc.cache.get(n);if(o&&dict(o.v)&&o.v["/Subtype"]==="/Image"){let info=images.get(n);if(!info){info=optImageInfo(o,doc);if(info.ok)info.icc=Array.isArray(optResolve(doc,o.v["/ColorSpace"]));images.set(n,info);}info.fallback=Math.max(info.fallback,mediaW);ids.push(n);}}
   for(const [name,w] of placed){const n=byName.get(name),info=n!==undefined?images.get(n):null;if(info)info.placed=Math.max(info.placed,w);}
   pages.push(ids);
  }
@@ -1009,11 +1022,12 @@ async function optScan(data){
  workerProgress({stage:"opt",text:"Analisando imagens e resoluções…"});
  const {bytes,doc}=await optOpen(data.file,data.drop,data.password),{images,pages}=await optCollect(bytes,doc);
  const all=[...images.values()],ok=all.filter(i=>i.ok),reasons={};all.filter(i=>!i.ok).forEach(i=>{reasons[i.reason]=(reasons[i.reason]||0)+1;});
- return{size:bytes.length,rebuilt:!!doc.rebuilt,imageObjects:all.length,eligible:ok.length,imageBytes:all.reduce((n,i)=>n+i.bytes,0),reasons,
+ return{size:bytes.length,packable:optPackable(doc),rebuilt:!!doc.rebuilt,imageObjects:all.length,eligible:ok.length,imageBytes:all.reduce((n,i)=>n+i.bytes,0),reasons,
   pages:pages.map(ids=>{const im=ids.map(n=>images.get(n)),good=im.filter(i=>i.ok);return{imgs:im.length,ok:good.length,dpi:good.length?Math.max(...good.map(i=>i.dpi)):0,bytes:im.reduce((n,i)=>n+i.bytes,0),reason:(im.find(i=>!i.ok)||{}).reason||""};})};
 }
+function optNewDict(v,r){const d={...v,"/Width":r.w,"/Height":r.h,"/ColorSpace":"/DeviceRGB","/Filter":"/DCTDecode","/Length":r.data.length};delete d["/DecodeParms"];return d;}
 async function optReencode(data,info,nw,nh,quality){
- let bmp;try{bmp=await createImageBitmap(new Blob([data],{type:"image/jpeg"}),{imageOrientation:"none"});}catch(e){return null;}
+ let bmp;try{bmp=info.kind==="flate"?await optFlateBitmap(data,info):await createImageBitmap(new Blob([data],{type:"image/jpeg"}),{imageOrientation:"none"});}catch(e){return null;}
  try{if(bmp.width!==info.w||bmp.height!==info.h)return null;
   const c=new OffscreenCanvas(nw,nh),g=c.getContext("2d");if(!g)taskFail("CAPABILITY","Canvas 2D indisponível.");
   g.fillStyle="#fff";g.fillRect(0,0,nw,nh);g.imageSmoothingQuality="high";g.drawImage(bmp,0,0,nw,nh);
@@ -1026,9 +1040,10 @@ async function optRun(data){
  const goal=data.target;if(!Number.isSafeInteger(goal)||goal<1)taskFail("INVALID_INPUT","Meta de tamanho inválida.");requireCanvas();
  const {bytes,doc}=await optOpen(data.file,data.drop,data.password),{images,pages}=await optCollect(bytes,doc),todo=[...images.values()].filter(i=>i.ok);
  if(bytes.length<=goal)taskFail("INVALID_INPUT","O PDF já cabe na meta de tamanho; não há o que otimizar.");
+ const packed=await optPack(doc,bytes),base=bytes.length-packed.saved;
  const N=todo.length,last=OPT_STEPS.length-1,planned=2+Math.ceil(Math.log2(OPT_STEPS.length)),units=Math.max(1,N*planned),fits=t=>t<=goal*0.995;let evalNo=0;
  const evaluate=async(k)=>{
-  evalNo++;const [sc,ql]=OPT_STEPS[k],replaced=new Map();let total=bytes.length;
+  evalNo++;const [sc,ql]=OPT_STEPS[k],replaced=new Map();let total=base;
   for(let i=0;i<N;i++){
    const info=todo[i],o=doc.cache.get(info.n),raw=bytes.subarray(o.ds,o.de);
    const f=Math.min(1,Math.max(sc,OPT_FLOOR.dpi/info.dpi)),nw=Math.max(1,Math.round(info.w*f)),nh=Math.max(1,Math.round(info.h*nw/info.w)),q=Math.max(ql,OPT_FLOOR.quality);
@@ -1045,9 +1060,9 @@ async function optRun(data){
  }
  workerProgress({stage:"opt",done:units,total:units,text:"Montando e conferindo o PDF…"});
  const replaced=chosen.replaced;let out=null,pv=null;
- if(replaced.size){
-  const cache=new Map(doc.cache);
-  for(const [n,r] of replaced){const o=doc.cache.get(n),nd={...o.v,"/Width":r.w,"/Height":r.h,"/ColorSpace":"/DeviceRGB","/Length":r.data.length},head=s2b(`${o.n} ${o.g} obj\n${ser(nd)}\nstream\n`),tail=s2b("\nendstream\nendobj"),rawObj=new Uint8Array(head.length+r.data.length+tail.length);rawObj.set(head,0);rawObj.set(r.data,head.length);rawObj.set(tail,head.length+r.data.length);cache.set(n,{...o,v:nd,raw:rawObj,rawFix:null});}
+ if(replaced.size||packed.out.size){
+  const cache=new Map(doc.cache);for(const [n,p] of packed.out){const o=doc.cache.get(n);cache.set(n,{...o,v:p.nd,raw:cat3(s2b(`${o.n} ${o.g} obj\n${ser(p.nd)}\nstream\n`),p.c,s2b("\nendstream\nendobj")),rawFix:null});}
+  for(const [n,r] of replaced){const o=doc.cache.get(n),nd=optNewDict(o.v,r),head=s2b(`${o.n} ${o.g} obj\n${ser(nd)}\nstream\n`),tail=s2b("\nendstream\nendobj"),rawObj=new Uint8Array(head.length+r.data.length+tail.length);rawObj.set(head,0);rawObj.set(r.data,head.length);rawObj.set(tail,head.length+r.data.length);cache.set(n,{...o,v:nd,raw:rawObj,rawFix:null});}
   const pdf=buildFull(doc,cache),check=await pdfOpen(pdf,{full:true});
   if(check.pages.length!==doc.pages.length)taskFail("INTERNAL","A conferência do PDF otimizado falhou; nenhuma saída foi liberada.");
   if(pdf.length<bytes.length*0.98){
@@ -1057,7 +1072,7 @@ async function optRun(data){
   }
  }
  const size=n=>replaced.has(n)?replaced.get(n).data.length:images.get(n).bytes;
- return{before:bytes.length,after:out?out.length:bytes.length,target:goal,reached:!!out&&out.length<=goal,eligible:N,replaced:replaced.size,kept:N-replaced.size,
+ return{before:bytes.length,after:out?out.length:bytes.length,target:goal,reached:!!out&&out.length<=goal,eligible:N,replaced:replaced.size,icc:[...replaced.keys()].filter(n=>images.get(n).icc).length,flate:[...replaced.keys()].filter(n=>images.get(n).kind==="flate").length,packed:packed.out.size,packSaved:packed.saved,kept:N-replaced.size,
   scale:OPT_STEPS[chosen.k][0],quality:Math.max(OPT_STEPS[chosen.k][1],OPT_FLOOR.quality),pdf:out,preview:pv,
   pages:pages.map(ids=>({before:ids.reduce((n,i)=>n+images.get(i).bytes,0),after:ids.reduce((n,i)=>n+size(i),0)}))};
 }
@@ -1787,7 +1802,7 @@ function optTargetBytes(){try{return parseSize($("optTarget").value);}catch(e){r
 function optRefresh(){
  const locked=!!activeOperation,tb=optTargetBytes();
  $("optSave").disabled=locked||!optOut;
- $("optRun").disabled=locked||!optDoc||!optScanRes||!optScanRes.eligible||tb===null||optScanRes.size<=tb;
+ $("optRun").disabled=locked||!optDoc||!optScanRes||(!optScanRes.eligible&&!optScanRes.packable)||tb===null||optScanRes.size<=tb;
  $("optTarget").disabled=locked;
 }
 function optTargetNote(){
@@ -1796,7 +1811,7 @@ function optTargetNote(){
  inp.removeAttribute("aria-invalid");note.textContent="";al.className="callout hidden";
  if(!optScanRes)return;
  let tb;try{tb=parseSize(inp.value);}catch(e){inp.setAttribute("aria-invalid","true");show("err","Meta de tamanho inválida","Informe um valor de 0,5 a 100 MB, em passos de 0,1. Enquanto a meta estiver inválida, o botão Otimizar PDF fica desabilitado.");return;}
- if(!optScanRes.eligible){const top=Object.entries(optScanRes.reasons).sort((a,b)=>b[1]-a[1])[0];show("warn","Não há imagens que possam ser otimizadas",`O botão Otimizar PDF está desabilitado porque nenhuma imagem deste PDF é suportada nesta versão${top?` (motivo mais comum: ${top[0]})`:""}. O arquivo não foi alterado.`);return;}
+ if(!optScanRes.eligible&&!optScanRes.packable){const top=Object.entries(optScanRes.reasons).sort((a,b)=>b[1]-a[1])[0];show("warn","Não há imagens que possam ser otimizadas",`O botão Otimizar PDF está desabilitado porque nenhuma imagem deste PDF é suportada nesta versão${top?` (motivo mais comum: ${top[0]})`:""}. O arquivo não foi alterado.`);return;}
  if(optScanRes.size<=tb){show("info","Este PDF já está dentro da meta",`O arquivo tem ${fmtMB(optScanRes.size)} e a meta é ${fmtMB(tb)}, então não há o que reduzir e o botão Otimizar PDF está desabilitado. Para reduzir mais, informe uma meta menor.`);return;}
  note.textContent=`Tamanho atual: ${fmtMB(optScanRes.size)}. É preciso reduzir ${fmtMB(optScanRes.size-tb)} (${Math.round((1-tb/optScanRes.size)*100)}%).`;
 }
@@ -1832,7 +1847,7 @@ function showOptResult(){
  stepSync();
  const box=$("optResult"),r=optRes;optCmpClear();box.classList.toggle("hidden",!r);if(!r)return;
  box.classList.toggle("none",!r.pdf||!r.reached);
- const pct=Math.max(0,Math.round((1-r.after/r.before)*100)),adj=`Ajuste aplicado: resolução a até ${Math.round(r.scale*100)} % do atual (nunca abaixo de 110 DPI) e qualidade ${Math.round(r.quality*100)} %. ${r.replaced} de ${r.eligible} imagens reduzidas; ${r.kept} mantidas como estavam.`;
+ const pct=Math.max(0,Math.round((1-r.after/r.before)*100)),adj=`Ajuste aplicado: resolução a até ${Math.round(r.scale*100)} % do atual (nunca abaixo de 110 DPI) e qualidade ${Math.round(r.quality*100)} %. ${r.replaced} de ${r.eligible} imagens reduzidas; ${r.kept} mantidas como estavam.`+(r.flate?` ${r.flate} imagem(ns) PNG/Flate virou(aram) JPEG.`:"")+(r.icc?` ${r.icc} tinha(m) perfil de cor ICC, trocado pelo RGB/cinza padrão: confira as cores.`:"")+(r.packed?` ${r.packed} fluxo(s) sem compressão foram compactados sem perdas (${fmtMB(r.packSaved)}).`:"");
  if(!r.pdf){$("optResTitle").textContent="Não foi possível reduzir acima do piso de leitura";$("optResText").textContent="Mesmo no piso (110 DPI e qualidade 65 %), o PDF não ficou menor. Nenhum arquivo novo foi gerado. Use Dividir PDF para dividir o original em partes.";}
  else if(r.reached){$("optResTitle").textContent=`De ${fmtMB(r.before)} para ${fmtMB(r.after)} (${pct}% menor): meta de ${fmtMB(r.target)} atingida`;$("optResText").textContent=adj+" Confira a nitidez abaixo antes de enviar.";}
  else{$("optResTitle").textContent=`Meta não atingida: o menor tamanho possível é ${fmtMB(r.after,"up")} (meta de ${fmtMB(r.target)})`;$("optResText").textContent=`Para não passar do piso de leitura (110 DPI e qualidade 65 %), o app parou aqui, ${pct}% menor que o original. ${adj} Para chegar à meta, use Dividir PDF no arquivo baixado.`;}
@@ -1850,7 +1865,7 @@ async function loadOpt(file){
   optDoc=(drop.length||password!==undefined)?Object.freeze({...source,drop,dropped:features,password}):source;optScanRes=result;optOut=null;optRes=null;
   $("optName").textContent=source.originalName;$("optInfo").textContent=`${fmtMB(result.size)} · ${result.pages.length} ${result.pages.length===1?"página":"páginas"}`;
   const top=Object.entries(result.reasons).sort((a,b)=>b[1]-a[1])[0];
-  $("optNote").textContent=result.eligible?`${result.eligible} de ${result.imageObjects} imagens podem ser otimizadas.`:`Nenhuma imagem deste PDF pode ser otimizada nesta versão${top?` (motivo mais comum: ${top[0]})`:""}. O arquivo não foi alterado.`;
+  $("optNote").textContent=(result.eligible||result.packable)?`${result.eligible} de ${result.imageObjects} imagens podem ser otimizadas.${result.packable?` ${result.packable} fluxo(s) sem compressão podem ser compactados sem perdas.`:""}`:`Nenhuma imagem deste PDF pode ser otimizada nesta versão${top?` (motivo mais comum: ${top[0]})`:""}. O arquivo não foi alterado.`;
   if(result.rebuilt)$("optNote").textContent+=" Atenção: A tabela de referências do arquivo estava danificada e foi reconstruída. Confira o resultado antes de enviar.";if(features.length)$("optNote").textContent+=" Recursos removidos do resultado (com a sua confirmação): "+features.map(f=>f.label).join("; ")+".";optTargetNote();buildOptTable();showOptResult();setMode("opt",true);{const tb=optTargetBytes();msg("PDF analisado: "+source.originalName+"."+(tb!==null&&result.size<=tb?` Ele já está dentro da meta de ${fmtMB(tb)}; não há o que otimizar.`:""));}
  }catch(e){if(operationCurrent(op)){if(previous)msg(`Nova importação não aplicada; documento mantido: ${previous.originalName}. [${e.code||"INTERNAL"}] ${e.message}`,true);else showOperationError(op,e);}}
  finally{endOperation(op);}

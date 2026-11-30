@@ -11,7 +11,7 @@ Aplicação web offline para organizar imagens, juntar e dividir PDFs e reduzir 
 
 Teste online: [abrir no GitHub Pages](https://guistelmach.github.io/OptimizerPDF/)
 
-Versão atual: 1.18.0  
+Versão atual: 1.19.0  
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 
 ---
@@ -57,6 +57,7 @@ O projeto é entregue em um único arquivo HTML com JavaScript e CSS puros, sem 
 - Piso de leitura para não degradar excessivamente arquivos que precisam permanecer legíveis.
 - Bloqueio de operações com arquivos incompatíveis e mensagens claras sobre o motivo.
 - Otimizar copia o PDF inteiro e troca só as imagens, mantendo marcadores, links, formulários e camadas (PDFs assinados só seguem com confirmação, e a assinatura fica inválida). Dividir e Juntar mantêm links externos, carimbos e comentários e removem links internos com aviso.
+- Otimizar reduz imagens JPEG e PNG (Flate, RGB ou cinza, inclusive com perfil ICC, que é trocado pelo padrão) e compacta sem perdas os fluxos sem compressão, o que também ajuda PDFs só de texto. SMask, Indexed, CMYK, JBIG2, CCITT e JPX não são alterados.
 - Abre PDFs com senha (RC4 40/128, AES-128 e AES-256): pede a senha de abertura e a confirmação de autorização, e gera o resultado sem criptografia. PDFs só com restrição de edição/impressão também exigem a confirmação.
 - Dividir e Juntar achatam formulários comuns (o preenchimento continua visível) depois do aceite do usuário; assinaturas digitais e formulários XFA continuam bloqueados.
 - Lê PDFs salvos por atualização incremental, linearizados, com lixo antes do `%PDF-`, com `/Length` incorreto ou com tabela xref danificada (reconstruída com aviso).
@@ -229,6 +230,7 @@ O app depende de recursos do navegador como `createImageBitmap`, `canvas.toBlob`
 
 | Versão | Mudanças principais |
 |---|---|
+| 1.19.0 | Fase 6: Otimizar converte imagens Flate/PNG (RGB/cinza, ICC) em JPEG e compacta fluxos sem compressão sem perdas. |
 | 1.18.0 | Fase 5: PDFs com senha (RC4 40/128, AES-128, AES-256) abertos com a senha e confirmação de autorização; resultado sem criptografia. |
 | 1.17.0 | Fase 4: formulários achatados ao dividir e juntar (com confirmação); assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; XFA bloqueado. |
 | 1.16.0 | Fase 3: Otimizar em cópia integral (mantém marcadores, links, formulários, camadas); Dividir e Juntar com anotações e links externos preservados, links internos removidos com aviso; camadas preservadas ao dividir. |
