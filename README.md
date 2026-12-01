@@ -11,7 +11,7 @@ Aplicação web offline para organizar imagens, juntar e dividir PDFs e reduzir 
 
 Teste online: [abrir no GitHub Pages](https://guistelmach.github.io/OptimizerPDF/)
 
-Versão atual: 1.21.0  
+Versão atual: 1.21.1  
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 
 ---
@@ -232,6 +232,7 @@ O app depende de recursos do navegador como `createImageBitmap`, `canvas.toBlob`
 
 | Versão | Mudanças principais |
 |---|---|
+| 1.21.1 | Correção: páginas com `/Trans` (comum em PDFs gerados por ReportLab), `/Dur`, `/PZ`, `/Metadata`, `/LastModified` e `/PieceInfo` não bloqueiam mais Dividir e Juntar. |
 | 1.21.0 | Relato de problemas e sugestões por issue do GitHub com texto pré-preenchido (versão, ferramenta, código do erro, navegador). |
 | 1.20.0 | Temas: classe `app`, tokens semânticos, tema claro e escuro e seletor de tema. |
 | 1.19.0 | Fase 6: Otimizar converte imagens Flate/PNG (RGB/cinza, ICC) em JPEG e compacta fluxos sem compressão sem perdas. |
