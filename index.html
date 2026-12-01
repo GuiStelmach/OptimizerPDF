@@ -2,7 +2,7 @@
 Projeto: OptimizerPDF
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 Finalidade: organização de imagens e geração, junção, divisão e otimização de documentos PDF, como alternativa ao Word (100% offline, sem bibliotecas).
-Versão: 1.20.0 (temas: classe app no body, tokens semânticos, tema claro e escuro com seletor Sistema/Claro/Escuro; versão anterior 1.19.0: Fase 6: Otimizar converte imagens Flate/PNG (RGB ou cinza, inclusive ICC) em JPEG e compacta fluxos sem compressão sem perdas; versão anterior 1.18.0: Fase 5: PDFs com senha (RC4 40/128, AES-128 e AES-256), com pedido de senha e confirmação de autorização; o resultado sai sem criptografia; versão anterior 1.17.0: Fase 4: formulários achatados ao dividir e juntar, com confirmação; assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; formulários XFA bloqueados; versão anterior 1.16.0: Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
+Versão: 1.21.0 (relato de problemas e sugestões: abre uma issue no GitHub com texto pré-preenchido (versão, ferramenta, código do erro, navegador), sem enviar nada pelo app; versão anterior 1.20.0: temas: classe app no body, tokens semânticos, tema claro e escuro com seletor Sistema/Claro/Escuro; versão anterior 1.19.0: Fase 6: Otimizar converte imagens Flate/PNG (RGB ou cinza, inclusive ICC) em JPEG e compacta fluxos sem compressão sem perdas; versão anterior 1.18.0: Fase 5: PDFs com senha (RC4 40/128, AES-128 e AES-256), com pedido de senha e confirmação de autorização; o resultado sai sem criptografia; versão anterior 1.17.0: Fase 4: formulários achatados ao dividir e juntar, com confirmação; assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; formulários XFA bloqueados; versão anterior 1.16.0: Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
 -->
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
@@ -338,6 +338,8 @@ html{scrollbar-gutter:stable}body{overflow-wrap:anywhere}img{max-width:100%}.wra
 /* ---- v1.20.0: seletor de tema no cabeçalho ---- */
 .hsel{font:inherit;font-weight:var(--fw-medium);min-height:36px;padding:6px 10px;border-radius:5px;border:1px solid var(--on-brand);background:var(--brand-btn-bg);color:var(--brand-btn-fg);cursor:pointer}
 .hsel option{color:var(--text);background:var(--surface)}
+.rptxt{width:100%;font:inherit;font-size:var(--fs-sm);color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:8px}
+textarea.rptxt{font-family:var(--mono);resize:vertical}
 </style>
 </head>
 <body class="app"><a class="skip" href="#workspace">Ir para a área de trabalho</a>
@@ -355,7 +357,7 @@ html{scrollbar-gutter:stable}body{overflow-wrap:anywhere}img{max-width:100%}.wra
 <!-- DECISÃO TÉCNICA: o histórico de downloads está DESATIVADO (sem persistência). O item fica oculto e o código foi mantido; para reativar, remova a classe "hidden" deste item e defina HISTORY_ENABLED = true no script. -->
 <li class="hidden"><button class="sn-i" type="button" data-nav="history">Histórico</button></li>
 </ul>
-<div class="sn-f"><button class="sn-i" type="button" id="navHelp">Como usar</button><p>100% no navegador. Nada é enviado.</p></div>
+<div class="sn-f"><button class="sn-i" type="button" id="navReport">Relatar problema ou sugerir</button><button class="sn-i" type="button" id="navHelp">Como usar</button><p>100% no navegador. Nada é enviado. <span id="appVer"></span></p></div>
 </nav>
 <main class="wrap" id="workspace" tabindex="-1" aria-label="Área de trabalho"><div id="operationBar" class="card hidden" role="status" aria-live="polite"><span id="operationText"></span> <button id="operationCancel" type="button" class="sec">Cancelar operação</button></div>
 <div class="head"><div class="crumb"><button class="back hidden" id="back" type="button">← Ferramentas</button></div><h1 id="brand" class="sr-only"></h1><p class="lead" id="lead"></p><ol class="stepper hidden" id="stepper" aria-label="Etapas"></ol></div>
@@ -489,7 +491,8 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 </section></main>
 <p class="sr-only" id="status"></p>
 <div class="toasts" id="toasts" role="region" aria-label="Notificações" aria-live="polite"></div>
-<div class="ov hidden" id="alertDlg" role="alertdialog" aria-modal="true" aria-labelledby="alTitle" aria-describedby="alText"><div class="dlg" style="width:min(480px,100%)"><div class="dlg-h"><h2 class="alh" id="alTitle"></h2></div><div class="dlg-b"><p id="alText" style="margin:14px 0 0;overflow-wrap:anywhere"></p><p class="muted hidden" id="alCode"></p></div><div class="dlg-f"><button class="primary" id="alOk" type="button">Entendi</button></div></div></div>
+<div class="ov hidden" id="alertDlg" role="alertdialog" aria-modal="true" aria-labelledby="alTitle" aria-describedby="alText"><div class="dlg" style="width:min(480px,100%)"><div class="dlg-h"><h2 class="alh" id="alTitle"></h2></div><div class="dlg-b"><p id="alText" style="margin:14px 0 0;overflow-wrap:anywhere"></p><p class="muted hidden" id="alCode"></p></div><div class="dlg-f"><button class="sec" id="alReport" type="button">Reportar este erro</button><button class="primary" id="alOk" type="button">Entendi</button></div></div></div>
+<div class="ov hidden" id="reportDlg" role="dialog" aria-modal="true" aria-labelledby="rpTitle"><div class="dlg" style="width:min(680px,100%)"><div class="dlg-h"><h2 id="rpTitle">Relatar problema ou sugerir melhoria</h2><button class="sec" id="rpX" type="button" aria-label="Fechar">×</button></div><div class="dlg-b"><p class="muted" style="margin:12px 0 10px">O texto abaixo vira uma issue pública no GitHub. O app não envia nada: ele só abre a página do GitHub com o texto preenchido, e você revisa e confirma lá (é preciso ter conta). Apague o que for sensível.</p><label class="muted" for="rpKind">Tipo</label> <select id="rpKind"><option value="bug">Problema (bug)</option><option value="feature">Sugestão de funcionalidade</option></select><label class="muted" for="rpTitleIn" style="display:block;margin-top:10px">Título</label><input class="rptxt" id="rpTitleIn" type="text" maxlength="120" /><label class="muted" for="rpBody" style="display:block;margin-top:10px">Texto da issue (editável)</label><textarea class="rptxt" id="rpBody" rows="14"></textarea></div><div class="dlg-f"><button class="sec" id="rpCopy" type="button">Copiar texto</button><button class="sec" id="rpClose" type="button">Fechar</button><button class="primary" id="rpOpen" type="button">Abrir no GitHub</button></div></div></div>
 <div class="ov hidden" id="pwDlg" role="alertdialog" aria-modal="true" aria-labelledby="pwTitle" aria-describedby="pwText"><div class="dlg" style="width:min(500px,100%)"><div class="dlg-h"><h2 id="pwTitle">PDF protegido</h2></div><div class="dlg-b"><p id="pwText" style="margin:14px 0 8px;overflow-wrap:anywhere"></p><label class="muted" for="pwInput">Senha de abertura</label><input id="pwInput" type="password" autocomplete="off" style="width:100%;margin:4px 0 10px;padding:8px" /><label class="muted" style="display:flex;gap:8px;align-items:flex-start"><input id="pwCheck" type="checkbox" /> <span>Confirmo que tenho autorização para abrir e alterar este arquivo. O resultado será gerado sem senha e sem restrições; o original não é alterado.</span></label></div><div class="dlg-f"><button class="sec" id="pwNo" type="button">Cancelar importação</button><button class="primary" id="pwYes" type="button" disabled>Continuar</button></div></div></div>
 <div class="ov hidden" id="consentDlg" role="alertdialog" aria-modal="true" aria-labelledby="cnTitle" aria-describedby="cnText"><div class="dlg" style="width:min(560px,100%)"><div class="dlg-h"><h2 id="cnTitle">Recursos que precisam ser removidos</h2></div><div class="dlg-b"><p id="cnText" style="margin:14px 0 8px;overflow-wrap:anywhere"></p><ul id="cnList"></ul><p class="muted" style="margin-top:10px">A aparência das páginas não muda. O arquivo original nunca é alterado: a remoção vale só para o resultado.</p><label class="muted" style="display:flex;gap:8px;align-items:flex-start;margin-top:12px"><input id="cnCheck" type="checkbox" /> <span>Entendo e aceito remover estes recursos do resultado.</span></label></div><div class="dlg-f"><button class="sec" id="cnNo" type="button">Cancelar importação</button><button class="primary" id="cnYes" type="button" disabled>Continuar sem estes recursos</button></div></div></div>
 <div class="ov hidden" id="confirmDlg" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cfText"><div class="dlg" style="width:min(460px,100%)"><div class="dlg-h"><h2 id="cfTitle"></h2></div><div class="dlg-b"><p id="cfText" style="margin:14px 0 4px;overflow-wrap:anywhere"></p></div><div class="dlg-f"><button class="sec" id="cfNo" type="button">Cancelar</button><button class="primary" id="cfYes" type="button">Confirmar</button></div></div></div>
@@ -543,6 +546,11 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 <li>Formulários: ao dividir e ao juntar, os campos são achatados (viram conteúdo fixo, com o preenchimento visível) depois do seu aceite; o Otimizar mantém os campos editáveis.</li>
 <li>Senha: PDFs protegidos (RC4 40/128 bits, AES-128 e AES-256) abrem ao informar a senha de abertura e confirmar que você tem autorização. O resultado sai sem senha e sem restrições. PDFs só com restrição de edição ou impressão não pedem senha, mas também exigem a confirmação. A senha fica apenas na memória desta página.</li>
 <li>Assinaturas digitais bloqueiam dividir e juntar; no Otimizar só seguem com sua confirmação, e a assinatura fica inválida. Formulários dinâmicos (XFA) continuam bloqueados. Camadas bloqueiam apenas a junção.</li>
+</ul>
+<h3>Relatar um problema ou sugerir melhoria</h3>
+<ul>
+<li>No menu (☰), escolha <b>Relatar problema ou sugerir</b>, ou use <b>Reportar este erro</b> em uma mensagem de erro. O app prepara o texto de uma issue no GitHub com a versão, a ferramenta, o código do erro e o navegador.</li>
+<li>O app não envia nada: ele só abre o GitHub com o texto preenchido, e você revisa, edita e confirma lá (é preciso ter conta no GitHub). Nomes de arquivos são trocados por [arquivo], mas confira o texto e não anexe PDFs ou imagens com dados pessoais.</li>
 </ul>
 <h3>Privacidade</h3>
 <ul>
@@ -1248,6 +1256,7 @@ function outputGuard(n){if(n>POLICY.outputBytes)taskFail("RESOURCE_LIMIT",`Saíd
 
 /* OptimizerPDF — JS puro, sem dependências, sem acesso à rede. */
 const BRAND = "OptimizerPDF";
+const APP_VERSION = "1.21.0", REPO = "https://github.com/GuiStelmach/OptimizerPDF";
 const $ = (id) => document.getElementById(id);
 const MM = 72 / 25.4, PW = 210, PH = 297, MX = 12, MY = 14, GX = 3, GY = 5; // geometria da página em mm
 const items = [];
@@ -1425,7 +1434,7 @@ return e;
 const limitBytes=()=>getImageLimit();
 /* ---------- Notificações: avisos rápidos em fila (cada um com seu tempo) e alertas/confirmações em pop-up ---------- */
 const TOAST_MAX=3,toastQueue=[],toastLive=new Set(),alertQueue=[];
-let alertOpen=false,confirmResolve=null,lastAlertKey="";
+let alertOpen=false,confirmResolve=null,lastAlertKey="",lastErr=null,alertCur=null;
 const toastMs=t=>Math.min(9000,Math.max(4000,3200+String(t).length*45));
 const toastKind=t=>/solicitad|adicionad|gerad|conclu|restaurad|removid|limp|substitu/i.test(t)?"ok":"info";
 function toast(text,opts={}){
@@ -1449,11 +1458,12 @@ function toastOpen(t){
 function toastRestart(t){t.halt();t.remaining=t.ms;t.bar.style.animation="none";void t.bar.offsetWidth;t.bar.style.animation="";t.bar.style.animationDuration=t.ms+"ms";if(!t.node.matches(":hover")&&!t.node.contains(document.activeElement))t.run();}
 function toastClose(t){if(!toastLive.has(t))return;clearTimeout(t.timer);t.timer=0;toastLive.delete(t);t.node.classList.add("out");setTimeout(()=>{t.node.remove();toastPump();},180);}
 function showAlert(text,title="Atenção",code=""){
+ lastErr={title,text,code,at:Date.now()};
  const key=title+"|"+text;if(alertQueue.some(a=>a.key===key)||(alertOpen&&lastAlertKey===key))return;
  if(modalState&&!alertOpen){toast(text,{kind:"err",ms:9000});return;} /* nunca empilha pop-ups sobre outro diálogo */
  alertQueue.push({key,title,text,code});alertPump();
 }
-function alertPump(){if(alertOpen||modalState||!alertQueue.length)return;const a=alertQueue.shift();alertOpen=true;lastAlertKey=a.key;
+function alertPump(){if(alertOpen||modalState||!alertQueue.length)return;const a=alertQueue.shift();alertOpen=true;lastAlertKey=a.key;alertCur=a;
  $("alTitle").textContent=a.title;$("alText").textContent=a.text;const c=$("alCode");c.textContent=a.code?"Código técnico: "+a.code:"";c.classList.toggle("hidden",!a.code);openManagedDialog("alertDlg","alOk",alertClose);}
 function alertClose(){if(!alertOpen)return;alertOpen=false;closeManagedDialog("alertDlg");alertPump();}
 function askConfirm({title="Confirmar",text,yes="Confirmar",no="Cancelar",danger=false}){
@@ -2037,6 +2047,41 @@ function themeApply(pref){const id=pref==="auto"?(themeMq&&themeMq.matches?"dark
 $("themeSel").value=document.documentElement.dataset.themePref||"auto";
 $("themeSel").onchange=e=>{const p=["auto","light","dark"].includes(e.target.value)?e.target.value:"auto";themeApply(p);try{localStorage.setItem("optimizerPdfTema",p);}catch(err){}};
 if(themeMq)themeMq.addEventListener("change",()=>{if((document.documentElement.dataset.themePref||"auto")==="auto")themeApply("auto");});
+/* ---------- Relato de problemas e sugestões: abre uma issue no GitHub com texto pré-preenchido (nada é enviado pelo app) ---------- */
+let rpGen="";
+const reportFreshErr=()=>lastErr&&Date.now()-lastErr.at<600000?lastErr:null;
+function reportRedact(t){const names=[...items.map(i=>i.file.name),...mgItems.map(i=>i.name),spDoc&&spDoc.originalName,optDoc&&optDoc.originalName].filter(n=>n&&n.length>2);let r=String(t);for(const n of names)r=r.split(n).join("[arquivo]");return r.slice(0,400);}
+function reportTech(err){
+ const caps=[["Worker",typeof Worker!=="undefined"],["OffscreenCanvas",typeof OffscreenCanvas!=="undefined"],["CompressionStream",typeof CompressionStream!=="undefined"],["DecompressionStream",typeof DecompressionStream!=="undefined"],["crypto.subtle",!!(globalThis.crypto&&crypto.subtle)]].map(([n,v])=>`${n}: ${v?"sim":"não"}`).join(", ");
+ const L=[`- Versão do OptimizerPDF: ${APP_VERSION}`,`- Ferramenta aberta: ${(SCREENS[mode]||[mode])[0]}`];
+ if(err)L.push(`- Código do erro: ${err.code||"(sem código)"}`,`- Mensagem: ${reportRedact(err.title+": "+err.text)}`);
+ L.push(`- Tema: ${document.documentElement.dataset.theme}`,`- Navegador: ${navigator.userAgent}`,`- Recursos do navegador: ${caps}`);return L.join("\n");
+}
+function reportText(kind,err){
+ const head=kind==="bug"?"### O que aconteceu\n(descreva o problema)\n\n### Como reproduzir\n1. \n2. \n3. \n\n### O que você esperava que acontecesse\n\n":"### Qual problema ou necessidade isto resolve?\n\n### Como você imagina a solução?\n\n### Alternativas que você considerou (opcional)\n\n";
+ return head+"### Dados técnicos (gerados pelo app)\n"+reportTech(kind==="bug"?err:null)+"\n\n_Não anexe PDFs ou imagens com dados pessoais. Se precisar de um arquivo de exemplo, use um documento sem informações sensíveis._";
+}
+const reportTitle=(kind,err)=>kind==="bug"?`[Bug] ${(SCREENS[mode]||[mode])[0]}${err&&err.code?" – "+err.code:""}: `:"[Sugestão] ";
+let rpErr=null;
+function reportFill(){const k=$("rpKind").value;$("rpTitleIn").value=reportTitle(k,rpErr);rpGen=reportText(k,rpErr);$("rpBody").value=rpGen;}
+function openReport(kind="bug",err=null){
+ if(modalState&&modalState.id!=="alertDlg"){warn("Feche o diálogo atual antes de abrir o relato.");return;}
+ rpErr=err;$("rpKind").value=kind;reportFill();openManagedDialog("reportDlg","rpBody",closeReport);
+}
+function closeReport(){closeManagedDialog("reportDlg");}
+async function reportCopy(silent){const t=$("rpBody").value;try{await navigator.clipboard.writeText(t);}catch(e){const ta=$("rpBody");ta.focus();ta.select();try{document.execCommand("copy");}catch(e2){}}if(!silent)toast("Texto copiado.",{kind:"ok"});}
+function reportOpen(){
+ const kind=$("rpKind").value,title=$("rpTitleIn").value.trim()||"(sem título)",body=$("rpBody").value,lab=kind==="bug"?"bug":"enhancement";
+ const mk=b=>`${REPO}/issues/new?title=${encodeURIComponent(title)}&labels=${lab}`+(b?`&body=${encodeURIComponent(b)}`:"");
+ let url=mk(body);
+ if(url.length>7000){reportCopy(true);url=mk("");toast("O texto é grande demais para o link. Foi copiado: cole-o na descrição da issue.",{kind:"warn",ms:9000});}
+ const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";document.body.append(a);a.click();a.remove();
+}
+$("rpKind").onchange=()=>{if($("rpBody").value===rpGen)reportFill();else toast("Seu texto foi mantido. Troque o título se quiser.",{kind:"info"});};
+$("rpOpen").onclick=reportOpen;$("rpCopy").onclick=()=>reportCopy();$("rpClose").onclick=$("rpX").onclick=closeReport;
+$("alReport").onclick=()=>{const e=alertCur;alertQueue.length=0;alertClose();openReport("bug",e);};
+$("navReport").onclick=()=>{navSet(false,false);openReport("bug",reportFreshErr());};
+$("appVer").textContent="· v"+APP_VERSION;
 renderDownloadRequests();
 setMode('home');
 /* "Como usar" abre automaticamente só na primeira visita; depois, apenas pelo botão. */

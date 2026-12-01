@@ -11,7 +11,7 @@ Aplicação web offline para organizar imagens, juntar e dividir PDFs e reduzir 
 
 Teste online: [abrir no GitHub Pages](https://guistelmach.github.io/OptimizerPDF/)
 
-Versão atual: 1.20.0  
+Versão atual: 1.21.0  
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 
 ---
@@ -57,6 +57,7 @@ O projeto é entregue em um único arquivo HTML com JavaScript e CSS puros, sem 
 - Piso de leitura para não degradar excessivamente arquivos que precisam permanecer legíveis.
 - Bloqueio de operações com arquivos incompatíveis e mensagens claras sobre o motivo.
 - Otimizar copia o PDF inteiro e troca só as imagens, mantendo marcadores, links, formulários e camadas (PDFs assinados só seguem com confirmação, e a assinatura fica inválida). Dividir e Juntar mantêm links externos, carimbos e comentários e removem links internos com aviso.
+- Relato de problemas e sugestões: o app prepara uma issue no GitHub com versão, ferramenta, código do erro e navegador; nada é enviado pelo app.
 - Tema claro e escuro, com seletor Sistema/Claro/Escuro no cabeçalho (a escolha fica salva neste navegador).
 - Otimizar reduz imagens JPEG e PNG (Flate, RGB ou cinza, inclusive com perfil ICC, que é trocado pelo padrão) e compacta sem perdas os fluxos sem compressão, o que também ajuda PDFs só de texto. SMask, Indexed, CMYK, JBIG2, CCITT e JPX não são alterados.
 - Abre PDFs com senha (RC4 40/128, AES-128 e AES-256): pede a senha de abertura e a confirmação de autorização, e gera o resultado sem criptografia. PDFs só com restrição de edição/impressão também exigem a confirmação.
@@ -231,6 +232,7 @@ O app depende de recursos do navegador como `createImageBitmap`, `canvas.toBlob`
 
 | Versão | Mudanças principais |
 |---|---|
+| 1.21.0 | Relato de problemas e sugestões por issue do GitHub com texto pré-preenchido (versão, ferramenta, código do erro, navegador). |
 | 1.20.0 | Temas: classe `app`, tokens semânticos, tema claro e escuro e seletor de tema. |
 | 1.19.0 | Fase 6: Otimizar converte imagens Flate/PNG (RGB/cinza, ICC) em JPEG e compacta fluxos sem compressão sem perdas. |
 | 1.18.0 | Fase 5: PDFs com senha (RC4 40/128, AES-128, AES-256) abertos com a senha e confirmação de autorização; resultado sem criptografia. |
@@ -254,6 +256,10 @@ O app depende de recursos do navegador como `createImageBitmap`, `canvas.toBlob`
 | 1.2.0 | Revisão visual da área de trabalho e pré-visualização. |
 | 1.1.0 | Ordem preservada, geração interna do PDF, ajuste automático ao limite e miniaturas leves. |
 | Inicial | Organização de imagens e geração de PDF pela impressão do navegador. |
+
+## Relatar problemas e contribuir
+
+No menu (☰) há **Relatar problema ou sugerir**, e as mensagens de erro têm **Reportar este erro**. O app gera o texto de uma issue (tipo, título e descrição editáveis, mais os dados técnicos: versão, ferramenta aberta, código do erro, tema, navegador e recursos disponíveis) e abre `https://github.com/GuiStelmach/OptimizerPDF/issues/new` já preenchida, com o rótulo `bug` ou `enhancement`. O app não envia nada por conta própria: o GitHub só é aberto quando você clica em **Abrir no GitHub**, e você revisa e confirma lá. Nomes de arquivos nas mensagens são trocados por `[arquivo]`. Se o texto for grande demais para o link, ele é copiado para a área de transferência. Para contribuir com código, abra uma issue descrevendo a ideia antes do pull request.
 
 ## Temas
 
