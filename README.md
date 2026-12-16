@@ -11,7 +11,7 @@ Aplicação web offline para organizar imagens, juntar e dividir PDFs e reduzir 
 
 Teste online: [abrir no GitHub Pages](https://guistelmach.github.io/OptimizerPDF/)
 
-Versão atual: 1.21.1  
+Versão atual: 1.22.3  
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 
 ---
@@ -57,6 +57,7 @@ O projeto é entregue em um único arquivo HTML com JavaScript e CSS puros, sem 
 - Piso de leitura para não degradar excessivamente arquivos que precisam permanecer legíveis.
 - Bloqueio de operações com arquivos incompatíveis e mensagens claras sobre o motivo.
 - Otimizar copia o PDF inteiro e troca só as imagens, mantendo marcadores, links, formulários e camadas (PDFs assinados só seguem com confirmação, e a assinatura fica inválida). Dividir e Juntar mantêm links externos, carimbos e comentários e removem links internos com aviso.
+- Visual renovado: cartões do início com ícone, trilho de etapas, pop-ups e notificações com animações de abertura e fechamento (tokens de movimento `--duration-*` e `--ease-smooth-out`; respeitam `prefers-reduced-motion`).
 - Relato de problemas e sugestões: o app prepara uma issue no GitHub com versão, ferramenta, código do erro e navegador; nada é enviado pelo app.
 - Tema claro e escuro, com seletor Sistema/Claro/Escuro no cabeçalho (a escolha fica salva neste navegador).
 - Otimizar reduz imagens JPEG e PNG (Flate, RGB ou cinza, inclusive com perfil ICC, que é trocado pelo padrão) e compacta sem perdas os fluxos sem compressão, o que também ajuda PDFs só de texto. SMask, Indexed, CMYK, JBIG2, CCITT e JPX não são alterados.
@@ -232,6 +233,10 @@ O app depende de recursos do navegador como `createImageBitmap`, `canvas.toBlob`
 
 | Versão | Mudanças principais |
 |---|---|
+| 1.22.3 | Cabeçalho das ferramentas mais limpo: some a frase explicativa e fica só o título da ferramenta em uso. |
+| 1.22.2 | Trilho de etapas compacto, em uma única linha (etapas à esquerda e status à direita). |
+| 1.22.1 | Correção: trilho de etapas centralizado, com a mesma largura da área de seleção. |
+| 1.22.0 | Visual: tokens de movimento, cartões do início com ícone, trilho de etapas, pop-ups com ícone e animação, notificações com título e detalhe. |
 | 1.21.1 | Correção: páginas com `/Trans` (comum em PDFs gerados por ReportLab), `/Dur`, `/PZ`, `/Metadata`, `/LastModified` e `/PieceInfo` não bloqueiam mais Dividir e Juntar. |
 | 1.21.0 | Relato de problemas e sugestões por issue do GitHub com texto pré-preenchido (versão, ferramenta, código do erro, navegador). |
 | 1.20.0 | Temas: classe `app`, tokens semânticos, tema claro e escuro e seletor de tema. |
