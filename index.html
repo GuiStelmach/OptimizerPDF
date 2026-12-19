@@ -2,7 +2,7 @@
 Projeto: OptimizerPDF
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 Finalidade: organização de imagens e geração, junção, divisão e otimização de documentos PDF, como alternativa ao Word (100% offline, sem bibliotecas).
-Versão: 1.22.3 (frase explicativa sob o título oculta nas ferramentas, mantida só para leitores de tela e na tela inicial; versão anterior 1.22.2: trilho de etapas compacto em uma linha: etapas à esquerda, status à direita; versão anterior 1.22.1: correção: trilho de etapas centralizado no mesmo eixo e largura da área de seleção; versão anterior 1.22.0: visual: tokens de movimento, trilho de etapas, pop-ups e notificações renovados, cartões do início com ícone; versão anterior 1.21.1: correção: catálogo com /Extensions e /PageLayout (comum em AES-256) e páginas com /Trans, /Dur, /PZ, /Metadata, /LastModified e /PieceInfo deixam de bloquear; versão anterior 1.21.0: relato de problemas e sugestões: abre uma issue no GitHub com texto pré-preenchido (versão, ferramenta, código do erro, navegador), sem enviar nada pelo app; versão anterior 1.20.0: temas: classe app no body, tokens semânticos, tema claro e escuro com seletor Sistema/Claro/Escuro; versão anterior 1.19.0: Fase 6: Otimizar converte imagens Flate/PNG (RGB ou cinza, inclusive ICC) em JPEG e compacta fluxos sem compressão sem perdas; versão anterior 1.18.0: Fase 5: PDFs com senha (RC4 40/128, AES-128 e AES-256), com pedido de senha e confirmação de autorização; o resultado sai sem criptografia; versão anterior 1.17.0: Fase 4: formulários achatados ao dividir e juntar, com confirmação; assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; formulários XFA bloqueados; versão anterior 1.16.0: Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
+Versão: 1.24.0 (tela de atualizações com histórico por versão e filtros; versão anterior 1.23.0: novo módulo Extrair imagens; frase explicativa sob o título oculta nas ferramentas, mantida só para leitores de tela e na tela inicial; versão anterior 1.22.2: trilho de etapas compacto em uma linha: etapas à esquerda, status à direita; versão anterior 1.22.1: correção: trilho de etapas centralizado no mesmo eixo e largura da área de seleção; versão anterior 1.22.0: visual: tokens de movimento, trilho de etapas, pop-ups e notificações renovados, cartões do início com ícone; versão anterior 1.21.1: correção: catálogo com /Extensions e /PageLayout (comum em AES-256) e páginas com /Trans, /Dur, /PZ, /Metadata, /LastModified e /PieceInfo deixam de bloquear; versão anterior 1.21.0: relato de problemas e sugestões: abre uma issue no GitHub com texto pré-preenchido (versão, ferramenta, código do erro, navegador), sem enviar nada pelo app; versão anterior 1.20.0: temas: classe app no body, tokens semânticos, tema claro e escuro com seletor Sistema/Claro/Escuro; versão anterior 1.19.0: Fase 6: Otimizar converte imagens Flate/PNG (RGB ou cinza, inclusive ICC) em JPEG e compacta fluxos sem compressão sem perdas; versão anterior 1.18.0: Fase 5: PDFs com senha (RC4 40/128, AES-128 e AES-256), com pedido de senha e confirmação de autorização; o resultado sai sem criptografia; versão anterior 1.17.0: Fase 4: formulários achatados ao dividir e juntar, com confirmação; assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; formulários XFA bloqueados; versão anterior 1.16.0: Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
 -->
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
@@ -338,6 +338,42 @@ html{scrollbar-gutter:stable}body{overflow-wrap:anywhere}img{max-width:100%}.wra
 textarea.rptxt{font-family:var(--mono);resize:vertical}
 
 /* ---- v1.22.0: cartões do início ---- */
+.ext-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:12px}
+.ext-card{position:relative;padding:10px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.ext-card.preview{min-height:150px}
+.ext-preview{display:block;width:100%;height:150px;object-fit:contain;background:var(--thumb-bg);border-radius:6px}
+.ext-meta{display:grid;gap:3px;margin-top:8px;font-size:var(--fs-xs);color:var(--muted)}
+.ext-meta strong{color:var(--title);font-size:var(--fs-sm)}
+.ext-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ext-card.problem{border-left:4px solid var(--warn)}
+.ext-card.failed{border-left-color:var(--danger)}
+.ext-card .state{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);font-size:var(--fs-xs);font-weight:700}
+.ext-card.failed .state{background:var(--danger-bg);color:var(--danger)}
+.ext-page{margin-top:14px}
+.ext-page:first-child{margin-top:0}
+.ext-summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ext-summary .pill.success{background:var(--chip-bg);color:var(--chip-fg)}
+/* Notas de atualização */
+.updates-head{display:flex;align-items:center;gap:14px;margin:10px 0 20px}
+.updates-icon{flex:none;color:var(--accent-text)}
+.updates-head h2{margin:0;font-size:var(--fs-lg);color:var(--title)}
+.updates-head p{margin:3px 0 0;color:var(--muted);font-size:var(--fs-sm)}
+.update-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.update-filter{min-height:38px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font-size:var(--fs-sm);font-weight:var(--fw-medium)}
+.update-filter:hover{border-color:var(--accent-btn)}
+.update-filter[aria-pressed="true"]{border-color:var(--accent-btn);background:var(--accent-btn);color:var(--on-accent)}
+.update-timeline{position:relative;margin-left:7px;padding-left:22px;border-left:2px solid var(--line)}
+.update-release{position:relative;margin:0 0 24px}
+.update-release::before{position:absolute;top:3px;left:-30px;width:14px;height:14px;border-radius:50%;background:var(--accent-btn);content:""}
+.update-release:last-child{margin-bottom:0}
+.update-release-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.update-release-head strong{font-size:var(--fs-base);color:var(--title)}
+.update-current{padding:3px 10px;border-radius:999px;background:var(--chip-bg);color:var(--accent-text);font-size:var(--fs-xs);font-weight:var(--fw-bold)}
+.update-entry{display:flex;align-items:center;gap:12px;min-height:46px;margin:8px 0;padding:9px 14px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.update-tag{flex:none;padding:4px 10px;border-radius:6px;background:var(--chip-bg);color:var(--chip-fg);font-size:var(--fs-xs);font-weight:var(--fw-bold)}
+.update-entry p{margin:0;font-size:var(--fs-sm);line-height:1.45}
+.updates-empty{padding:24px;text-align:center;border:1px dashed var(--border-strong);border-radius:var(--r-lg);color:var(--muted)}
+@media(max-width:600px){.update-entry{align-items:flex-start;flex-direction:column;gap:6px}.update-filters{gap:6px}.update-filter{padding-inline:11px}}
 .tool{flex-direction:row;align-items:center;gap:16px;padding:22px;transition:transform var(--duration-fast) var(--ease-smooth-out),box-shadow var(--duration-fast) var(--ease-smooth-out),border-color var(--duration-quick)}
 .tool .tico{flex:none;width:48px;height:48px;border-radius:12px;background:var(--tint);color:var(--accent-text);display:flex;align-items:center;justify-content:center}
 .tool .tbody{flex:1;min-width:0;display:block;font-size:inherit;color:inherit;line-height:inherit}
@@ -399,10 +435,11 @@ textarea.rptxt{font-family:var(--mono);resize:vertical}
 <li><button class="sn-i" type="button" data-nav="mrg">Juntar PDFs</button></li>
 <li><button class="sn-i" type="button" data-nav="pdf">Dividir PDF</button></li>
 <li><button class="sn-i" type="button" data-nav="opt">Otimizar PDF</button></li>
+<li><button class="sn-i" type="button" data-nav="ext">Extrair imagens</button></li>
 <!-- DECISÃO TÉCNICA: o histórico de downloads está DESATIVADO (sem persistência). O item fica oculto e o código foi mantido; para reativar, remova a classe "hidden" deste item e defina HISTORY_ENABLED = true no script. -->
 <li class="hidden"><button class="sn-i" type="button" data-nav="history">Histórico</button></li>
 </ul>
-<div class="sn-f"><button class="sn-i" type="button" id="navReport">Relatar problema ou sugerir</button><button class="sn-i" type="button" id="navHelp">Como usar</button><p>100% no navegador. Nada é enviado. <span id="appVer"></span></p></div>
+<div class="sn-f"><button class="sn-i" type="button" data-nav="updates">Atualizações</button><button class="sn-i" type="button" id="navReport">Relatar problema ou sugerir</button><button class="sn-i" type="button" id="navHelp">Como usar</button><p>100% no navegador. Nada é enviado. <span id="appVer"></span></p></div>
 </nav>
 <main class="wrap" id="workspace" tabindex="-1" aria-label="Área de trabalho"><div id="operationBar" class="card hidden" role="status" aria-live="polite"><span id="operationText"></span> <button id="operationCancel" type="button" class="sec">Cancelar operação</button></div>
 <div class="head"><div class="crumb"><button class="back hidden" id="back" type="button">← Ferramentas</button></div><h1 id="brand" class="sr-only"></h1><p class="lead" id="lead"></p><div class="stepper hidden" id="stepper"><ol class="rail" id="rail" aria-label="Etapas"></ol><div class="st-s"><span id="stLabel"></span><span id="stHint"></span></div></div></div>
@@ -411,6 +448,15 @@ textarea.rptxt{font-family:var(--mono);resize:vertical}
 <button class="tool" id="cardMrg" type="button"><span class="tico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="9" height="13" rx="1.5"/><path d="M8 7V4h9l3 3v10h-3"/></svg></span><span class="tbody"><strong>Juntar PDFs</strong><span class="tdesc">Una vários PDFs e reorganize as páginas por arraste, sem recompressão.</span><small class="chips"><b class="chip new">Novo</b><b class="chip">Prévia das páginas</b><b class="chip">Sem perda</b></small></span><i class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i></button>
 <button class="tool" id="cardPdf" type="button"><span class="tico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M5 12h14" stroke-dasharray="2 2.4"/></svg></span><span class="tbody"><strong>Dividir PDF existente</strong><span class="tdesc">Separe um PDF grande em partes que cabem no limite de cada anexo.</span><small class="chips"><b class="chip">Partes equilibradas</b><b class="chip">Sem recompressão</b></small></span><i class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i></button>
 <button class="tool" id="cardOpt" type="button"><span class="tico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 19h14"/></svg></span><span class="tbody"><strong>Otimizar PDF</strong><span class="tdesc">Reduza o tamanho até a meta, com comparação antes e depois.</span><small class="chips"><b class="chip">Meta em MB</b><b class="chip">Piso de leitura</b></small></span><i class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i></button>
+<button class="tool" id="cardExt" type="button"><span class="tico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="M3 17l5-5 4 4 3-3 6 6"/></svg></span><span class="tbody"><strong>Extrair imagens</strong><span class="tdesc">Localize e baixe separadamente imagens incorporadas em um ou vários PDFs.</span><small class="chips"><b class="chip new">Novo</b><b class="chip">Processamento local</b></small></span><i class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></i></button>
+</section>
+<section class="hidden" id="updatesSection" aria-labelledby="updatesTitle">
+<header class="updates-head">
+<svg class="updates-icon" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="1"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+<div><h2 id="updatesTitle">Notas de atualização</h2><p>Veja o que mudou em cada versão do OptimizerPDF.</p></div>
+</header>
+<div class="update-filters" id="updateFilters" role="group" aria-label="Filtrar notas de atualização"></div>
+<div class="update-timeline" id="updateTimeline" aria-live="polite"></div>
 </section>
 <section class="zone" id="zone">
 <h2>Selecione os prints</h2>
@@ -524,6 +570,26 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 <p class="muted" id="mgSummary"></p>
 <div class="callout"><strong>Conteúdo preservado</strong><span>Texto, imagens e layout das páginas não são alterados, só a ordem. A pré-visualização é aproximada; o PDF final usa as páginas originais. O título e o autor dos documentos de origem não são copiados.</span></div>
 <button class="primary" id="mgRun" type="button" disabled>Juntar e baixar PDF</button>
+</aside>
+</section>
+<section class="zone hidden" id="extZone">
+<h2>Selecione os PDFs</h2>
+<p class="muted">Arraste um ou vários PDFs para a página ou escolha os arquivos no computador.</p>
+<input id="extInput" type="file" accept=".pdf,application/pdf" multiple class="hidden" />
+<button class="primary" id="extSelect" type="button">Selecionar PDFs</button>
+<p class="muted">Os PDFs e as imagens permanecem neste computador. Não é feito upload nem envio de conteúdo.</p>
+</section>
+<section class="work hidden" id="extPanel">
+<div>
+<div class="bar"><p><strong id="extCount"></strong> · <span id="extSize"></span></p><div><button class="sec" id="extAdd" type="button">Adicionar mais</button> <button class="danger" id="extClear" type="button">Limpar tudo</button></div></div>
+<div class="ext-summary" id="extSummary"></div>
+<div id="extResults"></div>
+</div>
+<aside class="side">
+<h3>Extração</h3>
+<p class="muted">Os resultados são associados ao documento e à página. Uma imagem usada em várias páginas aparece uma vez, com todas as páginas relacionadas.</p>
+<div class="callout"><strong>Preservação de qualidade</strong><span>JPEG preserva os bytes originais quando válidos. PNG/JPG RGB ou tons de cinza são reconstruídos sem rede. Formatos internos não suportados são identificados e não são convertidos por captura da página.</span></div>
+<button class="primary" id="extRun" type="button" disabled>Extrair imagens</button>
 </aside>
 </section>
 <section id="historySection" class="hist hidden" aria-label="Histórico de downloads">
@@ -1279,7 +1345,58 @@ async function mergeRun(data){
  if(check.pages.length!==order.length)taskFail("INTERNAL","A conferência do PDF final falhou; nenhuma saída foi liberada.");
  return{pdf,size:pdf.length,pages:order.length};
 }
-self.onmessage=async(event)=>{const {kind,data}=event.data;try{budget.tokens=0;budget.expanded=0;budget.links=0;let result;if(kind==="pdf")result=await processPdf(data);else if(kind==="prepare")result=await prepareImages(data.files,data.existingPixels,data.existing||[]);else if(kind==="generate")result=await generateImages(data);else if(kind==="optscan")result=await optScan(data);else if(kind==="optrun")result=await optRun(data);else if(kind==="mergescan")result=await mergeScan(data);else if(kind==="mergerun")result=await mergeRun(data);else taskFail("INTERNAL","Operação desconhecida.");const transfer=[];if(result.pdf)transfer.push(result.pdf.buffer);if(result.parts)for(const part of result.parts)transfer.push(part.bytes.buffer);self.postMessage({type:"result",result},[...new Set(transfer)]);}catch(e){self.postMessage({type:"error",code:e instanceof TaskError?e.code:"INTERNAL",features:e instanceof TaskError?e.features:undefined,message:e instanceof TaskError?e.message:"Falha interna no processamento local. Nenhuma saída foi liberada."});}};
+async function extOpen(file,drop,password){
+ inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!isPdfHead(bytes))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");
+ return{bytes,doc:await pdfOpen(bytes,{drop,full:true,password})};
+}
+function extResolve(doc,v){return v&&v.r!==undefined?(doc.cache.get(v.r)||{}).v:v;}
+async function extDct(o,bytes){
+ if(typeof createImageBitmap==="undefined")return{state:"unsupported",message:"Este navegador não oferece decodificação para validar o JPEG original."};
+ let bitmap;try{const blob=new Blob([bytes.subarray(o.ds,o.de)],{type:"image/jpeg"});bitmap=await createImageBitmap(blob,{imageOrientation:"none"});}catch(e){return{state:"failed",message:"Os bytes JPEG não puderam ser validados.",code:"JPEG_DECODE"};}
+ try{const w=bitmap.width,h=bitmap.height;if(!w||!h||w*h>POLICY.imagePixels)return{state:"unsupported",message:"Dimensões JPEG fora do limite seguro."};return{state:"extracted",format:"jpg",bytes:bytes.subarray(o.ds,o.de).slice(),width:w,height:h};}
+ finally{bitmap.close();}
+}
+async function extFlate(o,bytes,doc){
+ if(typeof OffscreenCanvas==="undefined"||typeof createImageBitmap==="undefined")return{state:"unsupported",message:"Este navegador não oferece canvas para reconstruir a imagem Flate."};
+ const v=o.v,w=v["/Width"],h=v["/Height"],bpc=v["/BitsPerComponent"]||8;
+ if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>16000000)return{state:"unsupported",message:"Dimensões Flate fora do limite seguro."};
+ if(bpc!==8)return{state:"unsupported",message:"Profundidade de cor Flate não suportada."};
+ if(v["/ImageMask"]!==undefined||v["/SMask"]!==undefined||v["/SMaskInData"]!==undefined)return{state:"unsupported",message:"Imagem com máscara ou transparência não suportada."};
+ const cs=extResolve(doc,v["/ColorSpace"]),channels=cs==="/DeviceRGB"?3:cs==="/DeviceGray"?1:0;
+ if(!channels)return{state:"unsupported",message:"Espaço de cor não suportado (CMYK, Indexed ou perfil especial)."};
+ let dp=v["/DecodeParms"];dp=dp&&dp.r!==undefined?extResolve(doc,dp):dp;const pred=dp&&dict(dp)?(dp["/Predictor"]||1):1;
+ if(dp&&(!dict(dp)||!((pred===1)||(pred>=10&&pred<=15))))return{state:"unsupported",message:"Parâmetros de predição Flate não suportados."};
+ try{
+  let d=await decodedStream(o,bytes,undefined,async ref=>({v:extResolve(doc,ref)}));const rb=w*channels;if(pred>=10)d=unpredict(d,rb,channels);if(d.length<rb*h)return{state:"failed",message:"Dados Flate truncados.",code:"FLATE_TRUNCATED"};
+  const px=new Uint8ClampedArray(w*h*4);for(let i=0,p=0,q=0;i<w*h;i++){if(channels===3){px[p++]=d[q++];px[p++]=d[q++];px[p++]=d[q++];}else{const t=d[q++];px[p++]=t;px[p++]=t;px[p++]=t;}px[p++]=255;}
+  const canvas=new OffscreenCanvas(w,h),ctx=canvas.getContext("2d");if(!ctx)return{state:"failed",message:"Canvas 2D indisponível.",code:"CANVAS"};
+  ctx.putImageData(new ImageData(px,w,h),0,0);const blob=await canvas.convertToBlob({type:"image/png"});if(blob.type!=="image/png")return{state:"failed",message:"O navegador não produziu PNG válido.",code:"PNG_ENCODE"};
+  const out=new Uint8Array(await blob.arrayBuffer());if(!out.length)return{state:"failed",message:"Arquivo PNG vazio.",code:"PNG_EMPTY"};
+  return{state:"extracted",format:"png",bytes:out,width:w,height:h};
+ }catch(e){if(e instanceof TaskError&&e.code==="RESOURCE_LIMIT")throw e;return{state:"failed",message:"Falha ao decodificar dados Flate.",code:"FLATE_DECODE"};}
+}
+async function extractImages(data){
+ inputGuard(data.file.size);const {bytes,doc}=await extOpen(data.file,data.drop||[],data.password);
+ const occurrences=new Map(),pages=new Map();
+ for(let pi=0;pi<doc.pages.length;pi++){
+  const p=doc.pages[pi],ids=[];
+  for(const n of p.set){const o=doc.cache.get(n);if(o&&dict(o.v)&&o.v["/Subtype"]==="/Image"){if(!occurrences.has(n))occurrences.set(n,{o,pages:[]});occurrences.get(n).pages.push(pi+1);ids.push(n);}}
+  pages.set(pi+1,ids);
+ }
+ const items=[];let index=0;
+ for(const [n,occ] of occurrences){
+  const o=occ.o,v=o.v,indexNow=++index,base={n,index:indexNow,pages:[...new Set(occ.pages)],width:v["/Width"]||null,height:v["/Height"]||null};
+  try{
+   if(v["/ImageMask"]!==undefined||v["/SMask"]!==undefined||v["/SMaskInData"]!==undefined){items.push({...base,state:"unsupported",format:"unknown",message:"Imagem com máscara ou transparência não suportada."});continue;}
+   if(Array.isArray(v["/Filter"])){items.push({...base,state:"unsupported",format:"unknown",message:"Imagem usa cadeia de filtros não suportada."});continue;}
+   if(v["/Filter"]==="/DCTDecode"){if(v["/DecodeParms"]!==undefined){items.push({...base,state:"unsupported",format:"jpg",message:"JPEG com parâmetros especiais não suportado."});continue;}const r=await extDct(o,bytes);items.push({...base,...r});continue;}
+   if(v["/Filter"]==="/FlateDecode"){if(v["/DecodeParms"]!==undefined&&v["/DecodeParms"]!==null){const dp=v["/DecodeParms"];if(dp&&dp.r!==undefined){const resolved=doc.cache.get(dp.r);if(resolved)dp.resolved=resolved.v;}}const r=await extFlate(o,bytes,doc);items.push({...base,...r});continue;}
+   const filter=v["/Filter"]===undefined?"sem filtro":String(v["/Filter"]).slice(1);items.push({...base,state:"unsupported",format:"unknown",message:`Formato ${filter} não suportado nesta versão.`});
+  }catch(e){items.push({...base,state:"failed",format:"unknown",message:"Falha isolada ao processar a imagem.",code:e instanceof TaskError?e.code:"IMAGE_ERROR"});}
+ }
+ return{size:bytes.length,documentPages:doc.pages.length,images:items,rebuilt:!!doc.rebuilt};
+}
+self.onmessage=async(event)=>{const {kind,data}=event.data;try{budget.tokens=0;budget.expanded=0;budget.links=0;let result;if(kind==="pdf")result=await processPdf(data);else if(kind==="prepare")result=await prepareImages(data.files,data.existingPixels,data.existing||[]);else if(kind==="generate")result=await generateImages(data);else if(kind==="optscan")result=await optScan(data);else if(kind==="optrun")result=await optRun(data);else if(kind==="mergescan")result=await mergeScan(data);else if(kind==="mergerun")result=await mergeRun(data);else if(kind==="extract")result=await extractImages(data);else taskFail("INTERNAL","Operação desconhecida.");const transfer=[];if(result.pdf)transfer.push(result.pdf.buffer);if(result.parts)for(const part of result.parts)transfer.push(part.bytes.buffer);if(result.images)for(const image of result.images)if(image.bytes)transfer.push(image.bytes.buffer);self.postMessage({type:"result",result},[...new Set(transfer)]);}catch(e){self.postMessage({type:"error",code:e instanceof TaskError?e.code:"INTERNAL",features:e instanceof TaskError?e.features:undefined,message:e instanceof TaskError?e.message:"Falha interna no processamento local. Nenhuma saída foi liberada."});}};
 
 
 </script>
@@ -1301,7 +1418,7 @@ function outputGuard(n){if(n>POLICY.outputBytes)taskFail("RESOURCE_LIMIT",`Saíd
 
 /* OptimizerPDF — JS puro, sem dependências, sem acesso à rede. */
 const BRAND = "OptimizerPDF";
-const APP_VERSION = "1.22.3", REPO = "https://github.com/GuiStelmach/OptimizerPDF";
+const APP_VERSION = "1.24.0", REPO = "https://github.com/GuiStelmach/OptimizerPDF";
 const $ = (id) => document.getElementById(id);
 const MM = 72 / 25.4, PW = 210, PH = 297, MX = 12, MY = 14, GX = 3, GY = 5; // geometria da página em mm
 const items = [];
@@ -1406,10 +1523,10 @@ function ensureCurrent(op){if(!operationCurrent(op))throw new TaskError("CANCELL
 function denyMutation(){if(modalState&&!activeOperation){warn("Feche o diálogo antes de alterar a seleção.");return true;}if(!activeOperation)return false;warn("Conclua ou cancele a operação atual antes de alterar a seleção ou configuração.");return true;}
 function syncOperationControls(){
  const locked=!!activeOperation,stage=activeOperation?.stage;
- for(const id of ["selectBtn","addBtn","clearBtn","fileInput","ipp","limit","spLimit","maxAtt","spBal","spClear","cardImg","cardPdf","back","hdrTitle","helpBtn","historyBtn","cardOpt","optBtn","optRun","optClear","optSave","optTarget"])$(id).disabled=locked;
+ for(const id of ["selectBtn","addBtn","clearBtn","fileInput","ipp","limit","spLimit","maxAtt","spBal","spClear","cardImg","cardPdf","cardExt","extSelect","extAdd","extClear","extRun","back","hdrTitle","helpBtn","historyBtn","cardOpt","optBtn","optRun","optClear","optSave","optTarget"])$(id).disabled=locked;
  $("pdfBtn").disabled=locked&&!(["loading-pdf","planning"].includes(stage));$("pdfInput").disabled=$("pdfBtn").disabled;
  const importing=isImporting();$("operationBar").classList.toggle("hidden",!locked||importing);loadCard.classList.toggle("hidden",!importing);
- if(mode==="img")zone.classList.toggle("hidden",items.length>0||importing);if(mode==="pdf")$("splitZone").classList.toggle("hidden",!!spDoc||importing);if(mode==="opt")$("optZone").classList.toggle("hidden",!!optDoc||importing);$("loadCancel").disabled=!importing;
+ if(mode==="img")zone.classList.toggle("hidden",items.length>0||importing);if(mode==="pdf")$("splitZone").classList.toggle("hidden",!!spDoc||importing);if(mode==="opt")$("optZone").classList.toggle("hidden",!!optDoc||importing);if(mode==="ext")$("extZone").classList.toggle("hidden",!!extDocs.length||importing);$("loadCancel").disabled=!importing;
  if(stage==="duplicates")$("loadLine").textContent="Aguardando a sua decisão sobre as imagens repetidas…";
  $("operationText").textContent=locked?(labels[stage]||stage)+(activeOperation.label?" · "+activeOperation.label:""):"Pronto";
  $("operationCancel").disabled=!locked;
@@ -1534,16 +1651,17 @@ function navSet(open,restore=true){
  if(open){const t=navEl.querySelector("[aria-current=page]:not(:disabled)")||navEl.querySelector("button:not(:disabled)");(t||$("navClose")).focus();}else if(restore)$("menuBtn").focus();
 }
 /* ---------- Indicador de etapas: só lê o estado de cada ferramenta; não altera dados nem eventos ---------- */
-const STEP_LABELS={img:["Selecionar","Organizar","Gerar"],mrg:["Selecionar","Organizar","Baixar"],pdf:["Selecionar","Planejar","Baixar"],opt:["Selecionar","Meta","Conferir"]};
+const STEP_LABELS={img:["Selecionar","Organizar","Gerar"],mrg:["Selecionar","Organizar","Baixar"],pdf:["Selecionar","Planejar","Baixar"],opt:["Selecionar","Meta","Conferir"],ext:["Selecionar","Extrair","Baixar"]};
 let stepDone={mode:"",ref:[]};
 function stepRef(){switch(mode){
  case"img":return[items.map(i=>i.id).join(","),$("ipp").value,$("limit").value];
  case"mrg":return[JSON.stringify(mgOrder)];
  case"pdf":return[spDoc,spParts,$("spLimit").value];
  case"opt":return[optOut];
+ case"ext":return[extDocs.map(d=>d.id).join(","),extResults.map(i=>i.n+":"+i.state).join(",")];
  default:return[];}}
 const stepSame=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
-const STEP_SUB={img:["Escolha as imagens","Defina a ordem","Gere o PDF"],mrg:["Escolha os PDFs","Defina a ordem","Baixe o PDF"],pdf:["Escolha o PDF","Confira as partes","Baixe os arquivos"],opt:["Escolha o PDF","Defina a meta","Compare e baixe"]};
+const STEP_SUB={img:["Escolha as imagens","Defina a ordem","Gere o PDF"],mrg:["Escolha os PDFs","Defina a ordem","Baixe o PDF"],pdf:["Escolha o PDF","Confira as partes","Baixe os arquivos"],opt:["Escolha o PDF","Defina a meta","Compare e baixe"],ext:["Escolha os PDFs","Analise os recursos","Baixe as imagens"]};
 let railFor="";
 function stepSync(){
  const box=$("stepper"),labels=STEP_LABELS[mode];box.classList.toggle("hidden",!labels);if(!labels)return;
@@ -1551,6 +1669,7 @@ function stepSync(){
   case"img":cur=items.length?2:1;break;
   case"mrg":cur=mgItems.length?2:1;break;
   case"pdf":cur=spDoc?2:1;break;
+  case"ext":cur=extDocs.length?(extResults.length?3:2):1;break;
   default:cur=!optDoc?1:optOut?3:2;}
  const finished=stepDone.mode===mode&&stepSame(stepDone.ref,stepRef())&&cur>=2,rail=$("rail");
  if(railFor!==mode){railFor=mode;rail.replaceChildren(...labels.map((t,i)=>{const li=document.createElement("li");
@@ -1558,7 +1677,7 @@ function stepSync(){
   li.querySelector(".rnum").textContent=String(i+1);li.querySelector("b").textContent=t;li.querySelector("small").textContent=STEP_SUB[mode][i];return li;}));}
  [...rail.children].forEach((li,i)=>{const n=i+1,st=finished||n<cur?"done":n===cur?"cur":"todo",cls="rs "+st;if(li.className!==cls)li.className=cls;
   if(st==="cur")li.setAttribute("aria-current","step");else li.removeAttribute("aria-current");li.lastChild.textContent=st==="done"?" (concluída)":"";});
- const HINT={img:["Selecione as imagens ou arraste para a página",`${items.length} ${items.length===1?"imagem":"imagens"} · arraste os cartões para reordenar`,""],mrg:["Selecione os PDFs ou arraste para a página",`${mgFileOrder().length} PDFs · ${mgOrder.length} páginas · arraste para reordenar`,""],pdf:["Selecione o PDF ou arraste para a página","Confira as partes e baixe",""],opt:["Selecione o PDF ou arraste para a página","Defina a meta de tamanho e otimize","Compare antes e depois e baixe"]};
+ const HINT={img:["Selecione as imagens ou arraste para a página",`${items.length} ${items.length===1?"imagem":"imagens"} · arraste os cartões para reordenar`,""],mrg:["Selecione os PDFs ou arraste para a página",`${mgFileOrder().length} PDFs · ${mgOrder.length} páginas · arraste para reordenar`,""],pdf:["Selecione o PDF ou arraste para a página","Confira as partes e baixe",""],opt:["Selecione o PDF ou arraste para a página","Defina a meta de tamanho e otimize","Compare antes e depois e baixe"],ext:["Selecione PDFs ou arraste para a página","Extraia os recursos incorporados","Baixe cada imagem separadamente"]};
  $("stLabel").textContent=finished?"Concluído":`Etapa ${cur} de 3`;$("stHint").textContent=finished?"Download solicitado":HINT[mode][cur-1];
 }
 function navSync(){stepSync();const locked=!!activeOperation;document.querySelectorAll("#sidenav [data-nav]").forEach(b=>{b.disabled=locked;if(b.dataset.nav===mode)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});}
@@ -1719,7 +1838,7 @@ if (dragFrom !== null) { dragFrom = null; return; } // soltura de uma imagem já
 routeFiles(e.dataTransfer && e.dataTransfer.files);
 });
 // Sem persistência: encerrar libera referências, não apaga originais nem certifica limpeza forense.
-window.addEventListener('pagehide', () => {mgItems.forEach(mgRevoke);mgItems=[];mgOrder=[];if(activeOperation)cancelOperation(); items.forEach((i) => { revoke(i.url); revoke(i.thumb); }); items.length=0;downloadRequests=[];downloadSequence=0;});
+window.addEventListener('pagehide', () => {mgItems.forEach(mgRevoke);mgItems=[];mgOrder=[];extUrls.forEach(u=>URL.revokeObjectURL(u));extUrls=[];if(activeOperation)cancelOperation(); items.forEach((i) => { revoke(i.url); revoke(i.thumb); }); items.length=0;downloadRequests=[];downloadSequence=0;});
 /* ---------- janela de ajuda ---------- */
 const HELP_AUTO_OPEN = true; // false: abre só pelo botão "Como usar"
 const help = $('help');
@@ -1796,21 +1915,78 @@ function saveBytes(bytes,name){const a=document.createElement("a"),url=URL.creat
 /* ---------- modo "Dividir um PDF grande": interface ---------- */
 let mgItems = [], mgSeq = 0;
 let mode = 'home', spDoc = null, spParts = [], optDoc = null, optScanRes = null, optOut = null, optRes = null;
+let extDocs=[],extResults=[],extUrls=[];
 const SCREENS = {
 home: ['Ferramentas', 'Encontre aqui as ferramentas necessárias para geração, junção, divisão ou otimização de PDFs.'],
+updates: ['Atualizações', 'Notas de atualização do OptimizerPDF.'],
 mrg: ['Juntar PDFs', 'Una vários PDFs em um só, na ordem que você escolher. As páginas são copiadas sem recompressão e os originais nunca são alterados.'],
 opt: ['Otimizar PDF', 'Reduza o tamanho de um PDF existente preservando a leitura dos prints. O original nunca é alterado.'],
+ext: ['Extrair imagens', 'Identifique imagens incorporadas em PDFs e baixe cada recurso preservando o formato original quando possível.'],
 img: ['Criar novo PDF', 'Organize os prints na ordem correta e gere um PDF dentro do limite de tamanho definido.'],
 history: ['Histórico de downloads', 'Veja os downloads solicitados ao navegador nesta sessão.'],
 pdf: ['Dividir PDF existente', 'Preserve o original quando ele já couber. Divida somente documentos com recursos suportados, com tamanho real conferido e sem recompressão das imagens.']
 };
+const UPDATE_FILTERS=[
+ {id:"all",label:"Todas"},
+ {id:"interface",label:"Interface"},
+ {id:"create",label:"Criar PDF"},
+ {id:"merge",label:"Juntar PDFs"},
+ {id:"split",label:"Dividir PDF"},
+ {id:"optimize",label:"Otimizar PDF"},
+ {id:"extract",label:"Extrair imagens"},
+ {id:"privacy",label:"Privacidade e segurança"}
+];
+const UPDATE_NOTES=[
+ {version:"1.24.0",current:true,entries:[["interface","Atualizações","Nova tela no menu com notas por versão e filtros por funcionalidade."]]},
+ {version:"1.23.0",entries:[["extract","Extrair imagens","Novo módulo para localizar imagens incorporadas em PDFs e baixar cada recurso individualmente."]]},
+ {version:"1.22.3",entries:[["interface","Interface","Cabeçalho das ferramentas mais limpo, com o título da ferramenta em destaque."]]},
+ {version:"1.22.2",entries:[["interface","Interface","Trilho de etapas compacto, com etapas e status em uma única linha."]]},
+ {version:"1.22.1",entries:[["interface","Interface","Correção do alinhamento e da largura do trilho de etapas."]]},
+ {version:"1.22.0",entries:[["interface","Interface","Cartões da tela inicial, trilho de etapas e pop-ups renovados, com animações e respeito a movimento reduzido."]]},
+ {version:"1.21.1",entries:[["split","Dividir PDF","Melhor compatibilidade com páginas que contêm metadados e estruturas adicionais."],["merge","Juntar PDFs","Compatibilidade ampliada com documentos PDF gerados por ferramentas diferentes."]]},
+ {version:"1.21.0",entries:[["privacy","Privacidade e segurança","Relato de problemas abre o GitHub com texto revisável; o aplicativo não envia dados automaticamente."]]},
+ {version:"1.20.0",entries:[["interface","Interface","Tema claro, escuro ou automático, com preferência salva neste navegador."]]},
+ {version:"1.19.0",entries:[["optimize","Otimizar PDF","Otimização de imagens Flate/PNG RGB ou cinza e compactação sem perdas de fluxos sem compressão."]]},
+ {version:"1.18.0",entries:[["privacy","Privacidade e segurança","Abertura local de PDFs protegidos por senha, após informar a senha e confirmar autorização."]]},
+ {version:"1.17.0",entries:[["split","Dividir PDF","Formulários comuns podem ser achatados com confirmação; assinaturas e XFA têm tratamento seguro."],["merge","Juntar PDFs","Tratamento de formulários e assinaturas com confirmação e preservação do original."]]},
+ {version:"1.16.0",entries:[["optimize","Otimizar PDF","Otimização preserva estruturas do documento ao substituir imagens."],["split","Dividir PDF","Preserva recursos compatíveis e informa limitações antes de alterar o resultado."],["merge","Juntar PDFs","Mantém anotações e links externos compatíveis ao juntar."]]},
+ {version:"1.15.0",entries:[["split","Dividir PDF","Leitura ampliada para PDFs incrementais e linearizados, com reconstrução de referências danificadas quando possível."]]},
+ {version:"1.14.0",entries:[["split","Dividir PDF","Compatibilidade ampliada com metadados e aviso/consentimento para recursos que não podem ser preservados."]]},
+ {version:"1.13.0",entries:[["interface","Interface","Indicador de etapas nas ferramentas, apenas informativo e acessível."]]},
+ {version:"1.12.0",entries:[["interface","Interface","Menu lateral recolhível, cartões de ferramentas, diálogos próprios e notificações em fila."]]},
+ {version:"1.11.0",entries:[["merge","Juntar PDFs","Pré-visualização das páginas e reordenação antes da junção."]]},
+ {version:"1.10.0",entries:[["merge","Juntar PDFs","Novo módulo para unir PDFs sem recompressão das páginas."]]},
+ {version:"1.9.0",entries:[["optimize","Otimizar PDF","Novo módulo com meta de tamanho, piso de leitura e comparação antes/depois."]]},
+ {version:"1.7.0",entries:[["interface","Interface","Novo layout com cabeçalho, navegação e cartões de ferramentas."]]},
+ {version:"1.6.0",entries:[["split","Dividir PDF","Divisão de PDFs grandes em partes sem recompressão."]]},
+ {version:"1.5.0",entries:[["create","Criar PDF","Progresso da geração com opção de cancelamento."]]},
+ {version:"1.4.0",entries:[["create","Criar PDF","Confirmação antes de baixar um PDF que ultrapassa o limite definido."]]},
+ {version:"1.3.0",entries:[["create","Criar PDF","Ajuda integrada com instruções para usar o aplicativo."]]},
+ {version:"1.2.0",entries:[["interface","Interface","Área de trabalho revisada, com lista organizada e pré-visualização das páginas."]]},
+ {version:"1.1.0",entries:[["create","Criar PDF","Geração interna do PDF, ordem preservada e ajuste automático para o limite de tamanho."]]}
+];
+let updateFilter="all";
+function renderUpdates(){
+ const filters=$("updateFilters"),timeline=$("updateTimeline");
+ filters.replaceChildren(...UPDATE_FILTERS.map(f=>{const b=el("button","update-filter",f.label);b.type="button";b.setAttribute("aria-pressed",String(updateFilter===f.id));b.onclick=()=>{updateFilter=f.id;renderUpdates();};return b;}));
+ const releases=UPDATE_NOTES.map(r=>({...r,entries:r.entries.filter(e=>updateFilter==="all"||e[0]===updateFilter)})).filter(r=>r.entries.length);
+ if(!releases.length){timeline.replaceChildren(el("p","updates-empty","Nenhuma atualização nesta categoria."));return;}
+ timeline.replaceChildren(...releases.map(release=>{
+  const section=el("section","update-release"),head=el("div","update-release-head");
+  head.append(el("strong","",`Versão ${release.version}`));if(release.current)head.append(el("span","update-current","Atual"));section.append(head);
+  for(const [category,label,text] of release.entries){const row=el("article","update-entry");row.append(el("span","update-tag",label),el("p","",text));section.append(row);}
+  return section;
+ }));
+}
 function setMode(m,internal=false){if(!internal&&denyMutation())return;
 mode = m;
 $('brand').textContent = BRAND + ' – ' + SCREENS[m][0]; $("brand").classList.toggle("sr-only",m==="home"); $('lead').textContent = SCREENS[m][1]; $('lead').classList.toggle('sr-only', m !== 'home');
 $('home').classList.toggle('hidden', m !== 'home'); $('back').classList.toggle('hidden', m === 'home');
+$('updatesSection').classList.toggle('hidden',m!=='updates');if(m==='updates')renderUpdates();
 $('splitZone').classList.toggle('hidden', m !== 'pdf' || !!spDoc || isImporting());
 $('splitPanel').classList.toggle('hidden', m !== 'pdf' || !spDoc);
 $('optZone').classList.toggle('hidden', m !== 'opt' || !!optDoc || isImporting());$('optPanel').classList.toggle('hidden', m !== 'opt' || !optDoc);
+$('extZone').classList.toggle('hidden', m !== 'ext' || !!extDocs.length || isImporting());$('extPanel').classList.toggle('hidden', m !== 'ext' || !extDocs.length);
 $('historySection').classList.toggle('hidden', m !== 'history');$('back').textContent = m === 'history' ? '← Voltar' : '← Ferramentas';if(m==='history')renderDownloadRequests();
 render();
 }
@@ -1881,8 +2057,88 @@ async function downloadAllSplitParts(){if(denyMutation())return;let op;let sent=
  msg(`${sent} download(s) solicitado(s). Confira os arquivos salvos; o navegador pode bloquear downloads múltiplos.`);
  }catch(e){showOperationError(op,e);}finally{if(op)endOperation(op);}}
 async function clearSplitPdf(){if(denyMutation())return;if(spDoc&&!(await askConfirm({title:"Descartar o PDF?",text:"Descartar a seleção de PDF e o plano atual? O arquivo no computador não será excluído.",yes:"Descartar",danger:true})))return;spDoc=null;++splitRevision;resetSplitOutput();msg("");setMode("pdf");}
-function routeFiles(list){if(modalState){warn("Feche o diálogo antes de importar arquivos.");return;}const fs=Array.from(list||[]);if(!fs.length)return;const pdfs=fs.filter(f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name));if(mode==="mrg"){if(!pdfs.length||pdfs.length!==fs.length){msg("Nesta ferramenta selecione somente PDFs. Nenhum arquivo da seleção foi importado.",true);return;}addMergePdfs(fs);return;}if(pdfs.length&&(pdfs.length!==1||fs.length!==1)){msg("Selecione exatamente 1 PDF por vez, sem misturar imagens. Nenhum arquivo da seleção foi importado.",true);return;}if(pdfs.length){if(mode==="opt")loadOpt(pdfs[0]);else loadPdf(pdfs[0]);return;}if(denyMutation())return;setMode("img");addFiles(fs);}
+function routeFiles(list){if(modalState){warn("Feche o diálogo antes de importar arquivos.");return;}const fs=Array.from(list||[]);if(!fs.length)return;const pdfs=fs.filter(f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name));if(mode==="mrg"){if(!pdfs.length||pdfs.length!==fs.length){msg("Nesta ferramenta selecione somente PDFs. Nenhum arquivo da seleção foi importado.",true);return;}addMergePdfs(fs);return;}if(mode==="ext"){if(!pdfs.length||pdfs.length!==fs.length){msg("Nesta ferramenta selecione somente PDFs. Nenhum arquivo da seleção foi importado.",true);return;}addExtPdfs(fs);return;}if(pdfs.length&&(pdfs.length!==1||fs.length!==1)){msg("Selecione exatamente 1 PDF por vez, sem misturar imagens. Nenhum arquivo da seleção foi importado.",true);return;}if(pdfs.length){if(mode==="opt")loadOpt(pdfs[0]);else loadPdf(pdfs[0]);return;}if(denyMutation())return;setMode("img");addFiles(fs);}
 
+let extSeq=0;
+function extSafeName(name){return String(name||"imagem").replace(/\.pdf$/i,"").normalize("NFKC").replace(/[<>:"/\\|?*\x00-\x1F]/g,"_").replace(/\s+/g," ").replace(/[. ]+$/,"").slice(0,100)||"pdf";}
+function extDuplicateKey(file){return file.name+"\0"+file.size+"\0"+file.lastModified;}
+function addExtPdfs(files){
+ if(denyMutation())return;
+ const valid=[];const rejected=[];
+ for(const file of files){if(!/\.pdf$/i.test(file.name)&&file.type!=="application/pdf"){rejected.push(file.name);continue;}if(file.size<1||file.size>POLICY.inputBytes){rejected.push(file.name);continue;}
+  const key=extDuplicateKey(file);if(extDocs.some(d=>d.key===key)){rejected.push(file.name);continue;}valid.push({id:++extSeq,file,key,name:file.name});
+ }
+ if(rejected.length)msg(rejected.length===1?"Arquivo não aceito: "+rejected[0]+".":"Arquivos não aceitos: "+rejected.join(", ")+".",true);
+ if(!valid.length)return;extDocs.push(...valid);extResults=[];renderExt();setMode("ext",true);msg(valid.length===1?"PDF adicionado: "+valid[0].name:""+valid.length+" PDFs adicionados.");
+}
+function clearExtPdfs(){if(denyMutation())return;extUrls.forEach(u=>URL.revokeObjectURL(u));extUrls=[];extDocs=[];extResults=[];renderExt();setMode("ext",true);msg("");restoreFocus({id:"extSelect"});}
+function renderExt(){
+ $("extCount").textContent=extDocs.length?`${extDocs.length} ${extDocs.length===1?"PDF":"PDFs"}`:"Nenhum PDF";
+ $("extSize").textContent=extDocs.length?fmtMB(extDocs.reduce((n,d)=>n+d.file.size,0)):"";
+ $("extRun").disabled=!!activeOperation||!extDocs.length||!!extResults.length;
+ const summary=$("extSummary");summary.replaceChildren();
+ if(extResults.length){const ex=extResults.flatMap(r=>r.images||[]),success=ex.filter(i=>i.state==="extracted").length,unsupported=ex.filter(i=>i.state==="unsupported").length,failed=ex.filter(i=>i.state==="failed").length;summary.append(el("span","pill success",`${success} extraída(s)`),el("span","pill",`${unsupported} não suportada(s)`),el("span","pill",`${failed} falha(s)`));}
+ const host=$("extResults");host.replaceChildren();
+ if(!extDocs.length)return;
+ for(const doc of extDocs){
+  const docResult=extResults.find(r=>r.docId===doc.id),section=el("section","ext-page"),title=el("h3","",doc.name);section.append(title);
+  if(!docResult){section.append(el("p","muted","PDF aguardando análise."));host.append(section);continue;}
+  if(docResult.error){section.append(el("p","muted","Documento não pôde ser analisado: "+docResult.error));host.append(section);continue;}
+  const groups=new Map();
+  for(const image of docResult.images){for(const page of image.pages||[0]){const key=page||0;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(image);}}
+  for(const [page,images] of [...groups].sort((a,b)=>a[0]-b[0])){
+   const pg=el("div","ext-page");pg.append(el("h3","",page?`Página ${page}`:"Página não identificada"));
+   const grid=el("div","ext-grid");
+   for(const image of images){
+    const card=el("article","ext-card"+(image.state==="extracted"?"":" "+(image.state==="failed"?"failed":"problem")));
+    if(image.state==="extracted"){
+     const mime=image.format==="png"?"image/png":"image/jpeg",url=URL.createObjectURL(new Blob([image.bytes],{type:mime}));extUrls.push(url);
+     const img=el("img","ext-preview");img.src=url;img.alt=`Imagem extraída da página ${page||"desconhecida"} do arquivo ${doc.name}`;card.append(img);
+    }else card.append(el("span","state",image.state==="failed"?"Falha":"Não suportada"));
+    const meta=el("div","ext-meta");meta.append(el("strong","",`Imagem ${image.index}`),el("span","",`${image.format==="png"?"PNG":image.format==="jpg"?"JPEG":"Formato não identificado"} · ${image.width&&image.height?image.width+" × "+image.height+" px":"dimensões não identificadas"}${image.bytes?" · "+fmtMB(image.bytes.length):""}`));
+    meta.append(el("span","",`Encontrada nas páginas: ${(image.pages||[]).join(", ")||"não identificada"}`));if(image.message)meta.append(el("span","",image.message));card.append(meta);
+    if(image.state==="extracted"){
+     const actions=el("div","ext-actions"),button=el("button","primary","Baixar");button.onclick=()=>extDownload(doc,image);actions.append(button);card.append(actions);
+    }else{const actions=el("div","ext-actions"),button=el("button","sec","Reportar problema");button.onclick=()=>openReport("bug",{code:image.code||("EXTRACTION_"+String(image.state).toUpperCase()),title:"Falha na extração de imagem",text:`Documento: ${doc.name}; página: ${(image.pages||[]).join(", ")||"não identificada"}; imagem: ${image.index}; estado: ${image.state}; formato detectado: ${image.format}; ${image.message||""}`});actions.append(button);card.append(actions);}
+    grid.append(card);
+   }
+   pg.append(grid);section.append(pg);
+  }
+  if(!docResult.images.length)section.append(el("p","muted","Nenhuma imagem incorporada foi identificada nesta página ou documento."));
+  host.append(section);
+ }
+}
+
+function extDownload(doc,image){
+ if(denyMutation())return;
+ let op;
+ try{
+  const mime=image.format==="png"?"image/png":"image/jpeg",blob=new Blob([image.bytes],{type:mime});
+  const name=extSafeName(doc.name)+"__p"+(image.pages[0]||0)+"__img"+String(image.index).padStart(2,"0")+"."+image.format;
+  const url=URL.createObjectURL(blob);op=beginOperation("downloading",name);
+  try{const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();msg("Download solicitado: "+name+" · "+fmtMB(blob.size)+". Confira no navegador.");}
+  finally{setTimeout(()=>URL.revokeObjectURL(url),60000);}
+ }catch(e){showOperationError(op,e);}finally{if(op)endOperation(op);}
+}
+async function runExt(){
+ if(denyMutation()||!extDocs.length)return;
+ const op=beginOperation("extracting","Imagens incorporadas");
+ extResults=[];renderExt();
+ try{
+  for(let i=0;i<extDocs.length;i++){
+   if(!operationCurrent(op))throw new TaskError("CANCELLED","Extração cancelada.");
+   const doc=extDocs[i];$("operationText").textContent=`Analisando ${doc.name} (${i+1}/${extDocs.length})…`;
+   try{
+    const job=await jobWithConsent(op,"extract",{file:doc.file,drop:doc.drop||[],password:doc.password},doc.name,"extract",m=>{$("operationText").textContent=doc.name+" · "+(m.text||"Analisando recursos incorporados…");});
+    extResults.push({...job.result,docId:doc.id,name:doc.name});
+   }catch(e){extResults.push({docId:doc.id,name:doc.name,error:e.message||"Falha ao analisar o documento.",code:e.code||"DOCUMENT_ERROR"});}
+   renderExt();await cancellablePause(op,25);
+  }
+  stepDone={mode,ref:stepRef()};stepSync();
+  msg("Extração concluída: "+extDocs.length+" "+(extDocs.length===1?"PDF analisado":"PDFs analisados")+".");
+ }catch(e){if(operationCurrent(op))showOperationError(op,e);}
+ finally{endOperation(op);}
+}
 /* ---------- módulo "Otimizar PDF": interface (o processamento roda no worker; Criar e Dividir não são afetados) ---------- */
 let optUrls=[],cmpSync=false;
 function optTargetBytes(){try{return parseSize($("optTarget").value);}catch(e){return null;}}
@@ -2077,6 +2333,10 @@ $("mgSelect").onclick=$("mgAdd").onclick=()=>{if(!activeOperation)$("mgInput").c
 $("mgInput").onchange=e=>{const files=Array.from(e.target.files);e.target.value="";routeFiles(files);};
 $("mgClear").onclick=mgClearAll;$("mgReset").onclick=mgResetOrder;$("mgRun").onclick=mgRunMerge;
 $("cardOpt").onclick=()=>setMode("opt");
+$("cardExt").onclick=()=>setMode("ext");
+$("extSelect").onclick=$("extAdd").onclick=()=>{if(!activeOperation)$("extInput").click();else denyMutation();};
+$("extInput").onchange=e=>{const files=Array.from(e.target.files);e.target.value="";routeFiles(files);};
+$("extClear").onclick=clearExtPdfs;$("extRun").onclick=runExt;
 $("optBtn").onclick=()=>{if(!activeOperation)$("optInput").click();else denyMutation();};
 $("optInput").onchange=e=>{const files=Array.from(e.target.files);e.target.value="";routeFiles(files);};
 $("optRun").onclick=runOpt;$("optSave").onclick=saveOpt;$("optClear").onclick=clearOpt;
