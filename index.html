@@ -2,7 +2,7 @@
 Projeto: OptimizerPDF
 Autor: Guilherme Medeiros Stelmach (Gui Stelmach)
 Finalidade: organização de imagens e geração, junção, divisão e otimização de documentos PDF, como alternativa ao Word (100% offline, sem bibliotecas).
-Versão: 1.24.0 (tela de atualizações com histórico por versão e filtros; versão anterior 1.23.0: novo módulo Extrair imagens; frase explicativa sob o título oculta nas ferramentas, mantida só para leitores de tela e na tela inicial; versão anterior 1.22.2: trilho de etapas compacto em uma linha: etapas à esquerda, status à direita; versão anterior 1.22.1: correção: trilho de etapas centralizado no mesmo eixo e largura da área de seleção; versão anterior 1.22.0: visual: tokens de movimento, trilho de etapas, pop-ups e notificações renovados, cartões do início com ícone; versão anterior 1.21.1: correção: catálogo com /Extensions e /PageLayout (comum em AES-256) e páginas com /Trans, /Dur, /PZ, /Metadata, /LastModified e /PieceInfo deixam de bloquear; versão anterior 1.21.0: relato de problemas e sugestões: abre uma issue no GitHub com texto pré-preenchido (versão, ferramenta, código do erro, navegador), sem enviar nada pelo app; versão anterior 1.20.0: temas: classe app no body, tokens semânticos, tema claro e escuro com seletor Sistema/Claro/Escuro; versão anterior 1.19.0: Fase 6: Otimizar converte imagens Flate/PNG (RGB ou cinza, inclusive ICC) em JPEG e compacta fluxos sem compressão sem perdas; versão anterior 1.18.0: Fase 5: PDFs com senha (RC4 40/128, AES-128 e AES-256), com pedido de senha e confirmação de autorização; o resultado sai sem criptografia; versão anterior 1.17.0: Fase 4: formulários achatados ao dividir e juntar, com confirmação; assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; formulários XFA bloqueados; versão anterior 1.16.0: Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
+Versão: 1.26.0 (entradas incompatíveis e falhas de workers; versão anterior 1.25.0: catálogo de códigos específicos para leitura e operações PDF/imagens; versão anterior 1.24.0: catálogo de códigos específicos para leitura e operações PDF/imagens; versão anterior 1.24.0: tela de atualizações com histórico por versão e filtros; versão anterior 1.23.0: novo módulo Extrair imagens; frase explicativa sob o título oculta nas ferramentas, mantida só para leitores de tela e na tela inicial; versão anterior 1.22.2: trilho de etapas compacto em uma linha: etapas à esquerda, status à direita; versão anterior 1.22.1: correção: trilho de etapas centralizado no mesmo eixo e largura da área de seleção; versão anterior 1.22.0: visual: tokens de movimento, trilho de etapas, pop-ups e notificações renovados, cartões do início com ícone; versão anterior 1.21.1: correção: catálogo com /Extensions e /PageLayout (comum em AES-256) e páginas com /Trans, /Dur, /PZ, /Metadata, /LastModified e /PieceInfo deixam de bloquear; versão anterior 1.21.0: relato de problemas e sugestões: abre uma issue no GitHub com texto pré-preenchido (versão, ferramenta, código do erro, navegador), sem enviar nada pelo app; versão anterior 1.20.0: temas: classe app no body, tokens semânticos, tema claro e escuro com seletor Sistema/Claro/Escuro; versão anterior 1.19.0: Fase 6: Otimizar converte imagens Flate/PNG (RGB ou cinza, inclusive ICC) em JPEG e compacta fluxos sem compressão sem perdas; versão anterior 1.18.0: Fase 5: PDFs com senha (RC4 40/128, AES-128 e AES-256), com pedido de senha e confirmação de autorização; o resultado sai sem criptografia; versão anterior 1.17.0: Fase 4: formulários achatados ao dividir e juntar, com confirmação; assinaturas bloqueiam dividir e juntar e exigem confirmação explícita no Otimizar; formulários XFA bloqueados; versão anterior 1.16.0: Fase 3: Otimizar passa a copiar o PDF inteiro e trocar só as imagens (mantém marcadores, links, formulários e camadas; bloqueia assinados); Dividir e Juntar mantêm links externos e anotações e removem links internos com aviso; camadas preservadas ao dividir; versão anterior 1.15.0: Fase 2: revisões incrementais e linearizados (cadeia /Prev e /XRefStm), cabeçalho deslocado, /Length incorreto tolerado, xref reconstruída quando danificada, preditor TIFF e DecodeParms indireto; versão anterior 1.14.0: Fase 1 de aceitação de mais PDFs: /ID, metadados, idioma e preferências de visualização preservados; marcadores, rótulos de página, nomes/anexos, ação ao abrir e estrutura de acessibilidade removíveis só com confirmação; mensagens alinhadas aos limites reais; versão anterior 1.13.0: indicador de etapas nas ferramentas: Selecionar, Organizar/Planejar/Meta e Gerar/Baixar/Conferir, sem alterar o arrastar; versão anterior 1.12.0: novo layout: menu lateral recolhível (sanduíche), alertas e confirmações em pop-up, notificações rápidas em fila com tempo próprio, cartões da tela inicial com selos; versão anterior 1.11.0: Juntar PDFs com pré-visualização das páginas e reorganização página a página por arraste; versão anterior 1.10.0: novo módulo Juntar PDFs: une vários PDFs em um só, copiando as páginas sem recompressão; versão anterior 1.9.1: nova identidade visual com logo e favicon; versão anterior 1.9.0: novo módulo Otimizar PDF: meta de tamanho, piso de leitura e comparação antes/depois; avisos padronizados; carregamento de imagens e de PDF com progresso; tamanhos em MB; limites dobrados; ajuda enxuta; identidade visual própria; versão anterior 1.8.1-P2: A09–A12: conteúdo, acessibilidade, responsividade e downloads; versão anterior: A03 a A08: workers, cancelamento, limites e transações; versão anterior: correção conservadora de integridade e divisão por bytes exatos; versão anterior 1.7.0: novo layout com cabeçalho, menu, título de página e cartões; v1.6.0 divisão de PDF grande em partes sem recompressão, com limite de anexos; v1.5.0 janela de progresso na geração, com cancelamento; v1.4.0 confirmação antes de salvar PDF acima do limite; v1.3.1 correção: arrastar uma imagem já anexada não cria mais cópia; v1.3.0 janela de ajuda; v1.2.0 revisão visual: área de trabalho em duas colunas, medidor de tamanho, destaque cruzado lista/páginas; v1.1.0: ordem preservada, PDF gerado internamente com tamanho exato, miniaturas leves, CSP)
 -->
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
@@ -706,7 +706,7 @@ páginas</span></li><li><span><b>Gere</b> o PDF dentro do limite de tamanho</spa
 
 /* Limites técnicos preventivos; não são promessa de capacidade do dispositivo. */
 const POLICY=Object.freeze({inputBytes:209715200,outputBytes:419430400,streamBytes:67108864,expandedBytes:268435456,pages:10000,objects:200000,tokens:4000000,links:2000000,depth:256,images:400,imageBytes:52428800,imagePixels:48000000,totalPixels:240000000,timeoutMs:120000});
-class TaskError extends Error {constructor(code,message,features){super(message);this.name="TaskError";this.code=code;this.features=features;}}
+class TaskError extends Error {constructor(code,message,features,catalogCode=null){super(message);this.name="TaskError";this.code=code;this.features=features;this.catalogCode=catalogCode;}}
 const taskFail=(code,message)=>{throw new TaskError(code,message);};
 function parseSize(raw){const text=String(raw).trim();if(!/^(?:\d+)(?:\.\d+)?$/.test(text))taskFail("INVALID_INPUT","Informe um limite numérico de 0,5 a 100 MB, em passos de 0,1.");const n=Number(text);if(!Number.isFinite(n)||n<0.5||n>100||Math.abs(n*10-Math.round(n*10))>1e-8)taskFail("INVALID_INPUT","Limite deve estar entre 0,5 e 100 MB, em passos de 0,1.");return Math.floor(Math.round(n*10)*1048576/10);}
 function parseAttachments(raw){if(!/^\d+$/.test(String(raw).trim()))taskFail("INVALID_INPUT","Máximo de anexos: inteiro de 1 a 100.");const n=Number(raw);if(!Number.isSafeInteger(n)||n<1||n>100)taskFail("INVALID_INPUT","Máximo de anexos: inteiro de 1 a 100.");return n;}
@@ -716,10 +716,16 @@ function budgetTick(kind,n=1){budget[kind]+=n;const cap={tokens:POLICY.tokens,ex
 function inputGuard(bytes){if(!Number.isSafeInteger(bytes)||bytes<1||bytes>POLICY.inputBytes)taskFail("RESOURCE_LIMIT",`Arquivo vazio ou entrada total acima de ${POLICY.inputBytes/1048576} MB.`);}
 function outputGuard(n){if(n>POLICY.outputBytes)taskFail("RESOURCE_LIMIT",`Saída acima do limite técnico de ${POLICY.outputBytes/1048576} MB.`);}
 /* P0: leitor conservador, sem execução do conteúdo; somente recursos preserváveis. */
-class PdfIntegrityError extends TaskError { constructor(message,code="INVALID_PDF") { super(code,message); this.name="PdfIntegrityError"; } }
+class PdfIntegrityError extends TaskError { constructor(message,code="INVALID_PDF",catalogCode="PDF-PAR-001") { super(code,message,undefined,catalogCode); this.name="PdfIntegrityError"; } }
 const b2s = (u) => { let s = ""; for (let i=0;i<u.length;i+=32768) s += String.fromCharCode.apply(null,u.subarray(i,i+32768)); return s; };
 const s2b = (s) => { const b=new Uint8Array(s.length); for(let i=0;i<s.length;i++) b[i]=s.charCodeAt(i)&255; return b; };
-function pdfFail(message) {const code=/protegido|senha/i.test(message)?"ENCRYPTED_PDF":/bloqueada para preservar|não suportad|não reconhecida|não é reescrito|ainda não|não são preservadas|complexa|Referência entre páginas/.test(message)?"UNSUPPORTED_PDF":"INVALID_PDF";throw new PdfIntegrityError(message,code);}
+function pdfFail(message,catalogCode) {const code=/protegido|senha/i.test(message)?"ENCRYPTED_PDF":/bloqueada para preservar|não suportad|não reconhecida|não é reescrito|ainda não|não são preservadas|complexa|Referência entre páginas/.test(message)?"UNSUPPORTED_PDF":"INVALID_PDF";const id=catalogCode||(/não suportad|não reconhecida|não é reescrito|ainda não|não são preservadas|complexa/.test(message)?"PDF-PAR-002":"PDF-PAR-001");throw new PdfIntegrityError(message,code,id);}
+function pdfFeatureCode(feature,kind="resource"){
+ const catalog={PAR:{resource:"PDF-PAR-002"},SPL:{resource:"PDF-SPL-001",signature:"PDF-SPL-002",xfa:"PDF-SPL-003",reference:"PDF-SPL-004"},
+  MRG:{resource:"PDF-MRG-001",signature:"PDF-MRG-002",xfa:"PDF-MRG-003",layers:"PDF-MRG-004",reference:"PDF-MRG-005"},
+  OPT:{resource:"PDF-OPT-001"},EXT:{resource:"PDF-EXT-002"}};
+ return(catalog[feature]||catalog.SPL)[kind]||"PDF-PAR-002";
+}
 function pdfSpace(s,i) {
  while(i<s.length) { if(/[\x00\t\n\f\r ]/.test(s[i])) { i++; continue; } if(s[i]==="%") { while(i<s.length && s[i]!=="\n" && s[i]!=="\r") i++; continue; } break; } return i;
 }
@@ -789,7 +795,7 @@ const unsupportedNames={"/Annots":"anotações, links ou carimbos","/AcroForm":"
 /* Recursos que não mudam a aparência das páginas e podem ser removidos do RESULTADO, somente com confirmação do usuário (id do grupo => rótulo e consequência). */
 const REMOVABLE={"/Outlines":"outlines","/PageLabels":"labels","/Names":"names","/OpenAction":"open","/StructTreeRoot":"tags","/MarkInfo":"tags","/StructParents":"tags","/Tabs":"tags","/Dests":"names","/AcroForm":"form"};
 const REMOVABLE_INFO={outlines:["Marcadores (índice lateral)","O painel de marcadores deixa de existir. As páginas não mudam."],labels:["Rótulos de página","A numeração mostrada no leitor (i, ii, A-1…) passa a ser 1, 2, 3…"],names:["Nomes, destinos e anexos","Destinos nomeados e arquivos anexados ao PDF são removidos."],open:["Ação ao abrir","O PDF deixa de abrir em uma página, zoom ou ação específica."],form:["Formulários (campos preenchíveis)","Os campos viram conteúdo fixo da página: o que está preenchido continua visível, mas deixa de ser editável. Campos sem aparência salva não aparecem."],sig:["Assinatura digital","A assinatura será invalidada: o arquivo otimizado é um documento novo e os leitores a mostrarão como inválida."],tags:["Estrutura de acessibilidade (PDF com tags)","Leitores de tela perdem a estrutura de leitura. A aparência não muda."]};
-function guardKeys(d,allowed,where,ctx) {if(ctx&&ctx.full)return;for(const k of Object.keys(d)){if(allowed.includes(k))continue;const g=REMOVABLE[k];if(g&&ctx){if(!ctx.drops.has(g))ctx.pending.set(g,REMOVABLE_INFO[g]);continue;}pdfFail(`Divisão bloqueada para preservar ${unsupportedNames[k]||k} (${where}). Este recurso ainda não é reescrito por esta versão. O original permanece intacto.`);}}
+function guardKeys(d,allowed,where,ctx) {if(ctx&&ctx.full)return;for(const k of Object.keys(d)){if(allowed.includes(k))continue;const g=REMOVABLE[k];if(g&&ctx){if(!ctx.drops.has(g))ctx.pending.set(g,REMOVABLE_INFO[g]);continue;}const kind=k==="/OCProperties"?"layers":"resource";pdfFail(`Esta operação está bloqueada para preservar ${unsupportedNames[k]||k} (${where}). Este recurso ainda não é reescrito por esta versão. O original permanece intacto.`,pdfFeatureCode(ctx&&ctx.feature,kind));}}
 /* ---------- Criptografia padrão (RC4 40/128, AES-128, AES-256): decifra o arquivo inteiro e gera um PDF novo, sem senha ---------- */
 const catn=(...a)=>{const r=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let o=0;for(const x of a){r.set(x,o);o+=x.length;}return r;};
 const eqb=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
@@ -821,7 +827,7 @@ async function h6(pw,salt,u){let K=await sha(256,catn(pw,salt,u)),i=0;
  return K.subarray(0,32);}
 const PDFPAD=Uint8Array.from([0x28,0xBF,0x4E,0x5E,0x4E,0x75,0x8A,0x41,0x64,0x00,0x4E,0x56,0xFF,0xFA,0x01,0x08,0x2E,0x2E,0x00,0xB6,0xD0,0x68,0x3E,0x80,0x2F,0x0C,0xA9,0xFE,0x64,0x53,0x69,0x7A]);
 async function setupCrypt(enc,idArr,password){
- const unsup=(m)=>pdfFail(m+" Bloqueado para preservar a integridade; o original permanece intacto.");
+ const unsup=(m)=>pdfFail(m+" Bloqueado para preservar a integridade; o original permanece intacto.","PDF-PAR-003");
  if(!dict(enc)||enc["/Filter"]!=="/Standard")unsup("Criptografia não suportada (somente o manipulador padrão).");
  const V=enc["/V"]||0,R=enc["/R"],O=bytesOf(enc["/O"]),U=bytesOf(enc["/U"]),P=(enc["/P"]|0);
  if(![1,2,4,5].includes(V)||![2,3,4,5,6].includes(R)||O.length<32||U.length<32)unsup("Versão de criptografia não suportada.");
@@ -845,7 +851,7 @@ async function setupCrypt(enc,idArr,password){
 async function pdfDecrypt(u8,opts){const o={...opts,decryptOnly:true,full:true};try{return (await pdfOpenCore(u8,o,false)).bytes;}catch(e){if(e instanceof PdfIntegrityError&&e.code==="INVALID_PDF")return (await pdfOpenCore(u8,o,true)).bytes;throw e;}}
 async function pdfOpenCore(u8,opts={},rebuild=false) {
  inputGuard(u8.length);
- const ctx={drops:new Set((opts.drop||[]).filter(g=>REMOVABLE_INFO[g])),pending:new Map(),full:!!opts.full},drops=ctx.drops;
+ const ctx={drops:new Set((opts.drop||[]).filter(g=>REMOVABLE_INFO[g])),pending:new Map(),full:!!opts.full,feature:opts.feature||(opts.merge?"MRG":opts.full?"PAR":"SPL")},drops=ctx.drops;
  const hp=b2s(u8.subarray(0,1024)).search(/%PDF-\d\.\d/);if(hp<0)pdfFail("Cabeçalho PDF não suportado.");if(hp>0)u8=u8.subarray(hp);const T=b2s(u8),header=/^%PDF-(\d\.\d)/.exec(T),stmList=[];let crypt=null;
  const X=new Map(),cache=new Map(),streams=new Map(),loading=new Set();
  let td;
@@ -887,7 +893,7 @@ async function pdfOpenCore(u8,opts={},rebuild=false) {
   }
  }
  if(!dict(td)||!td["/Root"])pdfFail("Catálogo não encontrado.");
- if(td["/Encrypt"]!==undefined&&!opts.decryptOnly)pdfFail("PDF protegido: divisão não suportada. O original não foi alterado.");
+ if(td["/Encrypt"]!==undefined&&!opts.decryptOnly)pdfFail("PDF protegido: divisão não suportada. O original não foi alterado.","PDF-PAR-003");
  
  guardKeys(td,["/Size","/Root","/Info","/ID","/Prev","/XRefStm","/Type","/W","/Index","/Length","/Filter","/DecodeParms"],"trailer",ctx);
  const lenOf=(ref)=>{const x=X.get(ref.r);if(!x||x.t!==1||x.g!==(ref.g||0))return null;const o=objAt(T,x.off,null);return o.n===ref.r&&o.g===x.g&&typeof o.v==="number"?o.v:null;};
@@ -915,8 +921,8 @@ async function pdfOpenCore(u8,opts={},rebuild=false) {
  if(!dict(catalog)||catalog["/Type"]!=="/Catalog")pdfFail("Catálogo inválido.");guardKeys(catalog,["/Type","/Pages","/Version","/Metadata","/Lang","/ViewerPreferences","/PageMode","/PageLayout","/Extensions",...(opts.merge?[]:["/OCProperties"])],"catálogo",ctx);
  {let af=catalog["/AcroForm"];if(af&&af.r!==undefined)af=(await get(af)).v;const signed=catalog["/Perms"]!==undefined||(dict(af)&&af["/SigFlags"]);
   if(opts.full){if(signed&&!drops.has("sig"))ctx.pending.set("sig",REMOVABLE_INFO.sig);}
-  else{if(signed)pdfFail("Divisão bloqueada para preservar assinaturas digitais: reescrever o arquivo as invalidaria. O Otimizar PDF permite continuar com confirmação. O original permanece intacto.");
-   if(dict(af)&&af["/XFA"]!==undefined)pdfFail("Divisão bloqueada para preservar formulários XFA (dinâmicos): o achatamento deixaria páginas em branco. O original permanece intacto.");}}
+  else{if(signed)pdfFail("Esta operação está bloqueada para preservar assinaturas digitais: reescrever o arquivo as invalidaria. O Otimizar PDF permite continuar com confirmação. O original permanece intacto.",pdfFeatureCode(ctx.feature,"signature"));
+   if(dict(af)&&af["/XFA"]!==undefined)pdfFail("Esta operação está bloqueada para preservar formulários XFA (dinâmicos): o achatamento deixaria páginas em branco. O original permanece intacto.",pdfFeatureCode(ctx.feature,"xfa"));}}
  const extras=Object.create(null);
  for(const k of opts.full?[]:["/Metadata","/Lang","/ViewerPreferences","/PageMode","/PageLayout","/Extensions","/OCProperties"]){const v=catalog[k];if(v===undefined)continue;const ref=!!v&&typeof v==="object"&&v.r!==undefined;
   const ok=k==="/Metadata"?ref:(k==="/PageMode"||k==="/PageLayout")?typeof v==="string"&&/^\/[A-Za-z]+$/.test(v):k==="/Lang"?ref||(!!v&&typeof v==="object"&&v.s!==undefined):ref||dict(v);
@@ -945,7 +951,7 @@ async function pdfOpenCore(u8,opts={},rebuild=false) {
   keep["/Contents"]=[mk("q\n"),...orig,mk("Q\n"+flats.map((f,i)=>`q ${f.m.join(" ")} cm /OPFlat${i} Do Q`).join("\n")+"\n")];
  }
  async function cleanAnnots(keep,pn){
-  const bad=(m)=>pdfFail(`Divisão bloqueada para preservar ${m} (página ${pn}). Este recurso ainda não é reescrito por esta versão. O original permanece intacto.`);
+  const bad=(m)=>pdfFail(`Esta operação está bloqueada para preservar ${m} (página ${pn}). Este recurso ainda não é reescrito por esta versão. O original permanece intacto.`,pdfFeatureCode(ctx.feature,/assinatura/i.test(m)?"signature":/XFA/i.test(m)?"xfa":"resource"));
   let arr=keep["/Annots"];if(arr&&arr.r!==undefined)arr=(await get(arr)).v;
   if(!Array.isArray(arr))bad("anotações em formato não suportado");
   const out=[],flats=[];
@@ -974,7 +980,7 @@ async function pdfOpenCore(u8,opts={},rebuild=false) {
  await walk(catalog["/Pages"],{});if(!pages.length)pdfFail("O PDF não tem páginas.");
  if(ctx.pending.size)throw new TaskError("NEEDS_CONSENT","Este PDF contém recursos que esta versão não preserva e que só podem ser removidos com a sua confirmação: "+[...ctx.pending.values()].map(v=>v[0]).join("; ")+".",[...ctx.pending].map(([id,v])=>({id,label:v[0],effect:v[1]})));
  const forbidden=new Set([...tree,root.n]);
- async function collect(value,set) {const q=refs(value);while(q.length){budgetTick("links");const ref=q.pop();const o=await get(ref);if(forbidden.has(o.n)){if(opts.full)continue;}if(forbidden.has(o.n))pdfFail("Referência entre páginas ou catálogo: divisão bloqueada para preservar integridade.");if(set.has(o.n))continue;set.add(o.n);refs(o.v,q);}}
+ async function collect(value,set) {const q=refs(value);while(q.length){budgetTick("links");const ref=q.pop();const o=await get(ref);if(forbidden.has(o.n)){if(opts.full)continue;}if(forbidden.has(o.n))pdfFail("Referência entre páginas ou catálogo: divisão bloqueada para preservar integridade.",pdfFeatureCode(ctx.feature,"reference"));if(set.has(o.n))continue;set.add(o.n);refs(o.v,q);}}
  for(const page of pages)await collect(page.keep,page.set);
  const common=new Set();if(td["/Info"]!==undefined)await collect(td["/Info"],common);await collect(Object.values(extras),common);
  let full=null;
@@ -1024,7 +1030,7 @@ async function makeSplitPlan(source,options,isCurrent=()=>true) {
  const checkpoint=async()=>{if(!isCurrent())throw new Error("__split_cancel__");await new Promise(r=>setTimeout(r,0));if(!isCurrent())throw new Error("__split_cancel__");};
  await checkpoint();
  if(source.bytes.length<=limit)return {kind:"original",parts:[{bytes:source.bytes,original:true,list:null}],limit,maxAttachments,overPages:[],exceedsAttachments:false};
- const doc=source.doc||await pdfOpen(source.bytes,{drop:source.drop,password:source.password});source.doc=doc;await checkpoint();
+ const doc=source.doc||await pdfOpen(source.bytes,{drop:source.drop,password:source.password,feature:"SPL"});source.doc=doc;await checkpoint();
  const memo=new Map();
  const measure=(a,b)=>{const key=a+":"+b;if(!memo.has(key))memo.set(key,buildPart(doc,doc.pages.slice(a,b),true));return memo.get(key);};
  async function partition(cap,maxParts=Infinity) {
@@ -1039,7 +1045,7 @@ async function makeSplitPlan(source,options,isCurrent=()=>true) {
  let ranges=await partition(limit);const oversize=ranges.filter(r=>r.size>limit);
  if(balance&&ranges.length>1&&!oversize.length){const count=ranges.length;let lo=1,hi=limit,best=ranges;for(let i=0;i<14&&lo<hi;i++){await checkpoint();const mid=Math.floor((lo+hi)/2),candidate=await partition(mid,count);if(candidate.length<=count&&candidate.every(r=>r.size<=mid)){hi=mid;best=candidate;}else lo=mid+1;}ranges=best;}
  let totalOutput=0;const parts=[];for(const range of ranges){await checkpoint();const list=doc.pages.slice(range.start,range.end),bytes=buildPart(doc,list);totalOutput+=bytes.length;outputGuard(totalOutput);if(bytes.length!==range.size)throw new Error("Falha de conferência: tamanho medido difere do arquivo gerado.");if(bytes.length>limit&&list.length!==1)throw new Error("Parte de múltiplas páginas excedeu o limite; exportação bloqueada.");parts.push({list,bytes,original:false});}
- await checkpoint();const overPages=parts.filter(p=>p.bytes.length>limit).map(p=>({page:p.list[0].idx+1,bytes:p.bytes.length}));
+ await checkpoint();const overPages=parts.filter(p=>p.bytes.length>limit).map(p=>({page:p.list[0].idx+1,bytes:p.bytes.length,catalogCode:"PDF-SPL-005"}));
  return {kind:"split",parts,limit,maxAttachments,overPages,exceedsAttachments:parts.length>maxAttachments};
 }
 
@@ -1077,7 +1083,7 @@ return out;
 function workerProgress(data){self.postMessage({type:"progress",...data});}
 function mbText(n,dir){const v=n/1048576,k=dir==="up"?Math.ceil(v*100-1e-9)/100:dir==="down"?Math.floor(v*100+1e-9)/100:Math.round(v*100)/100;const t=k.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});return n>0&&t==="0,00"?"menos de 0,01 MB":t+" MB";}
 function requireCanvas(){if(typeof OffscreenCanvas==="undefined"||typeof createImageBitmap==="undefined")taskFail("CAPABILITY","Criação de imagens exige OffscreenCanvas e createImageBitmap no worker. Use um navegador compatível; não há processamento alternativo na interface.");}
-async function decodedImage(file){if(file.size>POLICY.imageBytes)taskFail("RESOURCE_LIMIT",`Imagem acima do limite de ${POLICY.imageBytes/1048576} MB.`);let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"});}catch(e){taskFail("IMAGE_DECODE","Não foi possível decodificar uma imagem. Formato não suportado ou arquivo inválido.");}if(bmp.width*bmp.height>POLICY.imagePixels){bmp.close();taskFail("RESOURCE_LIMIT",`Imagem excede ${POLICY.imagePixels} pixels.`);}return bmp;}
+async function decodedImage(file){if(file.size>POLICY.imageBytes)taskFail("RESOURCE_LIMIT",`Imagem acima do limite de ${POLICY.imageBytes/1048576} MB.`);let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:"from-image"});}catch(e){throw new TaskError("IMAGE_DECODE","Não foi possível decodificar uma imagem. Formato não suportado ou arquivo inválido.",undefined,"IMG-NEW-001");}if(bmp.width*bmp.height>POLICY.imagePixels){bmp.close();taskFail("RESOURCE_LIMIT",`Imagem excede ${POLICY.imagePixels} pixels.`);}return bmp;}
 async function compareImageContents(files,existing=[]){
  if(!globalThis.crypto?.subtle)taskFail("CAPABILITY","Comparação de imagens exige Web Crypto SHA-256 local. Nenhum arquivo foi descartado.");
  const candidates=new Map();for(let i=0;i<existing.length;i++){const it=existing[i];if(!it.hash)taskFail("INTERNAL","Imagem anterior sem identificação de conteúdo.");const group=candidates.get(it.hash)||[];group.push({file:it.file,source:"existing",index:i});candidates.set(it.hash,group);}
@@ -1089,13 +1095,13 @@ async function compareImageContents(files,existing=[]){
 }
 async function prepareImages(files,existingPixels,existing=[]){requireCanvas();if(files.length>POLICY.images)taskFail("RESOURCE_LIMIT","Lote excede 400 imagens.");const records=await compareImageContents(files,existing),results=[];let pixels=existingPixels||0;
  for(let i=0;i<files.length;i++){const bmp=await decodedImage(files[i]);try{pixels+=bmp.width*bmp.height;if(pixels>POLICY.totalPixels)taskFail("RESOURCE_LIMIT",`Seleção excede ${POLICY.totalPixels/1e6} milhões de pixels.`);const scale=Math.min(1,320/Math.max(bmp.width,bmp.height));const c=new OffscreenCanvas(Math.max(1,Math.round(bmp.width*scale)),Math.max(1,Math.round(bmp.height*scale)));const g=c.getContext("2d");if(!g)taskFail("CAPABILITY","Canvas 2D indisponível.");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);const blob=await c.convertToBlob({type:"image/jpeg",quality:0.8});results.push({w:bmp.width,h:bmp.height,thumb:blob,...records[i]});workerProgress({stage:"prepare",done:i+1,total:files.length,text:`Lendo imagem ${i+1}/${files.length}`});}finally{bmp.close();}}return{images:results};}
-async function workerJpeg(o,dpi,quality){const im=o.im;const bmp=await decodedImage(im.file);try{if(bmp.width!==im.w||bmp.height!==im.h)taskFail("IMAGE_DECODE","Dimensões da imagem divergiram da seleção validada.");const px=Math.max(1,Math.min(im.w,Math.round(o.w/25.4*dpi))),py=Math.max(1,Math.round(px*im.h/im.w));const c=new OffscreenCanvas(px,py),g=c.getContext("2d");if(!g)taskFail("CAPABILITY","Canvas 2D indisponível.");g.fillStyle="#fff";g.fillRect(0,0,px,py);g.imageSmoothingQuality="high";g.drawImage(bmp,0,0,px,py);const blob=await c.convertToBlob({type:"image/jpeg",quality});if(blob.type!=="image/jpeg")taskFail("CAPABILITY","O navegador não codificou JPEG; geração bloqueada para evitar um stream PDF incompatível.");return{jpeg:new Uint8Array(await blob.arrayBuffer()),px,py};}finally{bmp.close();}}
+async function workerJpeg(o,dpi,quality){const im=o.im;const bmp=await decodedImage(im.file);try{if(bmp.width!==im.w||bmp.height!==im.h)throw new TaskError("IMAGE_DECODE","Dimensões da imagem divergiram da seleção validada.",undefined,"IMG-NEW-001");const px=Math.max(1,Math.min(im.w,Math.round(o.w/25.4*dpi))),py=Math.max(1,Math.round(px*im.h/im.w));const c=new OffscreenCanvas(px,py),g=c.getContext("2d");if(!g)taskFail("CAPABILITY","Canvas 2D indisponível.");g.fillStyle="#fff";g.fillRect(0,0,px,py);g.imageSmoothingQuality="high";g.drawImage(bmp,0,0,px,py);const blob=await c.convertToBlob({type:"image/jpeg",quality});if(blob.type!=="image/jpeg")taskFail("CAPABILITY","O navegador não codificou JPEG; geração bloqueada para evitar um stream PDF incompatível.");return{jpeg:new Uint8Array(await blob.arrayBuffer()),px,py};}finally{bmp.close();}}
 async function generateImages(data){requireCanvas();validateLimit(data.limit);const tries=[[200,0.88],[200,0.8],[160,0.8],[160,0.72],[130,0.72],[110,0.65]],MM=72/25.4,total=data.pages.reduce((n,p)=>n+p.length,0);if(!total||total>POLICY.images)taskFail("RESOURCE_LIMIT",`Quantidade de imagens fora do limite de 1 a ${POLICY.images}.`);let pdf;
  for(let k=0;k<tries.length;k++){let done=0,jpegBytes=0;const[dpi,q]=tries[k],out=[];workerProgress({stage:"try",k,state:"run",text:"processando…"});for(const page of data.pages){const images=[];for(const o of page){workerProgress({stage:"image",k,done,total,text:`Tentativa ${k+1}/6: imagem ${done+1}/${total}`});const j=await workerJpeg(o,dpi,q);jpegBytes+=j.jpeg.length;outputGuard(jpegBytes);images.push({...j,x:o.x*MM,y:(297-o.y-o.h)*MM,w:o.w*MM,h:o.h*MM});workerProgress({stage:"image",k,done:++done,total,text:`Tentativa ${k+1}/6: imagem ${done}/${total}`});}out.push({width:210*MM,height:297*MM,items:images});}
  workerProgress({stage:"assemble",k,done:total,total,text:"Montando o PDF em processamento isolado…"});pdf=buildPdf(out);outputGuard(pdf.length);const fits=pdf.length<=data.limit;workerProgress({stage:"try",k,state:fits?"ok":"over",bytes:pdf.length,text:`${mbText(pdf.length,fits?"down":"up")} · ${fits?"dentro":"acima"} do limite`});if(fits){for(let j=k+1;j<tries.length;j++)workerProgress({stage:"try",k:j,state:"skip",text:"não necessária"});break;}}
  return{pdf};
 }
-async function processPdf(data){inputGuard(data.file.size);const bytes=new Uint8Array(await data.file.arrayBuffer());if(!isPdfHead(bytes))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");workerProgress({stage:"pdf",text:"Verificando estrutura e tamanhos exatos…"});const source={bytes,doc:null,drop:data.drop||[],password:data.password},result=await makeSplitPlan(source,data.options);result.pages=source.doc?source.doc.pages.length:null;result.rebuilt=!!(source.doc&&source.doc.rebuilt);result.links=source.doc?source.doc.links:0;result.parts=result.parts.map(p=>({...p,list:p.list?p.list.map(x=>({idx:x.idx})):null}));return result;}
+async function processPdf(data){inputGuard(data.file.size);const bytes=new Uint8Array(await data.file.arrayBuffer());if(!isPdfHead(bytes))throw new TaskError("INVALID_PDF","Cabeçalho PDF inválido.",undefined,"PDF-PAR-001");workerProgress({stage:"pdf",text:"Verificando estrutura e tamanhos exatos…"});const source={bytes,doc:null,drop:data.drop||[],password:data.password},result=await makeSplitPlan(source,data.options);result.pages=source.doc?source.doc.pages.length:null;result.rebuilt=!!(source.doc&&source.doc.rebuilt);result.links=source.doc?source.doc.links:0;result.parts=result.parts.map(p=>({...p,list:p.list?p.list.map(x=>({idx:x.idx})):null}));return result;}
 /* ---------- Otimizar PDF (módulo à parte; não altera a criação nem a divisão) ---------- */
 /* Piso de leitura = o mesmo último passo do Criar PDF (110 DPI, qualidade 65%). Passos: [escala relativa, qualidade]; a resolução cai primeiro. */
 const OPT_FLOOR={dpi:110,quality:0.65};
@@ -1112,7 +1118,7 @@ async function optPack(doc,bytes){const out=new Map();let saved=0;if(typeof Comp
 async function optFlateBitmap(data,info){let d=await inflate(data);const w=info.w,h=info.h,ch=info.ch,rb=w*ch;if(info.pred>=10)d=unpredict(d,rb,ch);if(d.length<rb*h)throw new Error("flate");
  const px=new Uint8ClampedArray(w*h*4);for(let i=0,p=0,q=0;i<w*h;i++){if(ch===3){px[p++]=d[q++];px[p++]=d[q++];px[p++]=d[q++];}else{const t=d[q++];px[p++]=t;px[p++]=t;px[p++]=t;}px[p++]=255;}
  return createImageBitmap(new ImageData(px,w,h));}
-async function optOpen(file,drop,password){inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!isPdfHead(bytes))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");let doc;try{doc=await pdfOpen(bytes,{drop,full:true,password});}catch(e){if(e instanceof TaskError)e.message=e.message.replace(/([Dd])ivisão/g,(m,c)=>c==="D"?"Otimização":"otimização");throw e;}return{bytes:doc.bytes,doc};}
+async function optOpen(file,drop,password){inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!isPdfHead(bytes))throw new TaskError("INVALID_PDF","Cabeçalho PDF inválido.",undefined,"PDF-PAR-001");let doc;try{doc=await pdfOpen(bytes,{drop,full:true,password,feature:"OPT"});}catch(e){if(e instanceof TaskError)e.message=e.message.replace(/([Dd])ivisão/g,(m,c)=>c==="D"?"Otimização":"otimização");throw e;}return{bytes:doc.bytes,doc};}
 const optResolve=(doc,v)=>v&&v.r!==undefined?(doc.cache.get(v.r)||{}).v:v;
 /* Largura (em pt) em que cada imagem é desenhada, acompanhando q/Q/cm; a maior colocação vence (a mais conservadora). */
 function optPlacements(text){
@@ -1129,42 +1135,56 @@ function optPlacements(text){
  return out;
 }
 function optImageInfo(o,doc){
- const v=o.v,hasStream=o.ds>=0,info={n:o.n,w:v["/Width"],h:v["/Height"],bytes:hasStream?o.de-o.ds:0,ok:false,reason:"",placed:0,fallback:0,kind:"dct",ch:0,icc:false},extra=Object.keys(v).filter(k=>!OPT_IMG_KEYS.includes(k));
- if(!hasStream)info.reason="imagem sem stream";
- else if(extra.length)info.reason="recursos extras ("+extra.map(k=>k.slice(1)).join(", ")+")";
- else if(Array.isArray(v["/Filter"]))info.reason="filtros em cadeia";
- else if(v["/Filter"]!=="/DCTDecode"&&v["/Filter"]!=="/FlateDecode")info.reason=v["/Filter"]===undefined?"imagem sem compressão":"formato "+String(v["/Filter"]).slice(1)+" (não suportado)";
- else if(v["/BitsPerComponent"]!==8)info.reason="profundidade de cor não suportada";
- else if(!(info.ch=optCsN(doc,v["/ColorSpace"])))info.reason="espaço de cor não suportado (Indexed, CMYK etc.)";
- else if(v["/Filter"]==="/DCTDecode"&&v["/DecodeParms"]!==undefined)info.reason="parâmetros extras no JPEG";
- else if(v["/Filter"]==="/FlateDecode"&&!optFlateOk(v,info))info.reason="Flate com parâmetros não suportados";
- else if(!Number.isInteger(info.w)||!Number.isInteger(info.h)||info.w<1||info.h<1)info.reason="dimensões inválidas";
- else if(info.w*info.h>(v["/Filter"]==="/FlateDecode"?16000000:POLICY.imagePixels))info.reason="acima do limite de pixels";
+ const v=o.v,hasStream=o.ds>=0,info={n:o.n,w:v["/Width"],h:v["/Height"],bytes:hasStream?o.de-o.ds:0,ok:false,reason:"",catalogCode:"",placed:0,fallback:0,kind:"dct",ch:0,icc:false},extra=Object.keys(v).filter(k=>!OPT_IMG_KEYS.includes(k));
+ if(!hasStream){info.reason="imagem sem stream";info.catalogCode="PDF-OPT-001";}
+ else if(extra.length){info.reason="recursos extras ("+extra.map(k=>k.slice(1)).join(", ")+")";info.catalogCode="PDF-OPT-001";}
+ else if(Array.isArray(v["/Filter"])){info.reason="filtros em cadeia";info.catalogCode="PDF-OPT-002";}
+ else if(v["/Filter"]!=="/DCTDecode"&&v["/Filter"]!=="/FlateDecode"){info.reason=v["/Filter"]===undefined?"imagem sem compressão":"formato "+String(v["/Filter"]).slice(1)+" (não suportado)";info.catalogCode="PDF-OPT-002";}
+ else if(v["/BitsPerComponent"]!==8){info.reason="profundidade de cor não suportada";info.catalogCode="PDF-OPT-003";}
+ else if(!(info.ch=optCsN(doc,v["/ColorSpace"]))){info.reason="espaço de cor não suportado (Indexed, CMYK etc.)";info.catalogCode="PDF-OPT-003";}
+ else if(v["/Filter"]==="/DCTDecode"&&v["/DecodeParms"]!==undefined){info.reason="parâmetros extras no JPEG";info.catalogCode="PDF-OPT-003";}
+ else if(v["/Filter"]==="/FlateDecode"&&!optFlateOk(v,info)){info.reason="Flate com parâmetros não suportados";info.catalogCode="PDF-OPT-003";}
+ else if(!Number.isInteger(info.w)||!Number.isInteger(info.h)||info.w<1||info.h<1){info.reason="dimensões inválidas";info.catalogCode="PDF-OPT-004";}
+ else if(info.w*info.h>(v["/Filter"]==="/FlateDecode"?16000000:POLICY.imagePixels)){info.reason="acima do limite de pixels";info.catalogCode="PDF-OPT-004";}
  else info.ok=true;
  return info;
 }
+function hasInlineImageOperator(text){
+ for(let i=0;i<text.length;){
+  const c=text[i];
+  if(/[\x00\s]/.test(c)){i++;continue;}
+  if(c==="%"){while(i<text.length&&text[i]!=="\n"&&text[i]!=="\r")i++;continue;}
+  if(c==="("){let depth=1;i++;while(i<text.length&&depth){if(text[i]==="\\"){i+=2;continue;}if(text[i]==="(")depth++;else if(text[i]===")")depth--;i++;}continue;}
+  if(c==="<"&&!text.startsWith("<<",i)){const end=text.indexOf(">",i+1);i=end<0?text.length:end+1;continue;}
+  if(c==="/"){i++;while(i<text.length&&!/[\x00\s()<>\[\]{}\/%]/.test(text[i]))i++;continue;}
+  let end=i+1;while(end<text.length&&!/[\x00\s()<>\[\]{}\/%]/.test(text[end]))end++;
+  if(text.slice(i,end)==="BI")return true;i=end;
+ }
+ return false;
+}
 async function optCollect(bytes,doc){
- const images=new Map(),pages=[];
+ const images=new Map(),pages=[],inlinePages=new Set();
  for(let pi=0;pi<doc.pages.length;pi++){
   const p=doc.pages[pi],mb=p.keep["/MediaBox"],mediaW=Array.isArray(mb)&&mb.length===4&&mb.every(Number.isFinite)?Math.abs(mb[2]-mb[0])||595:595;
   const res=optResolve(doc,p.keep["/Resources"]),xo=dict(res)?optResolve(doc,res["/XObject"]):null,byName=new Map();
   if(dict(xo))for(const k of Object.keys(xo))if(xo[k]&&xo[k].r!==undefined)byName.set(k.slice(1),xo[k].r);
   let text="";const c=p.keep["/Contents"],list=Array.isArray(c)?c:c?[c]:[];
   for(const r of list){const o=r&&r.r!==undefined?doc.cache.get(r.r):null;if(!o||!(o.ds>=0)){text="";break;}try{text+=b2s(await decodedStream(o,bytes))+"\n";}catch(e){if(e instanceof TaskError&&e.code==="RESOURCE_LIMIT")throw e;text="";break;}}
-  const placed=text&&!/\bBI\b/.test(text)?optPlacements(text):new Map(),ids=[];
+  if(text&&hasInlineImageOperator(text))inlinePages.add(pi);
+  const placed=text&&!hasInlineImageOperator(text)?optPlacements(text):new Map(),ids=[];
   for(const n of p.set){const o=doc.cache.get(n);if(o&&dict(o.v)&&o.v["/Subtype"]==="/Image"){let info=images.get(n);if(!info){info=optImageInfo(o,doc);if(info.ok)info.icc=Array.isArray(optResolve(doc,o.v["/ColorSpace"]));images.set(n,info);}info.fallback=Math.max(info.fallback,mediaW);ids.push(n);}}
   for(const [name,w] of placed){const n=byName.get(name),info=n!==undefined?images.get(n):null;if(info)info.placed=Math.max(info.placed,w);}
   pages.push(ids);
  }
  for(const info of images.values()){info.width=info.placed||info.fallback;info.dpi=info.ok?info.w/(info.width/72):0;}
- return{images,pages};
+ return{images,pages,inlinePages};
 }
 async function optScan(data){
  workerProgress({stage:"opt",text:"Analisando imagens e resoluções…"});
- const {bytes,doc}=await optOpen(data.file,data.drop,data.password),{images,pages}=await optCollect(bytes,doc);
- const all=[...images.values()],ok=all.filter(i=>i.ok),reasons={};all.filter(i=>!i.ok).forEach(i=>{reasons[i.reason]=(reasons[i.reason]||0)+1;});
- return{size:bytes.length,packable:optPackable(doc),rebuilt:!!doc.rebuilt,imageObjects:all.length,eligible:ok.length,imageBytes:all.reduce((n,i)=>n+i.bytes,0),reasons,
-  pages:pages.map(ids=>{const im=ids.map(n=>images.get(n)),good=im.filter(i=>i.ok);return{imgs:im.length,ok:good.length,dpi:good.length?Math.max(...good.map(i=>i.dpi)):0,bytes:im.reduce((n,i)=>n+i.bytes,0),reason:(im.find(i=>!i.ok)||{}).reason||""};})};
+ const {bytes,doc}=await optOpen(data.file,data.drop,data.password),{images,pages,inlinePages}=await optCollect(bytes,doc);
+ const all=[...images.values()],ok=all.filter(i=>i.ok),reasons={},reasonCodes={};all.filter(i=>!i.ok).forEach(i=>{reasons[i.reason]=(reasons[i.reason]||0)+1;reasonCodes[i.reason]=i.catalogCode;});
+ return{size:bytes.length,packable:optPackable(doc),rebuilt:!!doc.rebuilt,imageObjects:all.length,eligible:ok.length,imageBytes:all.reduce((n,i)=>n+i.bytes,0),reasons,reasonCodes,
+  pages:pages.map((ids,index)=>{const im=ids.map(n=>images.get(n)),good=im.filter(i=>i.ok),unsupported=im.find(i=>!i.ok),inline=inlinePages.has(index);return{imgs:im.length,ok:good.length,dpi:good.length?Math.max(...good.map(i=>i.dpi)):0,bytes:im.reduce((n,i)=>n+i.bytes,0),reason:unsupported?unsupported.reason:inline?"imagem inline preservada sem recompressão":"",catalogCode:unsupported?unsupported.catalogCode:inline?"PDF-OPT-005":"",inline};})};
 }
 function optNewDict(v,r){const d={...v,"/Width":r.w,"/Height":r.h,"/ColorSpace":"/DeviceRGB","/Filter":"/DCTDecode","/Length":r.data.length};delete d["/DecodeParms"];return d;}
 async function optReencode(data,info,nw,nh,quality){
@@ -1221,7 +1241,7 @@ async function optRun(data){
 /* ---------- Juntar PDFs (módulo à parte; reaproveita o leitor conservador e copia os dados das páginas sem recompressão) ---------- */
 const MG_MAX=50;
 const mgReset=()=>{budget.tokens=0;budget.expanded=0;budget.links=0;};
-async function mergeOpen(file,drop,password){inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!isPdfHead(bytes))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");let doc;mgReset();try{doc=await pdfOpen(bytes,{drop,merge:true,password});}catch(e){if(e instanceof TaskError)e.message=e.message.replace(/([Dd])ivisão/g,(m,c)=>c==="D"?"Junção":"junção");throw e;}return{bytes:doc.bytes,doc};}
+async function mergeOpen(file,drop,password){inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!isPdfHead(bytes))throw new TaskError("INVALID_PDF","Cabeçalho PDF inválido.",undefined,"PDF-PAR-001");let doc;mgReset();try{doc=await pdfOpen(bytes,{drop,merge:true,password,feature:"MRG"});}catch(e){if(e instanceof TaskError)e.message=e.message.replace(/([Dd])ivisão/g,(m,c)=>c==="D"?"Junção":"junção");throw e;}return{bytes:doc.bytes,doc};}
 /* Pré-visualização aproximada: desenha imagens e formas; o texto aparece como blocos cinza. Falhas viram "indisponível"; o PDF final nunca usa essas miniaturas. */
 const MG_THUMB_W=260,MG_THUMB_MAX=300;
 const mgArr=(a,n)=>Array.isArray(a)&&a.length>=n&&a.slice(0,n).every(x=>typeof x==="number"&&Number.isFinite(x))?a.slice(0,n):null;
@@ -1346,57 +1366,61 @@ async function mergeRun(data){
  return{pdf,size:pdf.length,pages:order.length};
 }
 async function extOpen(file,drop,password){
- inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!isPdfHead(bytes))taskFail("INVALID_PDF","Cabeçalho PDF inválido.");
- return{bytes,doc:await pdfOpen(bytes,{drop,full:true,password})};
+ inputGuard(file.size);const bytes=new Uint8Array(await file.arrayBuffer());if(!isPdfHead(bytes))throw new TaskError("INVALID_PDF","Cabeçalho PDF inválido.",undefined,"PDF-PAR-001");
+ return{bytes,doc:await pdfOpen(bytes,{drop,full:true,password,feature:"EXT"})};
 }
 function extResolve(doc,v){return v&&v.r!==undefined?(doc.cache.get(v.r)||{}).v:v;}
 async function extDct(o,bytes){
- if(typeof createImageBitmap==="undefined")return{state:"unsupported",message:"Este navegador não oferece decodificação para validar o JPEG original."};
- let bitmap;try{const blob=new Blob([bytes.subarray(o.ds,o.de)],{type:"image/jpeg"});bitmap=await createImageBitmap(blob,{imageOrientation:"none"});}catch(e){return{state:"failed",message:"Os bytes JPEG não puderam ser validados.",code:"JPEG_DECODE"};}
- try{const w=bitmap.width,h=bitmap.height;if(!w||!h||w*h>POLICY.imagePixels)return{state:"unsupported",message:"Dimensões JPEG fora do limite seguro."};return{state:"extracted",format:"jpg",bytes:bytes.subarray(o.ds,o.de).slice(),width:w,height:h};}
+ if(typeof createImageBitmap==="undefined")return{state:"unsupported",message:"Este navegador não oferece decodificação para validar o JPEG original.",catalogCode:"PDF-EXT-005"};
+ let bitmap;try{const blob=new Blob([bytes.subarray(o.ds,o.de)],{type:"image/jpeg"});bitmap=await createImageBitmap(blob,{imageOrientation:"none"});}catch(e){return{state:"failed",message:"Os bytes JPEG não puderam ser validados.",code:"JPEG_DECODE",catalogCode:"PDF-EXT-006"};}
+ try{const w=bitmap.width,h=bitmap.height;if(!w||!h||w*h>POLICY.imagePixels)return{state:"unsupported",message:"Dimensões JPEG fora do limite seguro.",catalogCode:"PDF-EXT-004"};return{state:"extracted",format:"jpg",bytes:bytes.subarray(o.ds,o.de).slice(),width:w,height:h};}
  finally{bitmap.close();}
 }
 async function extFlate(o,bytes,doc){
- if(typeof OffscreenCanvas==="undefined"||typeof createImageBitmap==="undefined")return{state:"unsupported",message:"Este navegador não oferece canvas para reconstruir a imagem Flate."};
+ if(typeof OffscreenCanvas==="undefined"||typeof createImageBitmap==="undefined")return{state:"unsupported",message:"Este navegador não oferece canvas para reconstruir a imagem Flate.",catalogCode:"PDF-EXT-005"};
  const v=o.v,w=v["/Width"],h=v["/Height"],bpc=v["/BitsPerComponent"]||8;
- if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>16000000)return{state:"unsupported",message:"Dimensões Flate fora do limite seguro."};
- if(bpc!==8)return{state:"unsupported",message:"Profundidade de cor Flate não suportada."};
- if(v["/ImageMask"]!==undefined||v["/SMask"]!==undefined||v["/SMaskInData"]!==undefined)return{state:"unsupported",message:"Imagem com máscara ou transparência não suportada."};
+ if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w*h>16000000)return{state:"unsupported",message:"Dimensões Flate fora do limite seguro.",catalogCode:"PDF-EXT-004"};
+ if(bpc!==8)return{state:"unsupported",message:"Profundidade de cor Flate não suportada.",catalogCode:"PDF-EXT-003"};
+ if(v["/ImageMask"]!==undefined||v["/SMask"]!==undefined||v["/SMaskInData"]!==undefined)return{state:"unsupported",message:"Imagem com máscara ou transparência não suportada.",catalogCode:"PDF-EXT-001"};
  const cs=extResolve(doc,v["/ColorSpace"]),channels=cs==="/DeviceRGB"?3:cs==="/DeviceGray"?1:0;
- if(!channels)return{state:"unsupported",message:"Espaço de cor não suportado (CMYK, Indexed ou perfil especial)."};
+ if(!channels)return{state:"unsupported",message:"Espaço de cor não suportado (CMYK, Indexed ou perfil especial).",catalogCode:"PDF-EXT-003"};
  let dp=v["/DecodeParms"];dp=dp&&dp.r!==undefined?extResolve(doc,dp):dp;const pred=dp&&dict(dp)?(dp["/Predictor"]||1):1;
- if(dp&&(!dict(dp)||!((pred===1)||(pred>=10&&pred<=15))))return{state:"unsupported",message:"Parâmetros de predição Flate não suportados."};
+ if(dp&&(!dict(dp)||!((pred===1)||(pred>=10&&pred<=15))))return{state:"unsupported",message:"Parâmetros de predição Flate não suportados.",catalogCode:"PDF-EXT-003"};
  try{
-  let d=await decodedStream(o,bytes,undefined,async ref=>({v:extResolve(doc,ref)}));const rb=w*channels;if(pred>=10)d=unpredict(d,rb,channels);if(d.length<rb*h)return{state:"failed",message:"Dados Flate truncados.",code:"FLATE_TRUNCATED"};
+  let d=await decodedStream(o,bytes,undefined,async ref=>({v:extResolve(doc,ref)}));const rb=w*channels;if(pred>=10)d=unpredict(d,rb,channels);if(d.length<rb*h)return{state:"failed",message:"Dados Flate truncados.",code:"FLATE_TRUNCATED",catalogCode:"PDF-EXT-006"};
   const px=new Uint8ClampedArray(w*h*4);for(let i=0,p=0,q=0;i<w*h;i++){if(channels===3){px[p++]=d[q++];px[p++]=d[q++];px[p++]=d[q++];}else{const t=d[q++];px[p++]=t;px[p++]=t;px[p++]=t;}px[p++]=255;}
-  const canvas=new OffscreenCanvas(w,h),ctx=canvas.getContext("2d");if(!ctx)return{state:"failed",message:"Canvas 2D indisponível.",code:"CANVAS"};
-  ctx.putImageData(new ImageData(px,w,h),0,0);const blob=await canvas.convertToBlob({type:"image/png"});if(blob.type!=="image/png")return{state:"failed",message:"O navegador não produziu PNG válido.",code:"PNG_ENCODE"};
-  const out=new Uint8Array(await blob.arrayBuffer());if(!out.length)return{state:"failed",message:"Arquivo PNG vazio.",code:"PNG_EMPTY"};
+  const canvas=new OffscreenCanvas(w,h),ctx=canvas.getContext("2d");if(!ctx)return{state:"failed",message:"Canvas 2D indisponível.",code:"CANVAS",catalogCode:"PDF-EXT-005"};
+  ctx.putImageData(new ImageData(px,w,h),0,0);const blob=await canvas.convertToBlob({type:"image/png"});if(blob.type!=="image/png")return{state:"failed",message:"O navegador não produziu PNG válido.",code:"PNG_ENCODE",catalogCode:"PDF-EXT-006"};
+  const out=new Uint8Array(await blob.arrayBuffer());if(!out.length)return{state:"failed",message:"Arquivo PNG vazio.",code:"PNG_EMPTY",catalogCode:"PDF-EXT-006"};
   return{state:"extracted",format:"png",bytes:out,width:w,height:h};
- }catch(e){if(e instanceof TaskError&&e.code==="RESOURCE_LIMIT")throw e;return{state:"failed",message:"Falha ao decodificar dados Flate.",code:"FLATE_DECODE"};}
+ }catch(e){if(e instanceof TaskError&&e.code==="RESOURCE_LIMIT")throw e;return{state:"failed",message:"Falha ao decodificar dados Flate.",code:"FLATE_DECODE",catalogCode:"PDF-EXT-006"};}
 }
 async function extractImages(data){
  inputGuard(data.file.size);const {bytes,doc}=await extOpen(data.file,data.drop||[],data.password);
- const occurrences=new Map(),pages=new Map();
+ const occurrences=new Map(),pages=new Map(),inlinePages=[];
  for(let pi=0;pi<doc.pages.length;pi++){
   const p=doc.pages[pi],ids=[];
   for(const n of p.set){const o=doc.cache.get(n);if(o&&dict(o.v)&&o.v["/Subtype"]==="/Image"){if(!occurrences.has(n))occurrences.set(n,{o,pages:[]});occurrences.get(n).pages.push(pi+1);ids.push(n);}}
+  let text="";const content=p.keep["/Contents"],list=Array.isArray(content)?content:content?[content]:[];
+  for(const ref of list){const o=ref&&ref.r!==undefined?doc.cache.get(ref.r):null;if(!o||!(o.ds>=0)){text="";break;}try{text+=b2s(await decodedStream(o,bytes,undefined,async r=>({v:extResolve(doc,r)})))+"\n";}catch(e){if(e instanceof TaskError&&e.code==="RESOURCE_LIMIT")throw e;text="";break;}}
+  if(text&&hasInlineImageOperator(text))inlinePages.push(pi+1);
   pages.set(pi+1,ids);
  }
  const items=[];let index=0;
  for(const [n,occ] of occurrences){
   const o=occ.o,v=o.v,indexNow=++index,base={n,index:indexNow,pages:[...new Set(occ.pages)],width:v["/Width"]||null,height:v["/Height"]||null};
   try{
-   if(v["/ImageMask"]!==undefined||v["/SMask"]!==undefined||v["/SMaskInData"]!==undefined){items.push({...base,state:"unsupported",format:"unknown",message:"Imagem com máscara ou transparência não suportada."});continue;}
-   if(Array.isArray(v["/Filter"])){items.push({...base,state:"unsupported",format:"unknown",message:"Imagem usa cadeia de filtros não suportada."});continue;}
-   if(v["/Filter"]==="/DCTDecode"){if(v["/DecodeParms"]!==undefined){items.push({...base,state:"unsupported",format:"jpg",message:"JPEG com parâmetros especiais não suportado."});continue;}const r=await extDct(o,bytes);items.push({...base,...r});continue;}
+   if(v["/ImageMask"]!==undefined||v["/SMask"]!==undefined||v["/SMaskInData"]!==undefined){items.push({...base,state:"unsupported",format:"unknown",message:"Imagem com máscara ou transparência não suportada.",catalogCode:"PDF-EXT-001"});continue;}
+   if(Array.isArray(v["/Filter"])){items.push({...base,state:"unsupported",format:"unknown",message:"Imagem usa cadeia de filtros não suportada.",catalogCode:"PDF-EXT-002"});continue;}
+   if(v["/Filter"]==="/DCTDecode"){if(v["/DecodeParms"]!==undefined){items.push({...base,state:"unsupported",format:"jpg",message:"JPEG com parâmetros especiais não suportado.",catalogCode:"PDF-EXT-003"});continue;}const r=await extDct(o,bytes);items.push({...base,...r});continue;}
    if(v["/Filter"]==="/FlateDecode"){if(v["/DecodeParms"]!==undefined&&v["/DecodeParms"]!==null){const dp=v["/DecodeParms"];if(dp&&dp.r!==undefined){const resolved=doc.cache.get(dp.r);if(resolved)dp.resolved=resolved.v;}}const r=await extFlate(o,bytes,doc);items.push({...base,...r});continue;}
-   const filter=v["/Filter"]===undefined?"sem filtro":String(v["/Filter"]).slice(1);items.push({...base,state:"unsupported",format:"unknown",message:`Formato ${filter} não suportado nesta versão.`});
-  }catch(e){items.push({...base,state:"failed",format:"unknown",message:"Falha isolada ao processar a imagem.",code:e instanceof TaskError?e.code:"IMAGE_ERROR"});}
+   const filter=v["/Filter"]===undefined?"sem filtro":String(v["/Filter"]).slice(1);items.push({...base,state:"unsupported",format:"unknown",message:`Formato ${filter} não suportado nesta versão.`,catalogCode:"PDF-EXT-002"});
+  }catch(e){items.push({...base,state:"failed",format:"unknown",message:"Falha isolada ao processar a imagem.",code:e instanceof TaskError?e.code:"IMAGE_ERROR",catalogCode:e instanceof TaskError?e.catalogCode:"PDF-EXT-006"});}
  }
+ for(const page of inlinePages)items.push({n:-page,index:++index,pages:[page],width:null,height:null,state:"unsupported",format:"unknown",message:"Imagem inline não exportável como recurso individual.",catalogCode:"PDF-EXT-007"});
  return{size:bytes.length,documentPages:doc.pages.length,images:items,rebuilt:!!doc.rebuilt};
 }
-self.onmessage=async(event)=>{const {kind,data}=event.data;try{budget.tokens=0;budget.expanded=0;budget.links=0;let result;if(kind==="pdf")result=await processPdf(data);else if(kind==="prepare")result=await prepareImages(data.files,data.existingPixels,data.existing||[]);else if(kind==="generate")result=await generateImages(data);else if(kind==="optscan")result=await optScan(data);else if(kind==="optrun")result=await optRun(data);else if(kind==="mergescan")result=await mergeScan(data);else if(kind==="mergerun")result=await mergeRun(data);else if(kind==="extract")result=await extractImages(data);else taskFail("INTERNAL","Operação desconhecida.");const transfer=[];if(result.pdf)transfer.push(result.pdf.buffer);if(result.parts)for(const part of result.parts)transfer.push(part.bytes.buffer);if(result.images)for(const image of result.images)if(image.bytes)transfer.push(image.bytes.buffer);self.postMessage({type:"result",result},[...new Set(transfer)]);}catch(e){self.postMessage({type:"error",code:e instanceof TaskError?e.code:"INTERNAL",features:e instanceof TaskError?e.features:undefined,message:e instanceof TaskError?e.message:"Falha interna no processamento local. Nenhuma saída foi liberada."});}};
+self.onmessage=async(event)=>{const {kind,data}=event.data;try{budget.tokens=0;budget.expanded=0;budget.links=0;let result;if(kind==="pdf")result=await processPdf(data);else if(kind==="prepare")result=await prepareImages(data.files,data.existingPixels,data.existing||[]);else if(kind==="generate")result=await generateImages(data);else if(kind==="optscan")result=await optScan(data);else if(kind==="optrun")result=await optRun(data);else if(kind==="mergescan")result=await mergeScan(data);else if(kind==="mergerun")result=await mergeRun(data);else if(kind==="extract")result=await extractImages(data);else taskFail("INTERNAL","Operação desconhecida.");const transfer=[];if(result.pdf)transfer.push(result.pdf.buffer);if(result.parts)for(const part of result.parts)transfer.push(part.bytes.buffer);if(result.images)for(const image of result.images)if(image.bytes)transfer.push(image.bytes.buffer);self.postMessage({type:"result",result},[...new Set(transfer)]);}catch(e){self.postMessage({type:"error",code:e instanceof TaskError?e.code:"INTERNAL",catalogCode:e instanceof TaskError?e.catalogCode:undefined,features:e instanceof TaskError?e.features:undefined,message:e instanceof TaskError?e.message:"Falha interna no processamento local. Nenhuma saída foi liberada."});}};
 
 
 </script>
@@ -1405,7 +1429,7 @@ self.onmessage=async(event)=>{const {kind,data}=event.data;try{budget.tokens=0;b
 
 /* Limites técnicos preventivos; não são promessa de capacidade do dispositivo. */
 const POLICY=Object.freeze({inputBytes:209715200,outputBytes:419430400,streamBytes:67108864,expandedBytes:268435456,pages:10000,objects:200000,tokens:4000000,links:2000000,depth:256,images:400,imageBytes:52428800,imagePixels:48000000,totalPixels:240000000,timeoutMs:120000});
-class TaskError extends Error {constructor(code,message,features){super(message);this.name="TaskError";this.code=code;this.features=features;}}
+class TaskError extends Error {constructor(code,message,features,catalogCode=null){super(message);this.name="TaskError";this.code=code;this.features=features;this.catalogCode=catalogCode;}}
 const taskFail=(code,message)=>{throw new TaskError(code,message);};
 function parseSize(raw){const text=String(raw).trim();if(!/^(?:\d+)(?:\.\d+)?$/.test(text))taskFail("INVALID_INPUT","Informe um limite numérico de 0,5 a 100 MB, em passos de 0,1.");const n=Number(text);if(!Number.isFinite(n)||n<0.5||n>100||Math.abs(n*10-Math.round(n*10))>1e-8)taskFail("INVALID_INPUT","Limite deve estar entre 0,5 e 100 MB, em passos de 0,1.");return Math.floor(Math.round(n*10)*1048576/10);}
 function parseAttachments(raw){if(!/^\d+$/.test(String(raw).trim()))taskFail("INVALID_INPUT","Máximo de anexos: inteiro de 1 a 100.");const n=Number(raw);if(!Number.isSafeInteger(n)||n<1||n>100)taskFail("INVALID_INPUT","Máximo de anexos: inteiro de 1 a 100.");return n;}
@@ -1418,7 +1442,7 @@ function outputGuard(n){if(n>POLICY.outputBytes)taskFail("RESOURCE_LIMIT",`Saíd
 
 /* OptimizerPDF — JS puro, sem dependências, sem acesso à rede. */
 const BRAND = "OptimizerPDF";
-const APP_VERSION = "1.24.0", REPO = "https://github.com/GuiStelmach/OptimizerPDF";
+const APP_VERSION = "1.26.0", REPO = "https://github.com/GuiStelmach/OptimizerPDF";
 const $ = (id) => document.getElementById(id);
 const MM = 72 / 25.4, PW = 210, PH = 297, MX = 12, MY = 14, GX = 3, GY = 5; // geometria da página em mm
 const items = [];
@@ -1543,15 +1567,15 @@ function cancelOperation(reason="Operação cancelada. Nenhum novo download ser�
  const op=activeOperation;if(!op)return;op.cancelled=true;for(const fn of [...op.cancelHandlers])fn();op.cancelHandlers.clear();if(overResolve)overResolve(false);if(op.stage==="generating"||op.stage==="confirming"){genCancel=true;busy=false;progClose();}
  activeOperation=null;syncOperationControls();render();if(!modalState)restoreFocus(op.returnFocus);msg(reason+" Downloads já solicitados não são desfeitos.");op.reported=true;
 }
-function showOperationError(op,e){if(activeOperation&&activeOperation!==op||op?.reported)return;if(modalState?.id==="prog")progClose();const titles={CANCELLED:"Cancelado",TIMEOUT:"Prazo técnico excedido",RESOURCE_LIMIT:"Limite técnico excedido",UNSUPPORTED_PDF:"Recurso PDF não suportado",ENCRYPTED_PDF:"PDF protegido",INVALID_PDF:"Estrutura PDF inválida",INVALID_INPUT:"Entrada inválida",CAPABILITY:"Navegador incompatível",WORKER_UNAVAILABLE:"Worker indisponível",IMAGE_DECODE:"Imagem não lida",INTERNAL:"Falha interna"};{const code=e.code||"INTERNAL",title=titles[e.code]||"Falha",body=e.code?e.message:"Não foi possível concluir; nenhuma saída foi liberada.";statusEl.textContent=`[${code}] ${title}: ${body}`;showAlert(body,title,code);}}
+function showOperationError(op,e){if(activeOperation&&activeOperation!==op||op?.reported)return;if(modalState?.id==="prog")progClose();const titles={CANCELLED:"Cancelado",TIMEOUT:"Prazo técnico excedido",RESOURCE_LIMIT:"Limite técnico excedido",UNSUPPORTED_PDF:"Recurso PDF não suportado",ENCRYPTED_PDF:"PDF protegido",INVALID_PDF:"Estrutura PDF inválida",INVALID_INPUT:"Entrada inválida",CAPABILITY:"Navegador incompatível",WORKER_UNAVAILABLE:"Worker indisponível",WORKER_FAILED:"Falha no Worker",IMAGE_DECODE:"Imagem não lida",INTERNAL:"Falha interna"};{const code=e.catalogCode||e.code||"INTERNAL",title=titles[e.code]||"Falha",body=e.code?e.message:"Não foi possível concluir; nenhuma saída foi liberada.";statusEl.textContent=`[${code}] ${title}: ${body}`;showAlert(body,title,code);}}
 function workerJob(op,kind,data,onProgress=()=>{}){
  ensureCurrent(op);return new Promise((resolve,reject)=>{let worker,url,timer,settled=false;
  const finish=(err,result)=>{if(settled)return;settled=true;clearTimeout(timer);op.cancelHandlers.delete(abort);if(worker)worker.terminate();if(url)URL.revokeObjectURL(url);err?reject(err):resolve(result);};
  const abort=()=>finish(new TaskError("CANCELLED","Processamento encerrado por cancelamento."));op.cancelHandlers.add(abort);
- try{if(typeof Worker==="undefined")throw new TaskError("WORKER_UNAVAILABLE","Este navegador não oferece Web Worker. Nenhum parser será executado na interface.");url=URL.createObjectURL(new Blob([$("workerSource").textContent],{type:"text/javascript"}));worker=new Worker(url);timer=setTimeout(()=>finish(new TaskError("TIMEOUT",`Processamento excedeu ${POLICY.timeoutMs/1000} segundos; o worker foi encerrado.`)),POLICY.timeoutMs);
- worker.onmessage=e=>{if(!operationCurrent(op)){abort();return;}const message=e.data;if(message.type==="progress")onProgress(message);else if(message.type==="result")finish(null,message.result);else if(message.type==="error")finish(new TaskError(message.code,message.message,message.features));};
- worker.onerror=e=>{e.preventDefault();finish(new TaskError("WORKER_UNAVAILABLE","Falha ao iniciar ou executar o worker local. Use um navegador que permita worker blob em arquivo local."));};worker.onmessageerror=()=>finish(new TaskError("INTERNAL","Falha na transferência local do resultado."));worker.postMessage({kind,data});
- }catch(e){finish(e.code?e:new TaskError("WORKER_UNAVAILABLE","O navegador bloqueou o processamento isolado. Nenhuma alternativa insegura foi executada."));}
+ try{if(typeof Worker==="undefined")throw new TaskError("WORKER_UNAVAILABLE","Este navegador não oferece Web Worker. Nenhum parser será executado na interface.",undefined,"SYS-WOR-001");url=URL.createObjectURL(new Blob([$("workerSource").textContent],{type:"text/javascript"}));worker=new Worker(url);timer=setTimeout(()=>finish(new TaskError("TIMEOUT",`Processamento excedeu ${POLICY.timeoutMs/1000} segundos; o worker foi encerrado.`)),POLICY.timeoutMs);
+ worker.onmessage=e=>{if(!operationCurrent(op)){abort();return;}const message=e.data;if(message.type==="progress")onProgress(message);else if(message.type==="result")finish(null,message.result);else if(message.type==="error")finish(new TaskError(message.code,message.message,message.features,message.catalogCode));};
+ worker.onerror=e=>{e.preventDefault();finish(new TaskError("WORKER_FAILED","Falha ao inicializar ou executar o worker local. Use um navegador que permita workers blob em arquivo local.",undefined,"SYS-WOR-002"));};worker.onmessageerror=()=>finish(new TaskError("WORKER_FAILED","Falha na comunicação local com o worker; nenhum resultado foi aceito.",undefined,"SYS-WOR-002"));worker.postMessage({kind,data});
+ }catch(e){finish(e instanceof TaskError&&e.catalogCode?e:worker?new TaskError("WORKER_FAILED","Falha ao enviar os dados ou iniciar a comunicação com o worker.",undefined,"SYS-WOR-002"):new TaskError("WORKER_UNAVAILABLE","Não foi possível iniciar o worker local. Verifique as permissões do navegador para workers blob.",undefined,"SYS-WOR-001"));}
  });
 }
 /* Relatório pré-análise: lista os recursos que seriam removidos e só segue com o aceite explícito. */
@@ -1630,7 +1654,7 @@ function showAlert(text,title="Atenção",code=""){
  alertQueue.push({key,title,text,code});alertPump();
 }
 function alertPump(){if(alertOpen||modalState||!alertQueue.length)return;const a=alertQueue.shift();alertOpen=true;lastAlertKey=a.key;alertCur=a;
- $("alTitle").textContent=a.title;$("alText").textContent=a.text;const c=$("alCode");c.textContent=a.code?"Código técnico: "+a.code:"";c.classList.toggle("hidden",!a.code);openManagedDialog("alertDlg","alOk",alertClose);}
+ $("alTitle").textContent=a.title;$("alText").textContent=a.text;const c=$("alCode");c.textContent=a.code?"Código do erro: "+a.code:"";c.classList.toggle("hidden",!a.code);openManagedDialog("alertDlg","alOk",alertClose);}
 function alertClose(){if(!alertOpen)return;alertOpen=false;closeManagedDialog("alertDlg");alertPump();}
 function askConfirm({title="Confirmar",text,yes="Confirmar",no="Cancelar",danger=false}){
  return new Promise(res=>{if(modalState||confirmResolve){res(false);return;}confirmResolve=res;
@@ -1690,6 +1714,7 @@ document.addEventListener("keydown",e=>{if(!navIsOpen||modalState)return;
  if(e.key==="Tab"){const L=[$("menuBtn"),...navEl.querySelectorAll("button:not(:disabled)")],i=L.indexOf(document.activeElement);e.preventDefault();e.stopImmediatePropagation();L[e.shiftKey?(i<=0?L.length-1:i-1):(i<0||i===L.length-1?0:i+1)].focus();}},true);
 $("alOk").onclick=alertClose;$("cfYes").onclick=()=>confirmDone(true);$("cfNo").onclick=()=>confirmDone(false);
 const isImg=f=>/\.(jpe?g|png|gif|webp|bmp|avif)$/i.test(f.name)||/^image\/(jpeg|png|gif|webp|bmp|avif)$/.test(f.type);
+const isPdfFile=f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name);
 const revoke = (u) => { if (u) URL.revokeObjectURL(u); };
 /* ---------- gerador mínimo de PDF (JPEG/DCTDecode) ---------- */
 /* Montagem isolada no worker. */
@@ -1726,7 +1751,7 @@ return out;
 async function addFiles(fileList){
  if(denyMutation())return;const files=Array.from(fileList||[]);if(!files.length)return;
  let op;
- try{if(files.some(f=>!isImg(f)))throw new TaskError("INVALID_INPUT","Selecione somente imagens JPG, PNG, WebP, GIF, BMP ou AVIF. Nenhum arquivo deste lote foi adicionado.");
+ try{if(files.some(f=>!isImg(f)))throw new TaskError("INVALID_INPUT","Selecione somente imagens JPG, PNG, WebP, GIF, BMP ou AVIF. Nenhum arquivo deste lote foi adicionado.",undefined,"IMG-NEW-002");
  if(items.length+files.length>POLICY.images)throw new TaskError("RESOURCE_LIMIT","Seleção limitada a 400 imagens.");
  const sum=items.reduce((n,i)=>n+i.file.size,0)+files.reduce((n,f)=>n+f.size,0);inputGuard(sum);if(files.some(f=>f.size>POLICY.imageBytes))throw new TaskError("RESOURCE_LIMIT","Uma imagem excede o limite de 50 MB.");
  op=beginOperation("loading-images",`${files.length} arquivo(s)`);loadOpen(files.length);const result=await workerJob(op,"prepare",{files,existingPixels:items.reduce((n,i)=>n+i.w*i.h,0),existing:items.map(it=>({hash:it.hash,file:it.file}))},m=>loadProgress(m));ensureCurrent(op);
@@ -1934,10 +1959,13 @@ const UPDATE_FILTERS=[
  {id:"split",label:"Dividir PDF"},
  {id:"optimize",label:"Otimizar PDF"},
  {id:"extract",label:"Extrair imagens"},
+ {id:"errors",label:"Erros"},
  {id:"privacy",label:"Privacidade e segurança"}
 ];
 const UPDATE_NOTES=[
- {version:"1.24.0",current:true,entries:[["interface","Atualizações","Nova tela no menu com notas por versão e filtros por funcionalidade."]]},
+ {version:"1.26.0",current:true,entries:[["errors","Entrada e workers","Códigos próprios para arquivos incompatíveis por ferramenta e falhas dos workers; PDFs não são mais encaminhados para criação por imagens."]]},
+ {version:"1.25.0",entries:[["errors","Catálogo de erros","Códigos específicos para bloqueios de leitura, reescrita e formatos de imagem; códigos incluídos nos relatos de problema."]]},
+ {version:"1.24.0",entries:[["interface","Atualizações","Nova tela no menu com notas por versão e filtros por funcionalidade."]]},
  {version:"1.23.0",entries:[["extract","Extrair imagens","Novo módulo para localizar imagens incorporadas em PDFs e baixar cada recurso individualmente."]]},
  {version:"1.22.3",entries:[["interface","Interface","Cabeçalho das ferramentas mais limpo, com o título da ferramenta em destaque."]]},
  {version:"1.22.2",entries:[["interface","Interface","Trilho de etapas compacto, com etapas e status em uma única linha."]]},
@@ -2008,7 +2036,7 @@ function applySplitPlan(source,result,options){
    if(source.dropped&&source.dropped.length)alerts.push({kind:"warn",title:"Recursos removidos do resultado",text:source.dropped.map(f=>f.label).join("; ")+". Removidos com a sua confirmação; a aparência das páginas não muda e o original não é alterado."});
    if(result.parts.length===1&&!result.overPages.length)alerts.push({kind:"info",title:"Resultou em 1 arquivo dentro do limite",text:"O original era maior que o limite. As imagens não foram recomprimidas."});
   }
-  if(result.overPages.length){const o=result.overPages,big=o.reduce((m,p)=>p.bytes>m.bytes?p:m,o[0]);alerts.push({kind:"err",title:"Divisão não liberada",text:(o.length===1?`A página ${big.page}, isolada, gera ${fmtFit(big.bytes,result.limit)}, acima do limite de ${fmtMB(result.limit)}.`:`${o.length} páginas, cada uma isolada, passam do limite de ${fmtMB(result.limit)}. A maior é a página ${big.page} (${fmtFit(big.bytes,result.limit)}).`)+" O divisor não corta uma página entre partes. Aumente o limite ou reduza o arquivo antes com o Otimizar PDF."});}
+  if(result.overPages.length){const o=result.overPages,big=o.reduce((m,p)=>p.bytes>m.bytes?p:m,o[0]);alerts.push({kind:"err",title:"Divisão não liberada",text:(o.length===1?`A página ${big.page}, isolada, gera ${fmtFit(big.bytes,result.limit)}, acima do limite de ${fmtMB(result.limit)}.`:`${o.length} páginas, cada uma isolada, passam do limite de ${fmtMB(result.limit)}. A maior é a página ${big.page} (${fmtFit(big.bytes,result.limit)}).`)+" O divisor não corta uma página entre partes. Aumente o limite ou reduza o arquivo antes com o Otimizar PDF. ["+(big.catalogCode||"PDF-SPL-005")+"]"});}
   else if(result.exceedsAttachments)alerts.push({kind:"warn",title:"Mais partes do que o máximo configurado",text:`O plano gerou ${result.parts.length} partes e o máximo é ${result.maxAttachments}. É só um alerta de quantidade: confira se o destino aceita esse número de anexos, ou reduza o arquivo com o Otimizar PDF para gerar menos partes.`});
   showSplitAlerts(alerts);
   $("spSummary").textContent=`${result.parts.length} ${result.kind==="original"?"arquivo original":result.parts.length===1?"parte":"partes"} · limite de ${fmtMB(result.limit)} por arquivo`;
@@ -2027,6 +2055,7 @@ function applySplitPlan(source,result,options){
 async function loadPdf(file){
  if(modalState){warn("Feche o diálogo antes de importar um PDF.");return;}if(!file)return;
  if(activeOperation&&!["loading-pdf","planning"].includes(activeOperation.stage)){denyMutation();return;}
+ if(!isPdfFile(file)){showOperationError(null,new TaskError("INVALID_INPUT","A divisão aceita somente um arquivo PDF por vez.",undefined,"PDF-SPL-006"));return;}
  let options;try{inputGuard(file.size);options=readSplitOptions();}catch(e){showOperationError(null,e);return;}
  if((spDoc||activeOperation)&&!(await askConfirm({title:"Substituir o PDF?",text:"Substituir a seleção de PDF ou leitura atual? O documento anterior será mantido se a nova leitura falhar ou for cancelada.",yes:"Substituir"})))return;
  if(activeOperation)cancelOperation("Leitura anterior substituída pela nova seleção confirmada.");
@@ -2034,7 +2063,7 @@ async function loadPdf(file){
  try{setMode("pdf",true);const {result,drop,features,password}=await jobWithConsent(op,"pdf",{file,options,drop:[]},source.originalName,"loading-pdf",m=>{$("loadLine").textContent=source.originalName+" · "+m.text;});ensureCurrent(op);
  const now=readSplitOptions();if(JSON.stringify(now)!==JSON.stringify(options))throw new TaskError("CANCELLED","Configuração mudou durante a leitura; resultado descartado.");
  const loaded=(drop.length||password!==undefined)?Object.freeze({...source,drop,dropped:features,password}):source;spDoc=loaded;applySplitPlan(loaded,result,options);setMode("pdf",true);msg("PDF carregado: "+source.originalName+". Confira os avisos antes de baixar.");
- }catch(e){if(operationCurrent(op)){if(previous)msg(`Nova importação não aplicada; documento mantido: ${previous.originalName}. [${e.code||"INTERNAL"}] ${e.message}`,true);else showOperationError(op,e);}}
+ }catch(e){if(operationCurrent(op)){if(previous)msg(`Nova importação não aplicada; documento mantido: ${previous.originalName}. [${e.catalogCode||e.code||"INTERNAL"}] ${e.message}`,true);else showOperationError(op,e);}}
  finally{endOperation(op);}
 }
 async function planSplit(){
@@ -2057,7 +2086,22 @@ async function downloadAllSplitParts(){if(denyMutation())return;let op;let sent=
  msg(`${sent} download(s) solicitado(s). Confira os arquivos salvos; o navegador pode bloquear downloads múltiplos.`);
  }catch(e){showOperationError(op,e);}finally{if(op)endOperation(op);}}
 async function clearSplitPdf(){if(denyMutation())return;if(spDoc&&!(await askConfirm({title:"Descartar o PDF?",text:"Descartar a seleção de PDF e o plano atual? O arquivo no computador não será excluído.",yes:"Descartar",danger:true})))return;spDoc=null;++splitRevision;resetSplitOutput();msg("");setMode("pdf");}
-function routeFiles(list){if(modalState){warn("Feche o diálogo antes de importar arquivos.");return;}const fs=Array.from(list||[]);if(!fs.length)return;const pdfs=fs.filter(f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name));if(mode==="mrg"){if(!pdfs.length||pdfs.length!==fs.length){msg("Nesta ferramenta selecione somente PDFs. Nenhum arquivo da seleção foi importado.",true);return;}addMergePdfs(fs);return;}if(mode==="ext"){if(!pdfs.length||pdfs.length!==fs.length){msg("Nesta ferramenta selecione somente PDFs. Nenhum arquivo da seleção foi importado.",true);return;}addExtPdfs(fs);return;}if(pdfs.length&&(pdfs.length!==1||fs.length!==1)){msg("Selecione exatamente 1 PDF por vez, sem misturar imagens. Nenhum arquivo da seleção foi importado.",true);return;}if(pdfs.length){if(mode==="opt")loadOpt(pdfs[0]);else loadPdf(pdfs[0]);return;}if(denyMutation())return;setMode("img");addFiles(fs);}
+function rejectFileInput(code,message){showOperationError(null,new TaskError("INVALID_INPUT",message,undefined,code));}
+function routeFiles(list){
+ if(modalState){warn("Feche o diálogo antes de importar arquivos.");return;}
+ const fs=Array.from(list||[]);if(!fs.length)return;
+ const pdfs=fs.filter(isPdfFile),hasOtherFiles=pdfs.length!==fs.length;
+ if(mode==="img"){if(fs.some(f=>!isImg(f)))rejectFileInput("IMG-NEW-002","Criar PDF aceita somente imagens JPG, PNG, WebP, GIF, BMP ou AVIF. Nenhum arquivo foi importado.");else addFiles(fs);return;}
+ if(mode==="mrg"){if(hasOtherFiles)rejectFileInput("PDF-MRG-006","Juntar PDFs aceita somente arquivos PDF. Nenhum arquivo da seleção foi importado.");else addMergePdfs(fs);return;}
+ if(mode==="ext"){if(hasOtherFiles)rejectFileInput("PDF-EXT-008","Extrair imagens aceita somente arquivos PDF. Nenhum arquivo da seleção foi importado.");else addExtPdfs(fs);return;}
+ if(mode==="pdf"||mode==="opt"){
+  if(fs.length!==1||pdfs.length!==1){rejectFileInput(mode==="pdf"?"PDF-SPL-006":"PDF-OPT-006",`${mode==="pdf"?"Dividir PDF":"Otimizar PDF"} aceita exatamente um arquivo PDF por vez. Nenhum arquivo da seleção foi importado.`);return;}
+  if(mode==="opt")loadOpt(pdfs[0]);else loadPdf(pdfs[0]);return;
+ }
+ if(pdfs.length&&(pdfs.length!==1||fs.length!==1)){rejectFileInput("APP-INP-001","Selecione um único PDF ou imagens compatíveis, sem misturar tipos de arquivo. Nenhum arquivo da seleção foi importado.");return;}
+ if(pdfs.length){loadPdf(pdfs[0]);return;}
+ if(denyMutation())return;setMode("img");addFiles(fs);
+}
 
 let extSeq=0;
 function extSafeName(name){return String(name||"imagem").replace(/\.pdf$/i,"").normalize("NFKC").replace(/[<>:"/\\|?*\x00-\x1F]/g,"_").replace(/\s+/g," ").replace(/[. ]+$/,"").slice(0,100)||"pdf";}
@@ -2083,7 +2127,7 @@ function renderExt(){
  for(const doc of extDocs){
   const docResult=extResults.find(r=>r.docId===doc.id),section=el("section","ext-page"),title=el("h3","",doc.name);section.append(title);
   if(!docResult){section.append(el("p","muted","PDF aguardando análise."));host.append(section);continue;}
-  if(docResult.error){section.append(el("p","muted","Documento não pôde ser analisado: "+docResult.error));host.append(section);continue;}
+  if(docResult.error){section.append(el("p","muted","Documento não pôde ser analisado: "+docResult.error));if(docResult.catalogCode)section.append(el("code","",docResult.catalogCode));const report=el("button","sec","Reportar problema");report.type="button";report.onclick=()=>openReport("bug",{code:docResult.catalogCode||"PDF-PAR-001",title:"Falha ao interpretar PDF",text:docResult.error});section.append(report);host.append(section);continue;}
   const groups=new Map();
   for(const image of docResult.images){for(const page of image.pages||[0]){const key=page||0;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(image);}}
   for(const [page,images] of [...groups].sort((a,b)=>a[0]-b[0])){
@@ -2099,7 +2143,7 @@ function renderExt(){
     meta.append(el("span","",`Encontrada nas páginas: ${(image.pages||[]).join(", ")||"não identificada"}`));if(image.message)meta.append(el("span","",image.message));card.append(meta);
     if(image.state==="extracted"){
      const actions=el("div","ext-actions"),button=el("button","primary","Baixar");button.onclick=()=>extDownload(doc,image);actions.append(button);card.append(actions);
-    }else{const actions=el("div","ext-actions"),button=el("button","sec","Reportar problema");button.onclick=()=>openReport("bug",{code:image.code||("EXTRACTION_"+String(image.state).toUpperCase()),title:"Falha na extração de imagem",text:`Documento: ${doc.name}; página: ${(image.pages||[]).join(", ")||"não identificada"}; imagem: ${image.index}; estado: ${image.state}; formato detectado: ${image.format}; ${image.message||""}`});actions.append(button);card.append(actions);}
+    }else{if(image.catalogCode)meta.append(el("code","",image.catalogCode));const actions=el("div","ext-actions"),button=el("button","sec","Reportar problema");button.onclick=()=>openReport("bug",{code:image.catalogCode||"PDF-EXT-006",title:"Falha na extração de imagem",text:`Documento: ${doc.name}; página: ${(image.pages||[]).join(", ")||"não identificada"}; imagem: ${image.index}; estado: ${image.state}; formato detectado: ${image.format}; ${image.message||""}`});actions.append(button);card.append(actions);}
     grid.append(card);
    }
    pg.append(grid);section.append(pg);
@@ -2131,7 +2175,7 @@ async function runExt(){
    try{
     const job=await jobWithConsent(op,"extract",{file:doc.file,drop:doc.drop||[],password:doc.password},doc.name,"extract",m=>{$("operationText").textContent=doc.name+" · "+(m.text||"Analisando recursos incorporados…");});
     extResults.push({...job.result,docId:doc.id,name:doc.name});
-   }catch(e){extResults.push({docId:doc.id,name:doc.name,error:e.message||"Falha ao analisar o documento.",code:e.code||"DOCUMENT_ERROR"});}
+   }catch(e){extResults.push({docId:doc.id,name:doc.name,error:e.message||"Falha ao analisar o documento.",code:e.code||"DOCUMENT_ERROR",catalogCode:e.catalogCode||"PDF-PAR-001"});}
    renderExt();await cancellablePause(op,25);
   }
   stepDone={mode,ref:stepRef()};stepSync();
@@ -2154,7 +2198,7 @@ function optTargetNote(){
  inp.removeAttribute("aria-invalid");note.textContent="";al.className="callout hidden";
  if(!optScanRes)return;
  let tb;try{tb=parseSize(inp.value);}catch(e){inp.setAttribute("aria-invalid","true");show("err","Meta de tamanho inválida","Informe um valor de 0,5 a 100 MB, em passos de 0,1. Enquanto a meta estiver inválida, o botão Otimizar PDF fica desabilitado.");return;}
- if(!optScanRes.eligible&&!optScanRes.packable){const top=Object.entries(optScanRes.reasons).sort((a,b)=>b[1]-a[1])[0];show("warn","Não há imagens que possam ser otimizadas",`O botão Otimizar PDF está desabilitado porque nenhuma imagem deste PDF é suportada nesta versão${top?` (motivo mais comum: ${top[0]})`:""}. O arquivo não foi alterado.`);return;}
+ if(!optScanRes.eligible&&!optScanRes.packable){const top=Object.entries(optScanRes.reasons).sort((a,b)=>b[1]-a[1])[0],code=top&&optScanRes.reasonCodes[top[0]];show("warn","Não há imagens que possam ser otimizadas",`O botão Otimizar PDF está desabilitado porque nenhuma imagem deste PDF é suportada nesta versão${top?` (motivo mais comum: ${top[0]}${code?` · ${code}`:""})`:""}. O arquivo não foi alterado.`);return;}
  if(optScanRes.size<=tb){show("info","Este PDF já está dentro da meta",`O arquivo tem ${fmtMB(optScanRes.size)} e a meta é ${fmtMB(tb)}, então não há o que reduzir e o botão Otimizar PDF está desabilitado. Para reduzir mais, informe uma meta menor.`);return;}
  note.textContent=`Tamanho atual: ${fmtMB(optScanRes.size)}. É preciso reduzir ${fmtMB(optScanRes.size-tb)} (${Math.round((1-tb/optScanRes.size)*100)}%).`;
 }
@@ -2176,7 +2220,8 @@ function buildOptTable(){
  const sc=optScanRes,rows=sc.pages.slice(0,300).map((p,i)=>{
   const after=optRes&&optRes.pages?optRes.pages[i]:null;let st;
   if(!p.imgs)st="Sem imagens";else if(after)st=after.after<after.before?"Reduzida":"Sem alteração";
-  else st=p.ok===p.imgs?"Otimizável":p.ok?`Parcial (${p.ok} de ${p.imgs})`:"Não otimizável: "+(p.reason||"formato não suportado");
+  else st=p.ok===p.imgs?"Otimizável":p.ok?`Parcial (${p.ok} de ${p.imgs})`:`Não otimizável`;
+  if(p.catalogCode)st+=` · ${p.catalogCode}: ${p.reason}`;
   const tr=el("tr");tr.append(el("td","num",String(i+1)),el("td","num",String(p.imgs)),el("td","num",p.dpi?Math.round(p.dpi)+" DPI":"–"),el("td","num",p.imgs?fmtMB(p.bytes):"–"),el("td","num",after?fmtMB(after.after):"–"),el("td","",st));return tr;});
  $("optRows").replaceChildren(...rows);$("optMore").textContent=sc.pages.length>300?`Mostrando as primeiras 300 de ${sc.pages.length} páginas.`:"";
 }
@@ -2200,6 +2245,7 @@ function optResetResult(){optOut=null;optRes=null;showOptResult();if(optScanRes)
 async function loadOpt(file){
  if(modalState){warn("Feche o diálogo antes de importar um PDF.");return;}if(!file)return;
  if(activeOperation&&activeOperation.stage!=="loading-pdf"){denyMutation();return;}
+ if(!isPdfFile(file)){showOperationError(null,new TaskError("INVALID_INPUT","Otimizar PDF aceita somente um arquivo PDF por vez.",undefined,"PDF-OPT-006"));return;}
  try{inputGuard(file.size);}catch(e){showOperationError(null,e);return;}
  if((optDoc||activeOperation)&&!(await askConfirm({title:"Substituir o PDF?",text:"Substituir o PDF atual? O documento anterior será mantido se a nova leitura falhar ou for cancelada.",yes:"Substituir"})))return;
  if(activeOperation)cancelOperation("Leitura anterior substituída pela nova seleção confirmada.");
@@ -2210,7 +2256,7 @@ async function loadOpt(file){
   const top=Object.entries(result.reasons).sort((a,b)=>b[1]-a[1])[0];
   $("optNote").textContent=(result.eligible||result.packable)?`${result.eligible} de ${result.imageObjects} imagens podem ser otimizadas.${result.packable?` ${result.packable} fluxo(s) sem compressão podem ser compactados sem perdas.`:""}`:`Nenhuma imagem deste PDF pode ser otimizada nesta versão${top?` (motivo mais comum: ${top[0]})`:""}. O arquivo não foi alterado.`;
   if(result.rebuilt)$("optNote").textContent+=" Atenção: A tabela de referências do arquivo estava danificada e foi reconstruída. Confira o resultado antes de enviar.";if(features.length)$("optNote").textContent+=" Recursos removidos do resultado (com a sua confirmação): "+features.map(f=>f.label).join("; ")+".";optTargetNote();buildOptTable();showOptResult();setMode("opt",true);{const tb=optTargetBytes();msg("PDF analisado: "+source.originalName+"."+(tb!==null&&result.size<=tb?` Ele já está dentro da meta de ${fmtMB(tb)}; não há o que otimizar.`:""));}
- }catch(e){if(operationCurrent(op)){if(previous)msg(`Nova importação não aplicada; documento mantido: ${previous.originalName}. [${e.code||"INTERNAL"}] ${e.message}`,true);else showOperationError(op,e);}}
+ }catch(e){if(operationCurrent(op)){if(previous)msg(`Nova importação não aplicada; documento mantido: ${previous.originalName}. [${e.catalogCode||e.code||"INTERNAL"}] ${e.message}`,true);else showOperationError(op,e);}}
  finally{endOperation(op);}
 }
 async function runOpt(){
@@ -2302,7 +2348,7 @@ async function addMergePdfs(list){
  if(modalState){warn("Feche o diálogo antes de importar arquivos.");return;}
  if(denyMutation())return;const files=Array.from(list||[]);if(!files.length)return;let op;
  try{
-  if(files.some(f=>!(f.type==="application/pdf"||/\.pdf$/i.test(f.name))))throw new TaskError("INVALID_INPUT","Selecione somente arquivos PDF. Nenhum arquivo deste lote foi adicionado.");
+  if(files.some(f=>!isPdfFile(f)))throw new TaskError("INVALID_INPUT","Selecione somente arquivos PDF. Nenhum arquivo deste lote foi adicionado.",undefined,"PDF-MRG-006");
   if(mgItems.length+files.length>MG_MAX)throw new TaskError("RESOURCE_LIMIT",`Seleção limitada a ${MG_MAX} PDFs.`);
   inputGuard(mgTotal()+files.reduce((n,f)=>n+f.size,0));
   op=beginOperation("loading-pdf",`${files.length} arquivo(s)`);loadOpenPdf(files[0].name);setMode("mrg",true);
@@ -2365,7 +2411,7 @@ if(themeMq)themeMq.addEventListener("change",()=>{if((document.documentElement.d
 /* ---------- Relato de problemas e sugestões: abre uma issue no GitHub com texto pré-preenchido (nada é enviado pelo app) ---------- */
 let rpGen="";
 const reportFreshErr=()=>lastErr&&Date.now()-lastErr.at<600000?lastErr:null;
-function reportRedact(t){const names=[...items.map(i=>i.file.name),...mgItems.map(i=>i.name),spDoc&&spDoc.originalName,optDoc&&optDoc.originalName].filter(n=>n&&n.length>2);let r=String(t);for(const n of names)r=r.split(n).join("[arquivo]");return r.slice(0,400);}
+function reportRedact(t){const names=[...items.map(i=>i.file.name),...mgItems.map(i=>i.name),...extDocs.map(i=>i.name),spDoc&&spDoc.originalName,optDoc&&optDoc.originalName].filter(n=>n&&n.length>2);let r=String(t);for(const n of names)r=r.split(n).join("[arquivo]");return r.slice(0,400);}
 function reportTech(err){
  const caps=[["Worker",typeof Worker!=="undefined"],["OffscreenCanvas",typeof OffscreenCanvas!=="undefined"],["CompressionStream",typeof CompressionStream!=="undefined"],["DecompressionStream",typeof DecompressionStream!=="undefined"],["crypto.subtle",!!(globalThis.crypto&&crypto.subtle)]].map(([n,v])=>`${n}: ${v?"sim":"não"}`).join(", ");
  const L=[`- Versão do OptimizerPDF: ${APP_VERSION}`,`- Ferramenta aberta: ${(SCREENS[mode]||[mode])[0]}`];

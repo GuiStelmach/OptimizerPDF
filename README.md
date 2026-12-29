@@ -19,7 +19,7 @@
 
 | Versão | Licença |
 |:---:|:---:|
-| 1.24.0 | [MIT](LICENSE) |
+| 1.26.0 | [MIT](LICENSE) |
 
 ## Sobre o projeto
 
@@ -129,6 +129,49 @@ O uso é recomendado em uma versão atual do Google Chrome ou Microsoft Edge. Al
 
 Otimizar reduz imagens JPEG e certos fluxos Flate RGB/cinza. A recompressão JPEG pode alterar detalhes; perfis ICC podem ser substituídos pelo padrão, o que pode afetar as cores. Confira a comparação antes/depois. Imagens com transparência, Indexed/CMYK, JPEG 2000, JBIG2 e CCITT não são reprocessadas. Fluxos compatíveis sem compressão podem ser compactados sem perdas.
 
+## Catálogo de códigos de bloqueio
+
+Quando uma operação não consegue interpretar ou reescrever um recurso com segurança, a mensagem mostra um identificador estável para diagnóstico e relato. O padrão é **`MÓDULO-FUNCIONALIDADE-NNN`**: módulo (`PDF`, `IMG`, `APP` para entrada geral ou `SYS` para infraestrutura), funcionalidade (`PAR` leitura/interpretação, `SPL` divisão, `MRG` junção, `OPT` otimização, `EXT` extração, `NEW` criação a partir de imagens, `INP` entrada ou `WOR` worker) e sequência numérica de três dígitos. O código identifica a causa; a mensagem contextualiza o arquivo e a ação. Códigos técnicos de fluxo, como cancelamento e limite de processamento, continuam separados deste catálogo.
+
+| Código | Bloqueio identificado |
+|---|---|
+| `PDF-PAR-001` | Estrutura PDF ausente, truncada, inválida ou inconsistente, incluindo cabeçalho, referências e tabelas xref. |
+| `PDF-PAR-002` | Sintaxe, filtro, preditor ou estrutura PDF ainda não interpretados pelo leitor local. |
+| `PDF-PAR-003` | Método ou estrutura de criptografia não suportados. Os métodos descritos em [Limitações gerais de PDFs](#limitações-gerais-de-pdfs) continuam sujeitos a senha e autorização. |
+| `PDF-SPL-001` | Divisão bloqueada porque um recurso do documento/página não pode ser preservado com segurança: por exemplo, tipo de anotação ou atributo de página não suportado, ou estrutura desconhecida. A mensagem identifica o recurso; recursos removíveis com consentimento não usam este bloqueio. |
+| `PDF-SPL-002` | Divisão de PDF assinado bloqueada para não invalidar a assinatura. |
+| `PDF-SPL-003` | Divisão de formulário XFA bloqueada porque o achatamento pode deixar páginas em branco. |
+| `PDF-SPL-004` | Divisão bloqueada por referência entre páginas ou ao catálogo que não pode ser preservada na parte resultante. |
+| `PDF-SPL-005` | Uma ou mais páginas, mesmo isoladas, excedem o limite por parte; uma página não é cortada entre arquivos. |
+| `PDF-SPL-006` | A divisão recebeu arquivo que não é PDF ou quantidade diferente de exatamente um PDF. |
+| `PDF-MRG-001` | Junção bloqueada porque um recurso do documento/página não pode ser preservado com segurança: por exemplo, tipo de anotação ou atributo de página não suportado, ou estrutura desconhecida. |
+| `PDF-MRG-002` | Junção de PDF assinado bloqueada para não invalidar a assinatura. |
+| `PDF-MRG-003` | Junção de formulário XFA bloqueada porque o achatamento pode deixar páginas em branco. |
+| `PDF-MRG-004` | Junção bloqueada por camadas/conteúdo opcional, que não são preservados nessa operação. |
+| `PDF-MRG-005` | Junção bloqueada por referência entre páginas ou ao catálogo que não pode ser preservada no documento resultante. |
+| `PDF-MRG-006` | A seleção para junção contém arquivo que não é PDF. |
+| `PDF-OPT-001` | Imagem com estrutura ou recurso extra que a otimização não reescreve. |
+| `PDF-OPT-002` | Filtro ou formato da imagem não compatível com a otimização. |
+| `PDF-OPT-003` | Profundidade de cor, espaço de cor ou parâmetros de decodificação não compatíveis. |
+| `PDF-OPT-004` | Dimensões inválidas ou acima do limite seguro de pixels. |
+| `PDF-OPT-005` | Imagem inline preservada no conteúdo da página, sem recompressão ou substituição individual. |
+| `PDF-OPT-006` | A otimização recebeu arquivo que não é PDF ou quantidade diferente de exatamente um PDF. |
+| `PDF-EXT-001` | Imagem com máscara ou transparência não exportável pelo extrator. |
+| `PDF-EXT-002` | Filtro em cadeia ou formato de imagem não exportável. |
+| `PDF-EXT-003` | Espaço/profundidade de cor ou parâmetros de predição não suportados para exportação. |
+| `PDF-EXT-004` | Dimensões da imagem fora do limite seguro. |
+| `PDF-EXT-005` | O navegador não oferece o decodificador/canvas necessário para validar ou reconstruir a imagem. |
+| `PDF-EXT-006` | Dados da imagem não puderam ser decodificados, validados ou reconstruídos. |
+| `PDF-EXT-007` | Imagem inline identificada, mas não exportável como recurso individual. |
+| `PDF-EXT-008` | A seleção para extração contém arquivo que não é PDF. |
+| `IMG-NEW-001` | O navegador não conseguiu decodificar a imagem selecionada para criar o PDF. |
+| `IMG-NEW-002` | A criação de PDF recebeu arquivo que não é uma imagem aceita, por exemplo um PDF. Nenhum arquivo do lote é adicionado. |
+| `APP-INP-001` | A entrada geral mistura formatos ou contém mais de um PDF quando a ferramenta ainda não foi escolhida. |
+| `SYS-WOR-001` | Não foi possível criar/iniciar um worker local ou o navegador não oferece suporte/permissão necessária. |
+| `SYS-WOR-002` | O worker criado falhou ao inicializar, executar ou comunicar localmente; nenhum resultado parcial é aceito. |
+
+O aplicativo também mostra o identificador nos itens de imagem não suportados na otimização e extração. Use-o ao relatar o problema; não anexe documentos com informações pessoais.
+
 ## Privacidade e segurança
 
 - Os PDFs e as imagens são lidos e processados no navegador; o aplicativo não envia os documentos para um serviço de processamento.
@@ -165,6 +208,8 @@ Para consultar mudanças entre versões, abra **Atualizações** no menu.
 
 | Versão | Alterações |
 |---|---|
+| **1.26.0** | Códigos específicos para arquivos incompatíveis em cada ferramenta e falhas de inicialização/execução dos workers; seleção de PDF no modo de imagens é rejeitada corretamente. |
+| **1.25.0** | Catálogo de erros específicos para leitura e operações com PDF e imagens. |
 | **1.24.0** | Tela **Atualizações**, com histórico por versão e filtros por funcionalidade. |
 | **1.23.0** | Extração local de imagens incorporadas em PDFs, com resultados por documento/página e downloads individuais. |
 | **1.22.3** | Cabeçalhos das ferramentas simplificados. |
